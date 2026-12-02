@@ -1,7 +1,7 @@
 {
   "name": "msf",
-  "version": "0.2.0",
-  "description": "A development factory: gated, skill-driven workflow from discovery to merged PR.",
+  "version": "0.4.0",
+  "description": "A development factory: one entry point, gated provider-neutral playbooks, and a small set of methods, from discovery to merged PR.",
   "author": {
     "name": "Vinit Mittal"
   },
