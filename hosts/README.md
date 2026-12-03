@@ -9,7 +9,7 @@ Every adapter does three things:
 
 | Host | Adapter |
 |---|---|
-| Claude Code | [claude-code/](claude-code/): installed as a plugin. A SessionStart hook prints `core.md` and `map.md` into each session; `agents/` holds one worker agent per delegate role. |
-| Any agent that reads an instructions file (such as `AGENTS.md`) | Copy or include `skills/msf/core.md` in that file in the target repo, and add one line saying msf skills are at `<path to msf>/skills/`. |
+| Claude Code | [claude-code/](claude-code/): installed as a plugin. Instructions file: `CLAUDE.md`. A SessionStart hook prints `core.md` and `map.md` into each session; `agents/` holds one worker agent per delegate role. |
+| Any agent that reads an instructions file (`AGENTS.md` for most) | Copy or include `skills/msf/core.md` in that file in the target repo, and add one line saying msf skills are at `<path to msf>/skills/`. |
 
 To add a host: write its folder here, with the files that host needs and a short note on anything it cannot do (for example, no subagents, so **verify** runs its reviewers inline and marks them degraded).

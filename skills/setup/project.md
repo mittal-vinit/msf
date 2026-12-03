@@ -1,6 +1,6 @@
 # Project profile
 
-Written by msf **setup**. Re-run setup to refresh the detected sections. The Notes section is yours: setup never changes it.
+Written by msf **setup**. A re-run changes only detected facts: the stack line, the default branch, the commands and their last-run results. Everything else is yours to edit.
 
 ## Stack
 <one line: languages, frameworks and versions, package manager>
@@ -39,7 +39,7 @@ Where to look when something breaks in a deployed environment. Read-only access 
 - Runbooks: <path or link>
 
 ## Worker overrides
-Changes to the host map for **delegate** in this project, for example "no `top` class available: use `strong` at `very high`". Empty means none.
+Changes to the host map for **delegate** in this project, one per line as `<class or level> -> <class or level>`, for example `top -> strong/very high`. These win over the host map. Empty means none.
 
 ## Notes
 <anything the team adds>
