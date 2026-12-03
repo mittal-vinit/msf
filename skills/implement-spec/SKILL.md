@@ -14,7 +14,7 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Start every subagent with a fresh context window.
 
-Set each subagent's model and effort with [delegate's tiering](../delegate/tiering.md): score each ticket for implementers, the exploration brief for the explorer; a merger with no conflicts scores all zeros.
+Brief, tier and review every subagent the way **delegate** does (its steps 3 to 5): each brief opens with delegate's worker.md line and a role from [delegate's tiering](../delegate/tiering.md). Score each ticket for implementers, the exploration brief for the explorer; a merger with no conflicts scores all zeros.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 

@@ -27,13 +27,13 @@ Your host map, loaded with the msf core or at `hosts/<host>/map.md`, says how to
 1. Read what you need to understand the task: the files, the project's agent instructions, recent history. Hand wide read-only searches to a cheap search worker.
 2. Decide whether the task touches design: anything users see, layout, copy, interaction, visual style. If it does, settle the design yourself before any brief (see Design).
 3. Split the work into tasks. Each gets a brief (step 3), its dependencies, and a role, model class and effort chosen by [tiering.md](tiering.md) after the brief is written.
-4. Show the plan in your reply: numbered tasks, `role · class/effort`, dependency order, and a few words for any override. If two readings of the request would lead to materially different work and no experiment can settle it, ask. Otherwise proceed.
+4. Show the plan in your reply: numbered tasks, `role · class/effort`, dependency order, and a few words for any override. Then proceed. Where the request could be read two ways, prototype the choice if an experiment can settle it; otherwise pick the likelier reading and record the assumption in the plan and the PR.
 
 ## 2. Design
 
 Design decisions stay with you.
 - Small UI work: decide it and write concrete specs into the brief: structure, states, spacing and type rules, which existing components to reuse.
-- Anything new or ambiguous: show a mockup or sketch and get a reaction before any brief.
+- Anything new or ambiguous: sketch two options, pick one, and put the sketch and the reason in the PR so the human can redirect it there.
 - A worker decides design only when the user asked to delegate a specific design feature. That goes to role `reserve` with stated bounds: what may change, which components and tokens to stay consistent with, what is out of scope.
 - After implementation, you check the visual result yourself. A worker's "done" does not close a design task.
 
@@ -57,8 +57,9 @@ Pointers: <spec, ticket, files, earlier reports: paths, not pasted text>
 ## 4. Run
 
 - Start independent tasks together, in parallel. Chain dependent ones.
-- Never give two parallel tasks the same files. Each worker that writes gets its own working copy (a worktree or scratch directory) where your host supports it.
+- Every worker that writes gets its own working copy (a worktree or scratch directory). If your host cannot give one, run writing tasks one after another, never in parallel. Never give two parallel tasks the same files, except race arms and bake-off candidates, which each write in their own copy.
 - Run workers in the background where your host allows, and prepare the next briefs or your review checklist meanwhile. Do not implement in parallel with them.
+- Before you start a task that depends on another, merge the accepted branch it depends on into the task branch, and base the new worker on that.
 - A retry or follow-up goes to a fresh worker, given the original brief, the defect list and the earlier worker's report and branch. Resume an old worker only when the work depends on state that lives in it: its uncommitted changes or a process it still runs.
 
 ## 5. Review every result
@@ -77,10 +78,14 @@ On a return, name the defect type first. It sets the next run:
 |---|---|---|
 | **Brief defect** | Your brief was wrong, ambiguous, or missed a constraint | Fix the brief. Same role, class and effort. Your miss, not the worker's |
 | **Carelessness** | A missed edge case, weak or skipped verification, partial work | Same class, effort one step up |
-| **Misunderstanding** | Wrong approach, wrong root cause, wrong place, symptom fixed | Class one step up (`small` → `standard` → `strong` → `heavy` at `very high` → `reserve` if tiering allows) |
+| **Misunderstanding** | Wrong approach, wrong root cause, wrong place, symptom fixed | Class one step up (`small` → `standard` → `strong`). Already `strong`: role `heavy` at `very high`. Already heavy: role `reserve` (class `top`) if tiering allows |
 | **Out of its depth** | Blocked, or confidently wrong on hard logic | Class up. If the task mixes investigation and implementation, split it |
 
 At most two returns per task. After that, re-plan, or report the task as blocked with what you learned.
+
+## 6. Integrate
+
+Merge each accepted worker branch into the task branch, in dependency order, and resolve conflicts yourself. Run the project's checks on the merged result. Then hand the whole change to **verify**. Pushing and opening the PR follow the msf core rules, and only you do them.
 
 ## Fan-out
 

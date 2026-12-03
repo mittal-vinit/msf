@@ -74,7 +74,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `debug` | msf, rewritten from mattpocock/skills `diagnosing-bugs` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten in msf form, adds pstack bug-fix rules | scripts/hitl-loop.template.sh |
 | `verify` | msf, merged from ECC `verification-loop` and `santa-method`, pstack `blast-radius` and `interrogate`, Addy `doubt-driven-development` | MIT notices of each source; MIT (c) 2026 Vinit Mittal | merged and rewritten, host-specific detail removed | - |
 | `msf` (hub, core.md, playbooks/) | original (msf), structure after pstack `poteto-mode` | MIT (c) 2026 Vinit Mittal | - | core.md, playbooks/bug-fix.md |
-| `delegate` (SKILL.md, tiering.md, worker.md) | msf, merged from savvy-flow-plus (orchestrator, tiering, worker agents) and pstack `swarm`, `arena`, `poteto-mode` worker rules | MIT (c) 2026 Vinit Mittal; MIT (c) 2026 Lauren Tan | merged and rewritten, host-specific detail moved to `hosts/claude-code/` | tiering.md, worker.md |
+| `delegate` (SKILL.md, tiering.md, worker.md) | msf, merged from savvy-flow-plus (https://github.com/mittal-vinit/savvy-flow-plus, own work; orchestrator, tiering, worker agents) and pstack `swarm`, `arena`, `poteto-mode` worker rules | MIT (c) 2026 Vinit Mittal; MIT (c) 2026 Lauren Tan | merged and rewritten, host-specific detail moved to `hosts/claude-code/` | tiering.md, worker.md |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
 ## Absorbed into msf skills (removed from `skills/`, kept in git history)
