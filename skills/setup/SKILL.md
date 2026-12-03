@@ -8,10 +8,10 @@ description: "Prepare a repo for msf: detect its stack, build and test commands,
 Write the files the other msf skills read, so no skill has to guess a command, a tracker or a path. Detect everything you can, decide the rest with the defaults below, and record what you decided. Do not stop to ask: the human reviews the result in the PR.
 
 - **In:** a repo.
-- **Out:** `.msf/project.md`, `.msf/tracker.md`, `.msf/domain.md`, `.msf/triage-labels.md` when **triage** is installed, an `## msf` block in the repo's agent instructions file, and older setup output moved into `.msf/`. Nothing is written to the tracker or any remote.
+- **Out:** `.msf/project.md`, `.msf/tracker.md`, `.msf/domain.md`, `.msf/triage-labels.md` when **triage** is installed, an `## msf` block in the repo's agent instructions file, and older setup output moved into `.msf/`. Setup writes nothing to the tracker and creates no labels. Its only remote step is shipping its own commit (step 5).
 - **Next:** the task that needed setup, or nothing.
 
-Setup never starts setup. If it cannot finish, it still writes `.msf/project.md` with what it found and "unknown" for the rest, so later steps do not run it again.
+Setup never starts setup. If it cannot finish, it still writes `.msf/project.md` with what it found: "unknown" for facts it did not find, and "not run: setup stopped" for commands it found but did not run. Later steps then do not run it again.
 
 ## 1. Detect
 
@@ -41,7 +41,7 @@ Use these defaults. Record each one you applied in the PR.
 
 ## 3. Check the commands
 
-Run commands only in a repo the user is developing in, the one msf was asked to work on. In a repo you were only asked to read or review, run nothing and record every command as "not run: read-only task".
+Run commands only in a repo the user is developing in, the one msf was asked to work on. In a repo you were only asked to read or review, run nothing and write nothing: give the profile in your reply instead, and stop after this step.
 
 Run each command you found once, from the repo root, with a time limit of a few minutes, so the profile states facts, not hopes.
 - Do not run commands that do not finish on their own (a dev server, a watcher), commands with placeholders, or anything that deploys, publishes, migrates a shared database or needs a secret you do not have. Record why each was not run.
@@ -56,7 +56,7 @@ Existing files are edited, never regenerated. On a re-run, change only the detec
 1. **Move older output first.** If `docs/agents/` holds the older setup output, `git mv` each file into `.msf/` (`issue-tracker.md` becomes `tracker.md`). If the target already exists, merge the two by hand, keeping the human-edited lines. Find every link to `docs/agents/` in the instructions files and docs, and point it at `.msf/`.
 2. `.msf/project.md`, from [project.md](project.md) if it does not exist.
 3. `.msf/tracker.md`, from [tracker-github.md](tracker-github.md), [tracker-gitlab.md](tracker-gitlab.md) or [tracker-local.md](tracker-local.md) if it does not exist. For another tracker, write it from the repo's description. Put the confirmed target (`owner/name`, and "fork of ..." when it is one) at the top. New files keep the "PRs as a request surface" flag off.
-4. `.msf/domain.md`, from [domain.md](domain.md) if it does not exist, with the layout you chose. If the repo still uses `CONTEXT.md`, say so in the PR: renaming it is **domain-modeling**'s job.
+4. `.msf/domain.md`, from [domain.md](domain.md) if it does not exist, with the layout you chose. On a re-run, keep the recorded layout unless the monorepo signals changed. If the repo still uses `CONTEXT.md`, say so in the PR: renaming it is **domain-modeling**'s job.
 5. `.msf/triage-labels.md`, from [triage-labels.md](triage-labels.md) if **triage** is installed and the file does not exist. Do not create labels in the tracker. List the ones it lacks in the PR, and **triage** creates them when it first applies one.
 6. The `## msf` block in the instructions file you chose. Replace only the text from the old block's heading to the next `##` heading, and remove a block left in the other file:
 

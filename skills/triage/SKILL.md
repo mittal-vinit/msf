@@ -40,7 +40,7 @@ For a PR, the same states read against the attached code: `ready-for-agent` mean
 
 Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
-These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. It lives in `.msf/tracker.md` (labels in `.msf/triage-labels.md`). If those files are missing, run **setup** first. If a mapped label does not exist in the tracker yet, create it (`gh label create`, `glab label create`) the first time you apply it.
+These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. It lives in `.msf/tracker.md` (labels in `.msf/triage-labels.md`). If those files are missing, run **setup** first. If a label the mapping names does not exist in the tracker yet, create it (`gh label create`, `glab label create`) on the target recorded in `.msf/tracker.md`, the first time you apply it. Never create labels on an upstream parent or an unreachable tracker.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time; flag transitions that look unusual and ask before proceeding.
 

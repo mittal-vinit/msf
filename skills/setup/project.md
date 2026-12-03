@@ -1,6 +1,6 @@
 # Project profile
 
-Written by msf **setup**. A re-run changes only detected facts: the stack line, the default branch, the commands and their last-run results. Everything else is yours to edit.
+Written by msf **setup**. A re-run changes only detected facts: the stack line, the default branch, the commands and their last-run results, and the tracker target. Everything else is yours to edit.
 
 ## Stack
 <one line: languages, frameworks and versions, package manager>
