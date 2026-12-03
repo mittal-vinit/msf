@@ -15,7 +15,8 @@ Every shipped line traces to runtime evidence. A change that "might help" is a h
    *Out:* the fix in one or two sentences, and the files it touches.
 
 4. **Test first.** This is debug Phase 5, using **tdd** for one cycle: turn the minimised repro into a failing test at the seam from step 2. Watch it fail for the user's reason. If no correct seam exists, write that down as a finding and go on with the red command from step 2 as the check.
-   *Out:* a failing test, or a recorded "no seam" finding.
+   Commit the failing test on its own.
+   *Out:* a committed failing test, or a recorded "no seam" finding.
 
 5. **Fix.** Make the smallest change the evidence justifies. Watch the test pass. Re-run the original, un-minimised red command from step 2 and watch it pass too. Remove every tagged debug log and throwaway harness (**debug** Phase 6).
    *Out:* green test, green original repro, no debug leftovers.
@@ -23,9 +24,9 @@ Every shipped line traces to runtime evidence. A change that "might help" is a h
 6. **Verify.** Run **verify** and pick its depth from verify's own table. Checks and blast radius always run.
    *Out:* the verify report, with every proven finding fixed or listed.
 
-7. **Commit in order.** The failing test lands in its own commit before the fix, so history proves the fix (`sequence-verifiable-units`). The commit message names the hypothesis that turned out true.
+7. **Commit the fix.** It lands after the failing-test commit from step 4, so history proves the fix (`sequence-verifiable-units`). The commit message names the hypothesis that turned out true.
 
-8. **Review.** Run **code-review** on the branch. Fix every Blocker and High finding, then re-run verify's checks.
+8. **Review.** Run **code-review** on the branch. Fix every Blocker and High finding in its own commit, then re-run verify's checks.
 
 9. **Open the PR.** Ask before pushing. Write the body with **pr**. Paste the failing-then-passing output as the evidence.
    **Human gate:** the human reviews the PR. Do not merge.

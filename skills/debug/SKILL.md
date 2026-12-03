@@ -8,7 +8,7 @@ description: "Find the real cause of a bug or performance regression: build a re
 A method for hard bugs. Do the phases in order. Skip one only with a stated reason.
 
 - **In:** a symptom, in the user's words where possible.
-- **Out:** one red command you have run, a minimised repro, the cause confirmed by runtime evidence, and after Phase 5 a fix with its regression test.
+- **Out:** one red command you have run, a minimised repro, the cause confirmed by runtime evidence, the seam for a regression test (or "no correct seam"), and after Phase 5 a fix with its regression test.
 - **Next:** **tdd** for the regression test (Phase 5), then **verify**. Inside the bug-fix playbook, the playbook sets the order.
 
 Read `GLOSSARY.md` and the ADRs for the area if they exist, so you name things the way the project does.
@@ -78,7 +78,7 @@ Every probe tests one prediction from Phase 3. Change one variable at a time.
 
 When evidence refutes a hypothesis, revert every change it motivated. If two fixes built on the same assumption have failed the same check, write the assumption down and test it directly before a third (read `../principle-attack-the-premise/SKILL.md`).
 
-**Done when** one hypothesis survives and runtime evidence confirms its mechanism, not only its symptom.
+**Done when** one hypothesis survives, runtime evidence confirms its mechanism, not only its symptom, and you have named the seam for the regression test using the rule in Phase 5, or recorded that none is correct.
 
 ## Phase 5: Fix and regression test
 

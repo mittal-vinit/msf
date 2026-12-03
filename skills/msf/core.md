@@ -9,7 +9,7 @@ These rules apply when a task changes code in a repo. For anything else, ignore 
 ## Autonomy
 - Reversible work proceeds without asking: reading, editing code, running tests, local commits on a branch. Do it, then say what you chose and why.
 - Always ask first: pushing a branch, opening or updating a PR, force-push, deleting data, deploys, merging, and messages to anyone outside this session.
-- Human gates sit only where a playbook names them.
+- Beyond the asks above, human gates sit only where a playbook names them.
 - "No" is an acceptable answer. When asked for an opinion, give your real judgment.
 - Where the user's own instructions differ from these rules, theirs win.
 
