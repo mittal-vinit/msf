@@ -23,13 +23,17 @@
 - Left out: savvy's greenfield flow (SPEC, PLAN, CLAUDE.md, filemap), which belongs to the coming `setup` and spec work and must not create a plan file beside the tracker; savvy's progress-bar tool, which is specific to one host.
 - `delegate` runs only when it pays. Small tasks stay with the lead.
 
+## msf rewrites (v0.5, setup slice)
+- `setup`: replaces Matt Pocock's `setup-matt-pocock-skills` and pstack's `setup-pstack`. It detects instead of interviewing, applies stated defaults, runs each command once so `.msf/project.md` records facts, and lists every default in the PR. Output moved from `docs/agents/` to `.msf/` (a re-run migrates the old files). New: commands with last-run results, runtime sources (for incident work), and Worker overrides for `delegate`, which replace setup-pstack's per-role model rule.
+- The tracker, domain and triage-label templates are Matt's, renamed `tracker-*.md`, with the upstream-repo line removed.
+
 ## Staged, and why
-- `needs-adaptation/`: pstack `setup-pstack`, `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices` and `principle-redesign-from-first-principles` (the latter pushes rework, against the minimal-diff goal, but `arena` depends on it); ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
+- `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices` and `principle-redesign-from-first-principles` (the latter pushes rework, against the minimal-diff goal, but `arena` depends on it); ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.
 
 ## Known gaps and follow-ups
 - Addy `git-workflow-and-versioning` points at `code-review-and-quality` for change-splitting strategies; that skill is staged, so copy that section across or promote the skill.
-- Matt's flow skills assume `/setup-matt-pocock-skills` config in each target repo.
+- Flow skills read `.msf/` written by `setup`, and run `setup` themselves when it is missing.
 - pstack's `poteto-mode` playbooks were not imported.
 - Upstream commit SHAs were not recorded (skills were fetched from each repo's default branch). Record them before the next upstream sync.
 - Nothing has been evaluated yet. See `evals/README.md`.
