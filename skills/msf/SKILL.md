@@ -31,6 +31,8 @@ When the moment comes up, read and follow the skill.
 | Something is broken or slow and the cause is not obvious | **debug** |
 | Writing a test, or fixing a bug test-first | **tdd** |
 | A design that crosses a function boundary | **architect** |
+| Work that splits into several tasks, or one task big enough to hand off | **delegate** |
+| Parallel coverage, a race, or competing attempts at one artifact | **delegate** (Fan-out, Bake-off) |
 | A number you measured | **benchmark-checklist** |
 | Before you call a change done, or before a PR | **verify** |
 | Writing a PR description | **pr** |

@@ -22,6 +22,6 @@ Each stage has an exit gate. A PR that reaches the end has passed all of them. O
 | 13 | Ship and learn | `shipping-and-launch`, `ci-cd-and-automation`, `canary-watch`, `browser-qa`, `deprecation-and-migration`, `retro`, `correct`, `triage`; scheduled: `improve-codebase-architecture` | No rollback plan; a repeated mistake only documented, not enforced |
 
 ## Not yet filled (staged)
-- Parallel fan-out and bake-offs (`arena`, `swarm`): staged in `skills-staging/needs-adaptation/` until the `delegate` slice. Adversarial review from `interrogate` is now the Adversaries mode of `verify`.
+- Parallel fan-out and bake-offs are now modes of `delegate`. Adversarial review from `interrogate` is the Adversaries mode of `verify`.
 - Write-time lint with config-tamper guard (`plankton-code-quality`): needs the external Plankton tool.
 - Read-only change impact (`change-impact`): references several ECC skills we have not imported.

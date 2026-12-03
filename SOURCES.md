@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (67)
+## Active skills (68)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -74,6 +74,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `debug` | msf, rewritten from mattpocock/skills `diagnosing-bugs` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten in msf form, adds pstack bug-fix rules | scripts/hitl-loop.template.sh |
 | `verify` | msf, merged from ECC `verification-loop` and `santa-method`, pstack `blast-radius` and `interrogate`, Addy `doubt-driven-development` | MIT notices of each source; MIT (c) 2026 Vinit Mittal | merged and rewritten, host-specific detail removed | - |
 | `msf` (hub, core.md, playbooks/) | original (msf), structure after pstack `poteto-mode` | MIT (c) 2026 Vinit Mittal | - | core.md, playbooks/bug-fix.md |
+| `delegate` (SKILL.md, tiering.md, worker.md) | msf, merged from savvy-flow-plus (orchestrator, tiering, worker agents) and pstack `swarm`, `arena`, `poteto-mode` worker rules | MIT (c) 2026 Vinit Mittal; MIT (c) 2026 Lauren Tan | merged and rewritten, host-specific detail moved to `hosts/claude-code/` | tiering.md, worker.md |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
 ## Absorbed into msf skills (removed from `skills/`, kept in git history)
@@ -86,8 +87,11 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `blast-radius` | cursor/plugins (pstack/) | `verify` (Blast radius) |
 | `doubt-driven-development` | addyosmani/agent-skills | `verify` (Doubt) |
 | `interrogate` (was staged) | cursor/plugins (pstack/) | `verify` (Adversaries) |
+| `arena` (was staged) | cursor/plugins (pstack/) | `delegate` (Bake-off) |
+| `swarm` (was staged) | cursor/plugins (pstack/) | `delegate` (Fan-out) |
+| `docs/model-selection.md` | savvy-flow-plus | `delegate/tiering.md` |
 
-## Staged skills (20), not loaded
+## Staged skills (18), not loaded
 
 | Skill | Upstream | License | Status | Helper files copied |
 |---|---|---|---|---|
@@ -99,7 +103,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `tdd` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: alternative (A/B candidate) | - |
 | `tdd-workflow` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | staged: alternative (A/B candidate) | - |
 | `test-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | staged: alternative (A/B candidate) | - |
-| `arena` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `change-impact` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | staged: needs-adaptation | - |
 | `council` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | staged: needs-adaptation | - |
 | `create-verification-skill` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
@@ -109,5 +112,4 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `principle-redesign-from-first-principles` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `reflect` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `setup-pstack` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
-| `swarm` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `typescript-best-practices` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | references/patterns.md |
