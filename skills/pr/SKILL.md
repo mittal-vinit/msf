@@ -9,9 +9,9 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-- **In:** a verified change and its verify report.
+- **In:** a verified and reviewed change, its verify report and its code-review result.
 - **Out:** a PR body built from the template below.
-- **Next:** **code-review**, then the human reviews the PR.
+- **Next:** the human reviews the PR.
 
 Use this template for writing the PR body:
 

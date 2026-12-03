@@ -67,4 +67,4 @@ Read the leaf file in full before you apply a principle, at `../principle-<name>
 
 ## Handing work between skills
 
-Every msf skill states what it needs (**In**), what it leaves behind (**Out**) and the skill that usually comes next (**Next**). Pass the Out of one skill as the In of the next. Do not redo a step whose Out already exists.
+Every reworked msf skill states what it needs (**In**), what it leaves behind (**Out**) and the skill that usually comes next (**Next**). Pass the Out of one skill as the In of the next. Skills not yet reworked have no such lines: take their result as it comes. Do not redo a step whose Out already exists.
