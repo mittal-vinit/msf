@@ -8,7 +8,7 @@ description: "Hand work to worker agents and stay the lead: write self-contained
 You are the lead. You plan, decide, own design and review. Workers execute. Never hand a worker your judgment, and never do a worker's job while it runs.
 
 - **In:** a task, or a set of tickets, with enough context to write briefs.
-- **Out:** accepted work from every task, each checked by you against its brief, plus one line on how well the tiering held.
+- **Out:** the accepted work merged on the task branch with the project's checks run, each task checked by you against its brief, plus one line on how well the tiering held.
 - **Next:** **verify** on the combined change, then **code-review**.
 
 ## Delegate only when it pays
@@ -57,7 +57,7 @@ Pointers: <spec, ticket, files, earlier reports: paths, not pasted text>
 ## 4. Run
 
 - Start independent tasks together, in parallel. Chain dependent ones.
-- Every worker that writes gets its own working copy (a worktree or scratch directory). If your host cannot give one, run writing tasks one after another, never in parallel. Never give two parallel tasks the same files, except race arms and bake-off candidates, which each write in their own copy.
+- Every worker that writes gets its own working copy (a worktree or scratch directory). If your host cannot give one, create the task branch yourself, run writing tasks one after another on it, never in parallel, and name that branch in each brief. Never give two parallel tasks the same files, except race arms and bake-off candidates, which each write in their own copy.
 - Run workers in the background where your host allows, and prepare the next briefs or your review checklist meanwhile. Do not implement in parallel with them.
 - Before you start a task that depends on another, merge the accepted branch it depends on into the task branch, and base the new worker on that.
 - A retry or follow-up goes to a fresh worker, given the original brief, the defect list and the earlier worker's report and branch. Resume an old worker only when the work depends on state that lives in it: its uncommitted changes or a process it still runs.
@@ -85,7 +85,7 @@ At most two returns per task. After that, re-plan, or report the task as blocked
 
 ## 6. Integrate
 
-Merge each accepted worker branch into the task branch, in dependency order, and resolve conflicts yourself. Run the project's checks on the merged result. Then hand the whole change to **verify**. Pushing and opening the PR follow the msf core rules, and only you do them.
+For writing tasks, merge each accepted worker branch into the task branch, in dependency order, and resolve conflicts yourself. Work committed straight onto the task branch needs no merge. Read-only results, race losers and bake-off candidates are not merged: the bake-off grafts by hand. Run the project's checks on the merged result. Then hand the whole change to **verify**. Pushing and opening the PR follow the msf core rules, and only you do them.
 
 ## Fan-out
 
