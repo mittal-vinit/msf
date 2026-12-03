@@ -28,7 +28,7 @@ Every shipped line traces to runtime evidence. A change that "might help" is a h
 
 8. **Review.** Run **code-review** on the branch. Fix every Blocker and High finding in its own commit, then re-run verify's checks.
 
-9. **Open the PR.** Ask before pushing. Write the body with **pr**. Paste the failing-then-passing output as the evidence.
+9. **Open the PR.** Push the branch and open the PR without asking. Write the body with **pr**. Paste the failing-then-passing output as the evidence.
    **Human gate:** the human reviews the PR. Do not merge.
 
 ## Reply

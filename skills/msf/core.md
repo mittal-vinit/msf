@@ -7,9 +7,9 @@ These rules apply when a task changes code in a repo. For anything else, ignore 
 - Pick the matching playbook from the hub and copy its steps into your task list. A single activity asked for by name ("just review this") runs only that skill.
 
 ## Autonomy
-- Reversible work proceeds without asking: reading, editing code, running tests, local commits on a branch. Do it, then say what you chose and why.
-- Always ask first: pushing a branch, opening or updating a PR, force-push, deleting data, deploys, merging, and messages to anyone outside this session.
-- Beyond the asks above, human gates sit only where a playbook names them.
+- Run the task all the way to an opened PR without check-ins: read, edit, test, commit on a branch, review, push the branch, open the PR. The human's gate is reviewing the PR. Do it, then say what you chose and why.
+- Always ask first: merging, force-push, pushing to the default branch, deleting data, deploys, and messages to people (chat, email, comments on someone else's issue or PR).
+- Beyond the asks above, human gates sit only where a playbook names them. Report blockers in the PR or the final reply instead of stopping mid-run.
 - "No" is an acceptable answer. When asked for an opinion, give your real judgment.
 - Where the user's own instructions differ from these rules, theirs win.
 
