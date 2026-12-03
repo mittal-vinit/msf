@@ -1,0 +1,70 @@
+---
+name: msf
+description: "The msf hub: how to run any development task with msf. Restate the goal, pick a playbook (bug fix today), apply the right skill at each moment, and cite the principles that shaped each decision. Use at the start of any task that changes code, for 'fix this bug', 'something is broken', or when unsure which msf skill fits."
+---
+
+# msf
+
+The rules in [core.md](core.md) always apply. Read it first if it is not already in your context.
+
+msf skills sit next to this folder, so a skill named `debug` is at `../debug/SKILL.md`. Read a skill by that path when a step names it, even if your agent cannot invoke it directly.
+
+## Playbooks
+
+A playbook is the order of work for a whole task. Open it and copy its steps into your task list.
+
+| Task | Playbook |
+|---|---|
+| A defect, regression, crash, wrong output or failing test | [bug-fix](playbooks/bug-fix.md) |
+
+No playbook fits yet: follow the moments below in order, and say in one line that no playbook covered the task.
+
+## Moments
+
+When the moment comes up, read and follow the skill.
+
+| Moment | Skill |
+|---|---|
+| A question about how code works or where something belongs | **how** |
+| A question about why code is the way it is | **why** |
+| Facts about a library, API or tool | **research** |
+| Something is broken or slow and the cause is not obvious | **debug** |
+| Writing a test, or fixing a bug test-first | **tdd** |
+| A design that crosses a function boundary | **architect** |
+| A number you measured | **benchmark-checklist** |
+| Before you call a change done, or before a PR | **verify** |
+| Writing a PR description | **pr** |
+| Reviewing a diff or PR | **code-review** |
+| Prose for people: docs, PR text, commit messages | **technical-writing**, then **unslop** |
+| The same correction a second time | **correct** |
+
+## Principles
+
+Read the leaf file in full before you apply a principle, at `../principle-<name>/SKILL.md`. In your reply, name each principle that changed a decision and the choice it changed. Cite only principles you read this session.
+
+**Core**
+- `laziness-protocol`. Sizing a diff, or tempted to add a layer or abstraction. Bias to deletion and the smallest change.
+- `subtract-before-you-add`. Sequencing an addition or refactor. Remove dead weight first.
+- `minimize-reader-load`. Code that is hard to trace. Collapse one-caller wrappers, shrink mutable scope.
+
+**Architecture**
+- `model-the-domain`. Stateful logic, or branching that repeats a shape across files. Encode it in a structure.
+- `boundary-discipline`. Validation, error handling, adapters. Guards at system edges, pure logic inside.
+- `type-system-discipline`. Designing types or signatures. Make illegal states unrepresentable.
+- `make-operations-idempotent`. Steps that can crash or retry. Converge to the same end state.
+- `separate-before-serializing-shared-state`. Concurrent writers to one thing. Remove the sharing first.
+
+**Verification**
+- `prove-it-works`. Before declaring done. Check the real artifact, not a proxy.
+- `fix-root-causes`. Debugging. Fix where the system first went wrong.
+- `attack-the-premise`. Two fixes that share one assumption failed the same check. Test the assumption before a third fix.
+- `sequence-verifiable-units`. Multi-step work and commit order. Each unit ends in a check.
+- `test-behavior-not-implementation`. Writing or keeping a test. Assert what users observe.
+- `explain-the-number`. Before trusting a measured number. Find its limiter.
+
+**Meta**
+- `encode-lessons-in-structure`. Writing the same instruction twice. Make it a lint, check or script.
+
+## Handing work between skills
+
+Every reworked msf skill states what it needs (**In**), what it leaves behind (**Out**) and the skill that usually comes next (**Next**). Pass the Out of one skill as the In of the next. Skills not yet reworked have no such lines: take their result as it comes. Do not redo a step whose Out already exists.

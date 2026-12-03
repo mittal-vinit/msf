@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (68)
+## Active skills (67)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -15,7 +15,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `constraint-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | test-driven-development->tdd; interview-me->grilling; code-review-and-quality->code-review | references/floor-guard.md, scripts/quality-gate.mjs |
 | `context-engineering` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `deprecation-and-migration` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
-| `doubt-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | test-driven-development->tdd; debugging-and-error-recovery->diagnosing-bugs; code-review-and-quality->code-review | - |
 | `git-workflow-and-versioning` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `incremental-implementation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | test-driven-development->tdd | - |
 | `observability-and-instrumentation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs | - |
@@ -27,12 +26,9 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `canary-watch` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `e2e-testing` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `iterative-retrieval` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
-| `santa-method` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `search-first` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
-| `verification-loop` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `architect` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `benchmark-checklist` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
-| `blast-radius` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `correct` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `how` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | Cursor Task-tool wording -> generic read-only subagent | - |
 | `in-your-own-words` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
@@ -55,7 +51,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `why` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius` | - |
 | `codebase-design` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | DEEPENING.md, DESIGN-IT-TWICE.md |
-| `diagnosing-bugs` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | scripts/hitl-loop.template.sh |
 | `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
 | `grill-me` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `grill-with-docs` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
@@ -75,9 +70,24 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `triage` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | AGENT-BRIEF.md, OUT-OF-SCOPE.md |
 | `wayfinder` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `writing-for-agents` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | SKILL-MECHANICS.md |
+| `principle-attack-the-premise` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none (fetched 2026-12-03, upstream eb55343) | - |
+| `debug` | msf, rewritten from mattpocock/skills `diagnosing-bugs` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten in msf form, adds pstack bug-fix rules | scripts/hitl-loop.template.sh |
+| `verify` | msf, merged from ECC `verification-loop` and `santa-method`, pstack `blast-radius` and `interrogate`, Addy `doubt-driven-development` | MIT notices of each source; MIT (c) 2026 Vinit Mittal | merged and rewritten, host-specific detail removed | - |
+| `msf` (hub, core.md, playbooks/) | original (msf), structure after pstack `poteto-mode` | MIT (c) 2026 Vinit Mittal | - | core.md, playbooks/bug-fix.md |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
-## Staged skills (21), not loaded
+## Absorbed into msf skills (removed from `skills/`, kept in git history)
+
+| Former skill | Upstream | Now part of |
+|---|---|---|
+| `diagnosing-bugs` | mattpocock/skills | `debug` |
+| `verification-loop` | affaan-m/ECC | `verify` (Checks) |
+| `santa-method` | affaan-m/ECC | `verify` (Two reviewers) |
+| `blast-radius` | cursor/plugins (pstack/) | `verify` (Blast radius) |
+| `doubt-driven-development` | addyosmani/agent-skills | `verify` (Doubt) |
+| `interrogate` (was staged) | cursor/plugins (pstack/) | `verify` (Adversaries) |
+
+## Staged skills (20), not loaded
 
 | Skill | Upstream | License | Status | Helper files copied |
 |---|---|---|---|---|
@@ -93,7 +103,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `change-impact` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | staged: needs-adaptation | - |
 | `council` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | staged: needs-adaptation | - |
 | `create-verification-skill` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
-| `interrogate` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `maintain-verification-skill` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `no-comments` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `plankton-code-quality` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | staged: needs-adaptation | - |

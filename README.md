@@ -8,12 +8,14 @@ msf is assembled from MIT-licensed skills by Matt Pocock, Addy Osmani, Lauren Ta
 
 | Path | What it is |
 |---|---|
+| `skills/msf/` | **The hub.** `core.md` (always-on rules), `SKILL.md` (moments, principles, playbooks) and `playbooks/`. Start here. |
 | `skills/` | **Active** skills (flat, one folder per skill, each with `SKILL.md`). This is what the plugin loads. |
+| `hosts/` | Thin adapters that load msf into one agent. Nothing under `skills/` names an agent product. |
 | `skills-staging/needs-adaptation/` | Skills we want but that are tied to one host or an external tool (Cursor paths, model slugs, Plankton). Not loaded. |
 | `skills-staging/alternatives/` | Upstream skills that overlap an active one (for example Addy's TDD vs Matt's `tdd`). Kept for A/B runs in `evals/`. Not loaded. |
 | `docs/funnel.md` | The stages, which skill fills each, and the exit gate for each. |
 | `docs/porting-notes.md` | What we changed from upstream, and why. |
-| `AGENTS.md` | The operating contract any agent follows in this factory. |
+| `AGENTS.md` | Rules for agents changing msf itself. |
 | `evals/` | The loop for improving skills: a fixed task set, baselines, results. |
 | `scripts/check_skills.py` | Validator, run in CI (`.github/workflows/validate.yml`). |
 
@@ -28,11 +30,13 @@ As a Claude Code plugin:
 
 Then, in a target repo, run `/setup-matt-pocock-skills` once (issue tracker, triage labels, where `GLOSSARY.md` and ADRs live). Most flow skills assume that config.
 
-Typical run: `grill-with-docs` -> `to-spec` -> `to-tickets` -> `implement-spec` (uses `tdd`, then `code-review`) -> `pr`, with the security, performance, and cross-verification skills applied at their gates. See [docs/funnel.md](docs/funnel.md).
+The plugin loads `skills/msf/core.md` into every session. Describe the task and the hub picks the playbook. For a bug: `debug` -> `tdd` -> `verify` -> `pr`, with a human review of the PR at the end. For any other agent, see [hosts/README.md](hosts/README.md).
+
+Tasks without a playbook yet follow the hub's Moments table and the stage map in [docs/funnel.md](docs/funnel.md).
 
 ## Status
 
-v1. Skills keep their **upstream names** so cross-references keep working (no `msf-` prefix yet). Nothing here has been evaluated end to end; the first job is to build the eval task set in `evals/`.
+v0.3. msf is moving from a collection of copied skills to one line with one owner skill per job, a slice at a time. Done: the hub, `core.md`, the Claude Code adapter, and the bug-fix path (`debug`, `tdd`, `verify`, `pr`). Next: `delegate`, `setup`, then the other stages. Skills not yet reworked keep their upstream names. Nothing has been evaluated end to end yet (see `evals/`).
 
 ## Contributing / changing a skill
 

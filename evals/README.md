@@ -18,5 +18,5 @@ Skills are prompts, so "training" means: run real tasks, find where the factory 
 
 ## Good first experiments
 - Matt `tdd` vs Addy `test-driven-development` (staged in `alternatives/`)
-- `santa-method` vs `doubt-driven-development` as the cross-verification gate
+- `verify` depth: checks and blast radius only vs adding doubt, on the same tasks
 - With and without the pstack principles (do they change diffs or just add context cost?)
