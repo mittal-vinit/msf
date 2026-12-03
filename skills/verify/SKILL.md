@@ -9,7 +9,7 @@ Try to break the change. A write-up that sounds right is worth nothing on its ow
 
 - **In:** a change (a diff, branch or PR) and what it is meant to do (the ticket, spec or bug's done-when).
 - **Out:** a verify report: check results, the safety fact with its proof level, proven findings, and what was cleared.
-- **Next:** fix proven findings in the calling playbook, then **pr**. Verify reports. It does not fix.
+- **Next:** fix proven findings in the calling playbook, then **code-review**. Verify reports. It does not fix.
 
 ## Safety
 
