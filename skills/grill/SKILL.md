@@ -1,6 +1,6 @@
 ---
 name: grill
-description: "Interview the user until you share one understanding of a plan, idea or request: restate their goal, then ask every open decision in rounds, each with your recommended answer, recording settled terms and decisions as you go. Use when the user says 'grill me', 'stress-test this', 'are we sure?', 'interview me', 'in your own words', or wants a plan or design sharpened before a spec."
+description: "Interview the user until you share one understanding of a plan, idea or request: restate their goal, then ask every open decision in rounds, each with your recommended answer, recording settled terms and decisions as you go. Use when the user says 'grill me', 'stress-test this plan', 'interview me about this', 'in your own words', or wants a plan or design sharpened before a spec."
 ---
 
 # Grill
@@ -8,10 +8,10 @@ description: "Interview the user until you share one understanding of a plan, id
 Reach one shared understanding with the user before anything gets written down or built. Facts are yours to find. Decisions are the user's.
 
 - **In:** a plan, idea or request, and a user in the session.
-- **Out:** the user's confirmation that you share their understanding, a list of the decisions made, and new terms and hard-to-reverse decisions recorded by **domain-modeling**.
+- **Out:** the user's confirmation that you share their understanding, a list of the decisions made (which **spec** carries into Implementation decisions), and new terms and hard-to-reverse decisions recorded by **domain-modeling**.
 - **Next:** **spec**, or **tickets** directly when the work is already clear, or the map in **tickets** when it is too big for one session.
 
-Grilling needs a person answering. When nobody is (an unattended run, a scheduled job), do not answer your own questions: write the open decisions down as blockers in your reply or the PR, with your recommended answer for each.
+Grilling needs a person answering. When nobody is (an unattended run, a scheduled job), do not grill and do not answer your own questions. Write each open decision with your recommended answer, marked "assumed", and go on as the msf core says: **spec** lists them under Open questions, or the PR does.
 
 ## 1. Restate
 
@@ -28,7 +28,7 @@ Listen for the gap between what was asked and what is wanted. "A dashboard" may 
 
 Treat the work as a tree of decisions: each one opens the decisions that hang off it. The **frontier** is every decision whose prerequisites are settled, the questions you can ask now without guessing at answers you have not heard.
 
-Before you ask, look up every fact you can (code, docs, the tracker, `.msf/project.md`). Never ask the user something you could find yourself. If a lookup is slow, start it and ask the questions that do not depend on it.
+Before you ask, look up every fact you can (code, docs, the tracker, `.msf/project.md`). Never ask the user something you could find yourself. Hand a slow lookup to a fresh-context worker (see **delegate**) and ask the questions that do not depend on it now. Only the questions downstream of a running lookup wait.
 
 ## 3. Ask in rounds
 

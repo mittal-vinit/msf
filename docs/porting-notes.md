@@ -29,7 +29,7 @@
 
 ## msf rewrites (v0.6, define slice)
 - `grill`: one skill for `grilling`, `grill-me`, `grill-with-docs`, `in-your-own-words` and staged `interview-me`. Keeps Matt's design tree and rounds. Adds the restatement with a confidence number and the asked-vs-wanted check from Addy, records terms and ADRs through `domain-modeling` every time, and refuses to answer its own questions when no person is present.
-- `spec`: Matt's `to-spec`, with a threat step (security-and-hardening) and an interface step (api-and-interface-design) folded in, and an Open questions section. Seams no longer need a check-in: grill settles them, or the spec states them for review.
+- `spec`: Matt's `to-spec`, with steps that run the threat model from security-and-hardening and contract design from api-and-interface-design (both still own those), and an Open questions section. Seams no longer need a check-in: grill settles them, or the spec states them for review.
 - `tickets`: Matt's `to-tickets`, plus `wayfinder` kept whole as `tickets/map.md`. The `wayfinder:` labels stay so existing maps keep working. The approval step stays a human gate, skipped only when the user said to run without check-ins.
 
 ## Staged, and why

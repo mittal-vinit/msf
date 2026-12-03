@@ -56,7 +56,7 @@ Report what you found in two lines, then ask only what's left.
 
 ### Step 2: Four questions, each with a default
 
-Follow the question discipline from **grill** (each question carries your recommended answer), with one change: every question here has a default, so "I don't know" is a complete answer that still produces a working config.
+Borrow one habit from **grill**: number each question and give your recommended answer. Its rounds and closing gate do not apply here. One change: every question here has a default, so "I don't know" is a complete answer that still produces a working config.
 
 ```
 Q1: Beyond the floor, which of these do you want enforced?

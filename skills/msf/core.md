@@ -9,7 +9,7 @@ These rules apply when a task changes code in a repo. For anything else, ignore 
 ## Autonomy
 - Run the task all the way to an opened PR without check-ins: read, edit, test, commit on a branch, review, push the branch, open the PR. The human's gate is reviewing the PR. Do it, then say what you chose and why.
 - Always ask first: merging, force-push, pushing to the default branch, deleting data, deploys, and messages to people (chat, email, comments on someone else's issue or PR).
-- Beyond the asks above, human gates sit only where a playbook or skill names them. Report blockers in the PR or the final reply instead of stopping mid-run.
+- Beyond the asks above, human gates sit only where a playbook or skill names them, and hold only while the user is in the session. In an unattended run, go on with your recommended answer at each gate, mark it "assumed", and list every assumption in the PR or final reply. Report blockers in the PR or the final reply instead of stopping mid-run.
 - "No" is an acceptable answer. When asked for an opinion, give your real judgment.
 - Where the user's own instructions differ from these rules, theirs win.
 

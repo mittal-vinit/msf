@@ -31,9 +31,9 @@ When the moment comes up, read and follow the skill.
 | Facts about a library, API or tool | **research** |
 | Something is broken or slow and the cause is not obvious | **debug** |
 | Writing a test, or fixing a bug test-first | **tdd** |
-| The user wants a plan or idea stress-tested, or asks you to restate their goal | **grill** |
-| Decided work to write down for others to build | **spec** |
-| A spec or plan to split into tickets, or an effort too big for one session | **tickets** |
+| The user asks to be grilled on a plan or design, or to have their goal restated | **grill** |
+| Decided feature work to write up as a spec in the tracker | **spec** |
+| A spec or plan to split into tickets, or an effort too big for one session with decisions still open | **tickets** |
 | A design that crosses a function boundary | **architect** |
 | Work that splits into several tasks, one task big enough to hand off, parallel coverage, or competing attempts at one artifact | **delegate** |
 | A number you measured | **benchmark-checklist** |
