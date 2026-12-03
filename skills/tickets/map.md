@@ -2,11 +2,11 @@
 
 Part of **tickets**. Map labels use the `wayfinder:` prefix.
 
-- **In:** a loose idea too big for one session, and a user in the session.
+- **In:** a loose idea too big for one session, and a user in the session. Charting creates issues and pushes branches, so chart only when the user asked for a map.
 - **Out:** a map issue whose decision tickets are all closed, and a clear way to the destination.
 - **Next:** **spec** or **tickets** for what the map decided.
 
-A loose idea too big for one session arrives in fog: the way from here to the **destination** is not visible yet. The job is to find that way, not to charge at the destination. Chart the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
+A loose idea too big for one session arrives in fog: the way from here to the **destination** is not visible yet. The job is to find that way, not to charge at the destination. Chart the way as a **shared map** on the repo's issue tracker, then work its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
 

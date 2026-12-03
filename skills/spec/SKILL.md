@@ -8,7 +8,7 @@ description: "Turn what has been discussed into a spec and publish it to the pro
 Write down what was decided so anyone, person or agent, can build it without the conversation. Do not interview the user: synthesize what you already know, and list what is still open.
 
 - **In:** a shared understanding (usually from **grill**) and the code it touches.
-- **Out:** one spec issue in the tracker with every decision, its test seams and its threats. It carries no `ready-for-agent` label: only the tickets cut from it do.
+- **Out:** one spec, published as a tracker issue when asked (otherwise in the reply), with every decision, its test seams and its threats. It carries no `ready-for-agent` label: only the tickets cut from it do.
 - **Next:** **tickets**.
 
 The tracker and its labels are in `.msf/tracker.md` and `.msf/triage-labels.md`. If they are missing, run **setup** first.
