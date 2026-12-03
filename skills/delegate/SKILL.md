@@ -20,7 +20,7 @@ Do the work yourself when it is one small task, or when a brief would take longe
 
 ## Your host
 
-Your host map, loaded with the msf core or at `hosts/<host>/map.md`, says how to start a worker for each role and which real model and effort each class and level means. With no map, start generic workers, leave model and effort unset, and say so. If your agent cannot start workers at all, run each brief yourself in order, keep the review in step 5, and say the run was inline.
+Your host map, loaded with the msf core or at `hosts/<host>/map.md`, says how to start a worker for each role and which real model and effort each class and level means. The **Worker overrides** in `.msf/project.md` change it for this project. With no map, start generic workers, leave model and effort unset, and say so. If your agent cannot start workers at all, run each brief yourself in order, keep the review in step 5, and say the run was inline.
 
 ## 1. Plan
 

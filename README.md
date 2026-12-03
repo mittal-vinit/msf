@@ -28,7 +28,7 @@ As a Claude Code plugin:
 /plugin install msf@msf
 ```
 
-Then, in a target repo, run `/setup-matt-pocock-skills` once (issue tracker, triage labels, where `GLOSSARY.md` and ADRs live). Most flow skills assume that config.
+In a target repo, msf runs `setup` on first use: it detects the stack, commands, tracker, domain docs and runtime sources and writes `.msf/project.md`. Most flow skills assume that config.
 
 The plugin loads `skills/msf/core.md` into every session. Describe the task and the hub picks the playbook. For a bug: `debug` -> `tdd` -> `verify` -> `pr`, with a human review of the PR at the end. For any other agent, see [hosts/README.md](hosts/README.md).
 
@@ -36,7 +36,7 @@ Tasks without a playbook yet follow the hub's Moments table and the stage map in
 
 ## Status
 
-v0.4. msf is moving from a collection of copied skills to one line with one owner skill per job, a slice at a time. Done: the hub, `core.md`, the Claude Code adapter, the bug-fix path (`debug`, `tdd`, `verify`, `pr`), and `delegate` (lead and tiered workers, fan-out, bake-off). Next: `setup`, then the other stages. Skills not yet reworked keep their upstream names. Nothing has been evaluated end to end yet (see `evals/`).
+v0.5. msf is moving from a collection of copied skills to one line with one owner skill per job, a slice at a time. Done: the hub, `core.md`, the Claude Code adapter, the bug-fix path (`debug`, `tdd`, `verify`, `pr`), `delegate` (lead and tiered workers, fan-out, bake-off) and `setup`. Next: the other stages, then `incident`. Skills not yet reworked keep their upstream names. Nothing has been evaluated end to end yet (see `evals/`).
 
 ## Contributing / changing a skill
 

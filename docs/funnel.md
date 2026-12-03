@@ -6,7 +6,7 @@ Each stage has an exit gate. A PR that reaches the end has passed all of them. O
 
 | # | Stage | Skills | Exit gate (reject if...) |
 |---|---|---|---|
-| 0 | Foundation (once per repo) | `setup-matt-pocock-skills`, `constraint-driven-development`, `context-engineering` | No tracker config, no written quality bar |
+| 0 | Foundation (once per repo) | `setup`, `constraint-driven-development`, `context-engineering` | No tracker config, no written quality bar |
 | 1 | Discover | `why`, `how`, `research`, `search-first`, `source-driven-development` | Claims not traced to a primary source, or a new dependency where existing code or the stdlib would do |
 | 2 | Grill | `grill-with-docs` (= `grilling` + `domain-modeling`), `in-your-own-words`, `grill-me` for plans | Open branches in the design tree, or no human confirmation |
 | 3 | Spec | `to-spec`, `security-and-hardening` (threat model, abuse cases), `api-and-interface-design`, `wayfinder` for work too big for one session | No testable stories, no agreed test seams, no named trust boundaries |

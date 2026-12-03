@@ -25,7 +25,7 @@ These rules apply when a task changes code in a repo. For anything else, ignore 
 
 ## Sources of truth
 - Specs and tickets: the project's issue tracker. Do not keep a parallel plan file.
-- Project commands, tracker and paths: `.msf/project.md` when present. Never guess a command. Write "unknown" and mark what depends on it as unverified.
+- Project commands, tracker, paths and runtime sources: `.msf/project.md`. If it is missing when a step needs it, run **setup** first. Never guess a command. Write "unknown" and mark what depends on it as unverified.
 - Domain words: `GLOSSARY.md`. Hard-to-reverse decisions: `docs/adr/`. Quality bar: `CONSTRAINTS.md`.
 
 ## Writing the reply

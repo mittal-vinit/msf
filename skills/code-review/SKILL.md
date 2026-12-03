@@ -27,7 +27,7 @@ A review predicts what will break, with evidence. Four questions drive it:
   `git fetch -q origin pull/<n>/head`, then `git show FETCH_HEAD:<path>`, or a throwaway
   `git worktree add --detach <scratch>/wt-<n> FETCH_HEAD` (remove it after).
 - **Spec source**, in order: ticket keys in the title, branch or commits, fetched through the
-  tracker workflow in `docs/agents/issue-tracker.md`; a path the user passed; a spec under
+  tracker workflow in `.msf/tracker.md`; a path the user passed; a spec under
   `docs/`, `specs/` or `.scratch/` matching the branch. None found: say the intent came from the
   PR text only, and skip the spec axis.
 - Write the **intent** down before reading code. Treat the PR's "how this was tested" as a claim

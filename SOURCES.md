@@ -63,7 +63,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `prototype` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | LOGIC.md, UI.md |
 | `research` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `retro` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
-| `setup-matt-pocock-skills` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | issue-tracker-local.md, domain.md, issue-tracker-github.md, issue-tracker-gitlab.md, triage-labels.md |
 | `tdd` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | mocking.md, tests.md |
 | `to-spec` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `to-tickets` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
@@ -75,6 +74,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `verify` | msf, merged from ECC `verification-loop` and `santa-method`, pstack `blast-radius` and `interrogate`, Addy `doubt-driven-development` | MIT notices of each source; MIT (c) 2026 Vinit Mittal | merged and rewritten, host-specific detail removed | - |
 | `msf` (hub, core.md, playbooks/) | original (msf), structure after pstack `poteto-mode` | MIT (c) 2026 Vinit Mittal | - | core.md, playbooks/bug-fix.md |
 | `delegate` (SKILL.md, tiering.md, worker.md) | msf, merged from savvy-flow-plus (https://github.com/mittal-vinit/savvy-flow-plus, own work; orchestrator, tiering, worker agents) and pstack `swarm`, `arena`, `poteto-mode` worker rules | MIT (c) 2026 Vinit Mittal; MIT (c) 2026 Lauren Tan | merged and rewritten, host-specific detail moved to `hosts/claude-code/` | tiering.md, worker.md |
+| `setup` | msf, rewritten from mattpocock/skills `setup-matt-pocock-skills`, absorbs pstack `setup-pstack` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: detect, run commands, write `.msf/`; templates renamed | project.md, tracker-github.md, tracker-gitlab.md, tracker-local.md, domain.md, triage-labels.md |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
 ## Absorbed into msf skills (removed from `skills/`, kept in git history)
@@ -90,8 +90,10 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `arena` (was staged) | cursor/plugins (pstack/) | `delegate` (Bake-off) |
 | `swarm` (was staged) | cursor/plugins (pstack/) | `delegate` (Fan-out) |
 | `docs/model-selection.md` | savvy-flow-plus | `delegate/tiering.md` |
+| `setup-matt-pocock-skills` | mattpocock/skills | `setup` |
+| `setup-pstack` (was staged) | cursor/plugins (pstack/) | `setup` (Worker overrides) |
 
-## Staged skills (18), not loaded
+## Staged skills (17), not loaded
 
 | Skill | Upstream | License | Status | Helper files copied |
 |---|---|---|---|---|
@@ -111,5 +113,4 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `plankton-code-quality` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | staged: needs-adaptation | - |
 | `principle-redesign-from-first-principles` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `reflect` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
-| `setup-pstack` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `typescript-best-practices` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | references/patterns.md |
