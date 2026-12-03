@@ -17,8 +17,14 @@
 - `msf` hub and `core.md`: msf's own. The structure follows pstack's `poteto-mode` (trigger map, principle index, playbooks). The bug-fix playbook adapts pstack's.
 - The four absorbed skills were deleted from `skills/`. Git history keeps them.
 
+## msf rewrites (v0.4, delegate slice)
+- `delegate`: the lead-and-workers flow from savvy-flow-plus (brief first, six-signal tiering, five roles with their own rules, adversarial review, defect-type escalation, two-return cap, tiering-accuracy line), plus pstack's `swarm` (Fan-out), `arena` (Bake-off) and `poteto-mode` worker rules (never ask the human, no gates above the brief's bar, fresh worker for every retry). Generic model classes (small, standard, strong, top) and effort levels replace product names; `hosts/claude-code/map.md` maps them.
+- Worker rules live once, in `skills/delegate/worker.md`. Every brief's first line points to it, so any host's subagents get them. The Claude Code agent files under `hosts/claude-code/agents/` carry only the role's model, effort and a fallback.
+- Left out: savvy's greenfield flow (SPEC, PLAN, CLAUDE.md, filemap), which belongs to the coming `setup` and spec work and must not create a plan file beside the tracker; savvy's progress-bar tool, which is specific to one host.
+- `delegate` runs only when it pays. Small tasks stay with the lead.
+
 ## Staged, and why
-- `needs-adaptation/`: pstack `arena`, `swarm`, `setup-pstack`, `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices` and `principle-redesign-from-first-principles` (the latter pushes rework, against the minimal-diff goal, but `arena` depends on it); ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
+- `needs-adaptation/`: pstack `setup-pstack`, `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices` and `principle-redesign-from-first-principles` (the latter pushes rework, against the minimal-diff goal, but `arena` depends on it); ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.
 
 ## Known gaps and follow-ups

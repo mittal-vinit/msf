@@ -14,7 +14,7 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Start every subagent with a fresh context window.
 
-Set each subagent's model and effort with [`model-selection`](../../docs/model-selection.md): score each ticket for implementers, the exploration brief for the explorer; a merger with no conflicts scores all zeros.
+Brief, tier and review every subagent the way **delegate** does (its steps 3 to 5): each brief opens with delegate's worker.md line and a role from [delegate's tiering](../delegate/tiering.md). Score each ticket for implementers, the exploration brief for the explorer; a merger with no conflicts scores all zeros.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -33,7 +33,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - calls the Skill tool with `tdd` to build the ticket;
    - merges the integration branch tip into its own branch before reporting done
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
+5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent** whose brief names the integration branch as its merge target.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
