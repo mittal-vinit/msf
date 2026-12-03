@@ -27,7 +27,7 @@ When the feature touches who can reach what, user input that something acts on, 
 
 ## 4. Write and publish
 
-Write the spec from the template. Publish it to the tracker when the user asked for a spec or a playbook step says to; otherwise give it in your reply. Do not add a triage label. Give the link in your reply.
+Write the spec from the template. Publish it to the tracker when the user asked for a spec or a playbook step says to; otherwise give the spec in your reply. Do not add a triage label. When published, give the link.
 
 <spec-template>
 
