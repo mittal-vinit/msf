@@ -12,7 +12,7 @@ Move issues on the project issue tracker through a small state machine of triage
 - **Out:** each issue or PR with one category and one state role, and the matching comment: an agent brief, triage notes or a closing reason.
 - **Next:** `ready-for-agent` items go to **implement**; settled terms and decisions go to **domain-modeling** through **grill**.
 
-Comments, labels, new labels and closing are visible to other people. Show the exact comment and action first, and act on the maintainer's go-ahead (the msf core's ask-first rule for messages). In an unattended run, prepare drafts and post nothing.
+Comments, labels, new labels and closing are visible to other people. Show the exact comment and action first, and act on the maintainer's go-ahead (the msf core's ask-first rule for messages). In an unattended run, post nothing: put each draft comment and recommended role change in the final reply, marked "assumed".
 
 If this repo treats external pull requests as a request surface (see `.msf/tracker.md`), triage covers them too: **a PR is an issue with attached code**, using the same roles, same states, and same machine, with a few deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR per the tracker config.
 
@@ -46,7 +46,7 @@ For a PR, the same states read against the attached code: `ready-for-agent` mean
 
 Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
-These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. It lives in `.msf/tracker.md` (labels in `.msf/triage-labels.md`). If those files are missing, run **setup** first. If a label the mapping names does not exist in the tracker yet, create it (`gh label create`, `glab label create`) on the target recorded in `.msf/tracker.md`, the first time you apply it. Never create labels on an upstream parent or an unreachable tracker.
+These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. It lives in `.msf/tracker.md` (labels in `.msf/triage-labels.md`). If those files are missing, run **setup** first. If a label the mapping names does not exist in the tracker yet, create it after the go-ahead (`gh label create`, `glab label create`) on the target recorded in `.msf/tracker.md`, the first time you apply it. Never create labels on an upstream parent or an unreachable tracker.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time; flag transitions that look unusual and ask before proceeding.
 
@@ -93,7 +93,7 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 ## Quick state override
 
-If the maintainer says "move #42 to ready-for-agent", trust them and apply the role directly. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
+If the maintainer says "move #42 to ready-for-agent", trust their call and skip the recommendation; the go-ahead rule above still applies to what gets posted. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
 
 ## Needs-info template
 

@@ -90,6 +90,6 @@ Done when a grep for the old tool's name, binary and suppression syntax returns 
 
 ## 7. Verify
 
-On a throwaway branch off the cutover branch, push the planted violations from step 4 and confirm each fails CI; then delete that branch. Note the rollback (revert the cutover commits) in the report, and put the report's path in the PR description.
+On your own throwaway branch off the cutover branch (never the default branch; pushing and deleting it needs no ask), push the planted violations from step 4 and confirm each fails CI; then delete that branch. Note the rollback (revert the cutover commits) in the report, and put the report's path in the PR description.
 
 Done when every planted violation failed the real CI and the report records the rollback.

@@ -27,6 +27,6 @@ Skills that read or write a repo's standards (**code-review**, **setup**, **cont
 
 ## Session logs
 
-**retro** reads past sessions where the host keeps them. Claude Code: one JSONL file per session under `~/.claude/projects/<project-path>/`. Hosts with no local logs: retro works from the current session only.
+**retro** reads past sessions where the host keeps them. Claude Code: one JSONL file per session under `<config dir>/projects/<project-path>/`, where the config dir is `~/.claude` unless `CLAUDE_CONFIG_DIR` moves it. Hosts with no local logs: retro works from the current session only.
 
 To add a host: write its folder here, with the files that host needs and a short note on anything it cannot do (for example, no subagents, so **verify** runs its reviewers inline and marks them degraded).
