@@ -2,7 +2,7 @@
 
 A **development factory**: a set of agent skills that turns an idea into a merged PR through gated stages (discover, grill, spec, tickets, implement, test, performance, cross-verify, PR, review, ship), where each stage has an explicit exit gate and a skill that enforces it.
 
-msf is written and maintained by Vinit Mittal, released under the [MIT license](LICENSE). Some skills build on MIT-licensed work by others; their license notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+msf is created and maintained by Vinit Mittal, released under the [MIT license](LICENSE). Several skills are adapted from MIT-licensed projects; their copyright notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Layout
 

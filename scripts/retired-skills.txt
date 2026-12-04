@@ -9,7 +9,6 @@ doubt-driven-development	verify (Doubt)
 interrogate	verify (Adversaries)
 arena	delegate (Bake-off)
 swarm	delegate (Fan-out)
-docs/model-selection.md	delegate/tiering.md
 grilling	grill
 grill-me	grill
 grill-with-docs	grill
@@ -34,13 +33,10 @@ browser-testing-with-devtools	browser-testing (renamed; inspect while building)
 canary-watch	shipping-and-launch (post-deploy watch: canary.md)
 codebase-design	architect (vocabulary.md, deepening.md, design-it-twice.md)
 improve-codebase-architecture	architect (Improve what exists: improve.md, report.md)
-Skill	License
----	---
 code-review-and-quality	dropped, not part of msf
 debugging-and-error-recovery	dropped, not part of msf
 planning-and-task-breakdown	dropped, not part of msf
 spec-driven-development	dropped, not part of msf
-tdd	dropped, not part of msf
 tdd-workflow	dropped, not part of msf
 test-driven-development	dropped, not part of msf
 change-impact	dropped, not part of msf

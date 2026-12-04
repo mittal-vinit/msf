@@ -39,8 +39,17 @@ def retired_names():
     if not os.path.exists(p):
         errors.append("scripts/retired-skills.txt is missing, so retired skill names cannot be checked")
         return set()
-    lines = [l.split("\t")[0].strip() for l in read(p).splitlines() if l.strip() and not l.startswith("#")]
-    return set(lines) - active
+    names = set()
+    for line in read(p).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        name = line.split("\t")[0].strip()
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
+            errors.append(f"scripts/retired-skills.txt: '{name}' is not a skill name (one name, a tab, where it went)")
+            continue
+        names.add(name)
+    return names - active
 
 retired = retired_names()
 secret = re.compile(r"(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
