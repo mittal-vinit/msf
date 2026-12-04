@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Get facts from outside the repo right: answer a question from primary sources into a cited notes file, check a library or framework API against the official docs for the version the project uses, or look for an existing tool before building one. Use when the user wants something researched, before writing framework-specific code from memory, before adding a dependency, or before writing a utility that may already exist, or to learn the expert words for what you are building ('reframe')."
+description: "Get facts from outside the repo right: answer a question from primary sources into a cited notes file, check a library or framework API against the official docs for the version the project uses, or look for an existing tool before building one. Use when the user wants something researched, before writing framework-specific code from memory, before adding a dependency, or before writing a utility that may already exist. Also 'reframe': the expert words for what you are building."
 ---
 
 # Research
@@ -59,7 +59,7 @@ Before adding any package, run the dependency checks in **security-and-hardening
 
 ## Mode 4: reframe (the expert words)
 
-Teach the user the expert words for what they are building. Start from their own files, code and description, not a summary.
+Teach the user the expert words for what they are building, in the reply (a notes file only if they ask). Start from their own files, code and description, not a summary.
 
 If the description could name more than one problem, first list the two or three it could be, each with the term that names it and the sign that tells it apart, then pick the most likely and say why.
 

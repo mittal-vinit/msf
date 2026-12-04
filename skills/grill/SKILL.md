@@ -52,16 +52,16 @@ After each round, settled decisions push the frontier out. Recompute it and ask 
 
 When a term gets a settled meaning, or a decision would be hard to reverse, follow **domain-modeling**: it writes `GLOSSARY.md` and ADRs where `.msf/domain.md` says they live.
 
-## Sharpen a request
+## Sharpen a request (instead of 1 to 5)
 
-When the user asks for a deeper version of a task or prompt ("sharpen this"), not a bigger one, skip the rounds. Instead:
+When the user asks for a deeper version of a task or prompt ("sharpen this"), not a bigger one, skip the rounds; this also runs unattended, since it asks the user nothing. Instead:
 
 1. Say what a top professional in the field would do here that the request does not ask for.
 2. Name the rawest material they would start from, instead of what has already been digested.
 3. Name the methods and tools they would use.
 4. Say what, other than you or the user, would show the result is right.
 
-Then rewrite the request to ask for exactly that. Have the rewrite prototype any choice an experiment can settle (**prototype**) and recommend from what it observed; leave product and preference choices to the user.
+Then rewrite the request to ask for exactly that. The rewrite tells whoever runs it to prototype any choice an experiment can settle (**prototype**) and recommend from what it observed, and leaves product and preference choices to the user. Present the rewrite for the user to take or edit; unattended, use it and mark it "assumed".
 
 ## 5. Finish
 
