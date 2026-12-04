@@ -1,0 +1,49 @@
+# Retired skill names: removed from skills/, so the validator rejects any reference to them.
+# One per line: name, a tab, where its job lives now. Add a line whenever a skill is removed.
+
+diagnosing-bugs	debug
+verification-loop	verify (Checks)
+santa-method	verify (Two reviewers)
+blast-radius	verify (Blast radius)
+doubt-driven-development	verify (Doubt)
+interrogate	verify (Adversaries)
+arena	delegate (Bake-off)
+swarm	delegate (Fan-out)
+grilling	grill
+grill-me	grill
+grill-with-docs	grill
+in-your-own-words	grill (Restate)
+interview-me	grill (confidence, want vs asked)
+to-spec	spec
+to-tickets	tickets
+wayfinder	tickets/map.md
+implement-spec	implement (A whole spec)
+incremental-implementation	implement (slices and rules)
+principle-outcome-oriented-execution	principle-migrate-callers-then-delete-legacy-apis
+principle-never-block-on-the-human	msf/core.md (Autonomy)
+search-first	research (Look before building)
+source-driven-development	research (Check an API)
+iterative-retrieval	how (Explore in rounds)
+sharpen	grill (Sharpen a request)
+reframe	research (Mode 4: reframe)
+no-prose	eval (Prune agent-facing prose) and correct
+show-me-your-work	figure-it-out (decision-log.md)
+browser-qa	browser-testing (QA a deployed build: qa.md)
+browser-testing-with-devtools	browser-testing (renamed; inspect while building)
+canary-watch	shipping-and-launch (post-deploy watch: canary.md)
+codebase-design	architect (vocabulary.md, deepening.md, design-it-twice.md)
+improve-codebase-architecture	architect (Improve what exists: improve.md, report.md)
+code-review-and-quality	dropped, not part of msf
+debugging-and-error-recovery	dropped, not part of msf
+planning-and-task-breakdown	dropped, not part of msf
+spec-driven-development	dropped, not part of msf
+tdd-workflow	dropped, not part of msf
+test-driven-development	dropped, not part of msf
+change-impact	dropped, not part of msf
+council	dropped, not part of msf
+create-verification-skill	dropped, not part of msf
+maintain-verification-skill	dropped, not part of msf
+no-comments	dropped, not part of msf
+plankton-code-quality	dropped, not part of msf
+reflect	dropped, not part of msf
+typescript-best-practices	dropped, not part of msf

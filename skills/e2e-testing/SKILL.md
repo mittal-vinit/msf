@@ -1,8 +1,6 @@
 ---
 name: e2e-testing
 description: "Write end-to-end browser tests that stay stable: file layout, page objects, Playwright config, flaky-test quarantine and fixes, traces and screenshots, and CI runs. Use when writing or structuring Playwright tests, pinning a user flow as a test, or fixing flaky end-to-end runs in CI."
-metadata:
-  origin: ECC
 ---
 
 # End-to-end testing
