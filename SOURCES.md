@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (63)
+## Active skills (67)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -70,6 +70,10 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `research` | msf, merged from mattpocock/skills `research`, Addy `source-driven-development`, ECC `search-first` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | merged and rewritten: three modes, host-neutral | - |
 | `architect` | msf, merged from pstack `architect`, mattpocock/skills `codebase-design` and `improve-codebase-architecture` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | merged: two modes (design a change, improve what exists); support files renamed, host wording removed | vocabulary.md, deepening.md, design-it-twice.md, improve.md, report.md |
 | `prototype` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next added | LOGIC.md, UI.md |
+| `figure-it-out` | cursor/plugins (pstack/) `figure-it-out`, with `show-me-your-work` folded in | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf form; the decision log became decision-log.md with its audit and second reviewer; arena and poteto-mode references mapped to architect, delegate and the msf core | decision-log.md, scripts/log.sh |
+| `recall` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf form; session-log paths moved to `hosts/README.md`; shared record via `.msf/project.md` and `why` | - |
+| `ketchup` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf form; action items tied to the msf core's ask-first list | - |
+| `teach` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf form | - |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | In/Out/Next; host-neutral | - |
 
 ## Shared references (`references/`)

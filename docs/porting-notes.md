@@ -89,6 +89,13 @@
 - `git-workflow-and-versioning`: its trigger no longer fires on every code change; `git reset --hard` becomes restoring your own files after `git status`; pushing a release tag needs a go-ahead; a dead pointer to `code-review-and-quality` now points at `implement` and `tickets`.
 - The validator now requires In/Out/Next on every skill except principles, and bans host product names in every skill, so a skill cannot slip back.
 
+## msf additions (v0.19, new skills from pstack)
+- `figure-it-out`: a third way in, for work neither playbook fits. pstack's `show-me-your-work` is folded in as its `decision-log.md` (TSV log, `scripts/log.sh`, audit against the session, a second reviewer, an Attention section); other long runs can use the log by path.
+- `recall`: rebuilds working context from past sessions (located through `hosts/README.md`), live git and tracker state, and the shared record.
+- `ketchup`: a read-only catch-up with every decision waiting on the user and a pick for each.
+- `teach`: explanation for a person, built on `how` and `why`.
+- Not taken: `interrogate` (covered by verify's Doubt and Two reviewers) and `reflect` (covered by retro and correct). `sharpen`, `reframe`, the updated eval playbook and `no-prose` come in the next slice.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

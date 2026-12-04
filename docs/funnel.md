@@ -7,7 +7,7 @@ Each stage has an exit gate. A PR that reaches the end has passed all of them. O
 | # | Stage | Skills | Exit gate (reject if...) |
 |---|---|---|---|
 | 0 | Foundation (once per repo) | `setup`, `constraint-driven-development`, `context-engineering` | No tracker config, no written quality bar |
-| 1 | Discover | `why`, `how`, `research` (questions, API checks against the docs, look before building) | Claims not traced to a primary source, or a new dependency where existing code or the stdlib would do |
+| 1 | Discover | `recall`, `why`, `how`, `teach`, `research` (questions, API checks against the docs, look before building) | Claims not traced to a primary source, or a new dependency where existing code or the stdlib would do |
 | 2 | Grill | `grill` (restate, rounds of decisions, records terms and ADRs through `domain-modeling`) | Open branches in the design tree, or no human confirmation |
 | 3 | Spec | `spec` (runs the threat model from `security-and-hardening` and contracts from `api-and-interface-design`) | No testable stories, no agreed test seams, no named trust boundaries |
 | 4 | Tickets | `tickets` (its map for work too big for one session) | A ticket is a horizontal layer, too big for one context window, or has no declared blockers. Human approves |
@@ -27,3 +27,5 @@ Off the line: a production incident runs `incident`, which mitigates first, then
 - Parallel fan-out and bake-offs are now modes of `delegate`. Adversarial review from `interrogate` is the Adversaries mode of `verify`.
 - Write-time lint with config-tamper guard (`plankton-code-quality`): needs the external Plankton tool.
 - Read-only change impact (`change-impact`): references several ECC skills we have not imported.
+
+Work that fits neither playbook goes through `figure-it-out`, which designs its own order of work from these stages and keeps a decision log. `ketchup` catches the user up at any point.
