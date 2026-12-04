@@ -29,6 +29,10 @@ First, read recent commits, reverts, review comments, agent instruction files, a
 
 Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
 
+## Prune the prose
+
+To audit all agent-facing text at once ("no prose"), follow the prune mode in **eval**: it uses this skill to enforce what it can, then keeps only text that wins a blinded ablation.
+
 ## Keep the rule table
 
 Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.

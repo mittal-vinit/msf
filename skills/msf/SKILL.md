@@ -35,10 +35,10 @@ When the moment comes up, read and follow the skill.
 | First use of msf in a repo, `.msf/project.md` missing, or commands or tracker changed | **setup** |
 | A question about how code works or where something belongs | **how** |
 | A question about why code is the way it is | **why** |
-| Facts about a library, API or tool; using an API you are unsure of at the project's version; adding a dependency or building a utility that may exist | **research** |
+| Facts about a library, API or tool; using an API you are unsure of at the project's version; adding a dependency or building a utility that may exist; learning the expert words for what you are building | **research** |
 | Something is broken or slow and the cause is not obvious | **debug** |
 | Writing a test, or fixing a bug test-first | **tdd** |
-| The user asks to be grilled on a plan or design, or to have their goal restated | **grill** |
+| The user asks to be grilled on a plan or design, to have their goal restated, or to sharpen a prompt | **grill** |
 | Decided feature work to write up as a spec in the tracker | **spec** |
 | A spec or plan to split into tickets, or an effort too big for one session with decisions still open | **tickets** |
 | Before coding, a change that adds or reshapes a module, interface or data model whose shape is still undecided | **architect** (design a change) |
@@ -57,6 +57,7 @@ When the moment comes up, read and follow the skill.
 | You stop with work unfinished, or the user asks for a handoff | **handoff** |
 | Starting or resuming work with no handoff document: "where did I leave off", "recall my work on X" | **recall** |
 | The user returns, or asks to be caught up on this session | **ketchup** |
+| Deciding whether a skill, instructions or prompt change helps; pruning agent docs | **eval** |
 | The user wants to be taught a subsystem or change at their pace (one question about the code is **how**) | **teach** |
 
 ## Principles

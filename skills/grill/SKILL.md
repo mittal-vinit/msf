@@ -1,6 +1,6 @@
 ---
 name: grill
-description: "Interview the user until you share one understanding of a plan, idea or request: restate their goal, then ask every open decision in rounds, each with your recommended answer, recording settled terms and decisions as you go. Use when the user says 'grill me', 'stress-test this plan', 'interview me about this', 'in your own words', or wants a plan or design sharpened before a spec."
+description: "Interview the user until you share one understanding of a plan, idea or request: restate their goal, then ask every open decision in rounds, each with your recommended answer, recording settled terms and decisions as you go. Use when the user says 'grill me', 'stress-test this plan', 'interview me about this', 'in your own words', 'sharpen this prompt', or wants a plan or design sharpened before a spec."
 ---
 
 # Grill
@@ -51,6 +51,17 @@ After each round, settled decisions push the frontier out. Recompute it and ask 
 ## 4. Record as you go
 
 When a term gets a settled meaning, or a decision would be hard to reverse, follow **domain-modeling**: it writes `GLOSSARY.md` and ADRs where `.msf/domain.md` says they live.
+
+## Sharpen a request
+
+When the user asks for a deeper version of a task or prompt ("sharpen this"), not a bigger one, skip the rounds. Instead:
+
+1. Say what a top professional in the field would do here that the request does not ask for.
+2. Name the rawest material they would start from, instead of what has already been digested.
+3. Name the methods and tools they would use.
+4. Say what, other than you or the user, would show the result is right.
+
+Then rewrite the request to ask for exactly that. Have the rewrite prototype any choice an experiment can settle (**prototype**) and recommend from what it observed; leave product and preference choices to the user.
 
 ## 5. Finish
 
