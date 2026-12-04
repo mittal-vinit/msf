@@ -69,6 +69,10 @@
 - `browser-testing` merges Addy's `browser-testing-with-devtools` (inspect while building) with ECC's `browser-qa` (QA a deployed build, `qa.md`), sharing one set of security boundaries. MCP setup points at the host instead of naming one.
 - `e2e-testing` and `deprecation-and-migration` gain In/Out/Next and links to `tdd`, `ci-cd-and-automation` and `migrate-callers-then-delete-legacy-apis`.
 
+## msf rewrites (v0.15, foundation slice)
+- `constraint-driven-development`: In/Out/Next. Its lifecycle table now names msf's own stages (implement, verify, code-review, pr) instead of `/build`, `/test`, `/review`, `/ship`; agent folders and instruction files come from `hosts/README.md`.
+- `context-engineering`: In/Out/Next. The per-tool rules-file list moved to `hosts/README.md` (now with Codex, Copilot and Windsurf rows); restartable sessions defer to `handoff`; `setup` owns writing the msf block, this skill owns what else goes in and how context is managed during the work.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

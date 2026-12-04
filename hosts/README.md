@@ -14,12 +14,15 @@ Every adapter does three things:
 
 ## Instruction files and rule folders
 
-Skills that read a repo's standards (**code-review**, **setup**) look for all of these:
+Skills that read or write a repo's standards (**code-review**, **setup**, **context-engineering**, **constraint-driven-development**) look for all of these:
 
 | Host | Instructions file | Rule folders |
 |---|---|---|
 | Most agents | `AGENTS.md` | - |
 | Claude Code | `CLAUDE.md` | `.claude/rules/` |
-| Cursor | `AGENTS.md` | `.cursor/rules/` |
+| Cursor | `AGENTS.md` (older: `.cursorrules`) | `.cursor/rules/` |
+| Codex | `AGENTS.md` | - |
+| GitHub Copilot | `.github/copilot-instructions.md` | `.github/instructions/` |
+| Windsurf | `.windsurfrules` | `.windsurf/rules/` |
 
 To add a host: write its folder here, with the files that host needs and a short note on anything it cannot do (for example, no subagents, so **verify** runs its reviewers inline and marks them degraded).
