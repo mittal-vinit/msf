@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (70)
+## Active skills (67)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -20,16 +20,12 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `performance-optimization` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | references/optimization-patterns.md |
 | `security-and-hardening` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs | references/hardening-patterns.md |
 | `shipping-and-launch` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
-| `source-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `browser-qa` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `canary-watch` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `e2e-testing` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
-| `iterative-retrieval` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
-| `search-first` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `architect` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `benchmark-checklist` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `correct` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
-| `how` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | Cursor Task-tool wording -> generic read-only subagent | - |
 | `principle-boundary-discipline` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-encode-lessons-in-structure` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-explain-the-number` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
@@ -46,14 +42,12 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `principle-type-system-discipline` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `technical-writing` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `unslop` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
-| `why` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius` | - |
 | `codebase-design` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | DEEPENING.md, DESIGN-IT-TWICE.md |
 | `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
 | `improve-codebase-architecture` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | HTML-REPORT.md |
 | `pr` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `prototype` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | LOGIC.md, UI.md |
-| `research` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `retro` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `tdd` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | mocking.md, tests.md |
 | `triage` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | AGENT-BRIEF.md, OUT-OF-SCOPE.md |
@@ -77,6 +71,9 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `implement` | msf, merged from mattpocock/skills `implement` and `implement-spec`, Addy `incremental-implementation` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | merged and rewritten: increments, whole spec through delegate | - |
 | `handoff` | msf, rewritten from mattpocock/skills `handoff` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: fixed sections, host-neutral | - |
 | `incident` | original (msf) | MIT (c) 2026 Vinit Mittal | - | postmortem.md |
+| `how` | msf, rewritten from pstack `how`, absorbs ECC `iterative-retrieval` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | rewritten: explore in rounds, cited explanation | - |
+| `why` | msf, rewritten from pstack `why` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten: steps through git history and the tracker | - |
+| `research` | msf, merged from mattpocock/skills `research`, Addy `source-driven-development`, ECC `search-first` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | merged and rewritten: three modes, host-neutral | - |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
 ## Shared references (`references/`)
@@ -108,6 +105,9 @@ Checklists linked from Addy's skills (`../../references/...`), imported unchange
 | `incremental-implementation` | addyosmani/agent-skills | `implement` (slices and rules) |
 | `principle-outcome-oriented-execution` (never imported) | cursor/plugins (pstack/) | `principle-migrate-callers-then-delete-legacy-apis` |
 | `principle-never-block-on-the-human` (never imported) | cursor/plugins (pstack/) | `msf/core.md` (Autonomy) |
+| `search-first` | affaan-m/ECC | `research` (Look before building) |
+| `source-driven-development` | addyosmani/agent-skills | `research` (Check an API) |
+| `iterative-retrieval` | affaan-m/ECC | `how` (Explore in rounds) |
 
 ## Staged skills (15), not loaded
 

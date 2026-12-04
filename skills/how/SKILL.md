@@ -1,21 +1,36 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
-disable-model-invocation: true
+description: "Explain how code works and where things belong: subsystem architecture, runtime flow, which module owns what, and which layer a change should go in. Use for 'how does X work', 'walk me through Y', 'where should this live', 'which package owns this', or before changing unfamiliar code. Use why for the reasons behind a design."
 ---
 
 # How
 
-Explore the codebase to answer "how does X work?" questions.
+Give a senior engineer new to this area a mental model good enough to start working in it.
 
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
+- **In:** a question about how something works or where something belongs.
+- **Out:** an explanation with file paths and line numbers for every claim: the parts, how a request or call flows through them, who owns what, and the answer to the placement question if there was one.
+- **Next:** whatever the question was for, often **architect** or **implement**. Use **why** when the question becomes "why is it like this".
 
-## 1. Explain
+If the scope is unclear, state the reading you chose and go on. The user can redirect.
 
-Spawn one read-only subagent (for example the Explore subagent in Claude Code) that explores and explains in one pass. Give it the user's question and this brief:
+## 1. Explore in rounds
 
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
+Hand this to a read-only, fresh-context worker when your host has one (see **delegate**), so the reading stays out of your context. Otherwise do it yourself. Either way, explore in at most three rounds:
 
-## 2. Present
+1. **Broad:** search for the obvious names and entry points. Note the words the code itself uses; they are often not the words in the question.
+2. **Judge:** for each file found, is it the thing itself, a related pattern or type, or noise? Write down what is still missing.
+3. **Narrow:** search again with the code's own words, aimed at the gaps. Drop the noise for good.
 
-Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+Stop when the gaps are closed or after three rounds, and say what is still unknown. Three files that are the thing beat ten that mention it.
+
+## 2. Explain
+
+Write for a senior engineer who has not seen this area:
+
+- **The parts:** each module or component, one line on its job, with its path.
+- **The flow:** one real request, event or call traced from entry to effect, with `path:line` at each hop.
+- **Ownership and layers:** what each layer may know about, and where the boundaries are.
+- **The answer:** for a placement question, where it should live and the rule that decides it.
+- **Unknowns:** what the code did not show.
+
+Prefer one diagram (a flowchart or sequence) when the flow has more than three hops. Cite only what you read.

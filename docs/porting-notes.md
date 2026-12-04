@@ -50,6 +50,11 @@
 - `scripts/test_check_skills.py` plants each mistake in a temporary tree and checks it fails.
 - The new checks found Addy's skills linking to a `references/` folder that was never imported. The five checklists they use are now at `references/`, unchanged.
 
+## msf rewrites (v0.11, understand slice)
+- `research`: one owner for facts from outside the repo, in three modes. Answer a question (Matt's `research`), check an API against the docs for the project's version (Addy's `source-driven-development`: source order, untrusted fetched content, cite or mark unverified), and look before building (ECC's `search-first`: repo first, then the ecosystem, then adopt, extend, compose or build). Where docs and existing code disagree, it follows the project's convention and puts the documented alternative in the PR instead of stopping to ask.
+- `how`: host-neutral (no named subagent type), explores in at most three rounds (from ECC's `iterative-retrieval`), and cites `path:line` for every claim.
+- `why`: concrete steps through `git log -S`, blame, PRs, issues and ADRs, with inferences marked.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.
