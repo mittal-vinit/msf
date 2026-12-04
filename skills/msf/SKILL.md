@@ -36,7 +36,7 @@ When the moment comes up, read and follow the skill.
 | The user asks to be grilled on a plan or design, or to have their goal restated | **grill** |
 | Decided feature work to write up as a spec in the tracker | **spec** |
 | A spec or plan to split into tickets, or an effort too big for one session with decisions still open | **tickets** |
-| A design that crosses a function boundary | **architect** |
+| A design that crosses a function boundary, or the user wants the architecture of existing code improved | **architect** |
 | Decided work ready to code: a ticket, a spec, or a described change | **implement** |
 | Work that splits into several tasks, one task big enough to hand off, parallel coverage, or competing attempts at one artifact | **delegate** |
 | A number you measured | **benchmark-checklist** |

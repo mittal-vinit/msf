@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (67)
+## Active skills (65)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -23,7 +23,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `browser-qa` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `canary-watch` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
 | `e2e-testing` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | none | - |
-| `architect` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `benchmark-checklist` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `correct` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-boundary-discipline` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
@@ -43,11 +42,8 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `technical-writing` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `unslop` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius` | - |
-| `codebase-design` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | DEEPENING.md, DESIGN-IT-TWICE.md |
 | `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
-| `improve-codebase-architecture` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | HTML-REPORT.md |
 | `pr` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
-| `prototype` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | LOGIC.md, UI.md |
 | `retro` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `tdd` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | mocking.md, tests.md |
 | `triage` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | AGENT-BRIEF.md, OUT-OF-SCOPE.md |
@@ -74,6 +70,8 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `how` | msf, rewritten from pstack `how`, absorbs ECC `iterative-retrieval` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | rewritten: explore in rounds, cited explanation | - |
 | `why` | msf, rewritten from pstack `why` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten: steps through git history and the tracker | - |
 | `research` | msf, merged from mattpocock/skills `research`, Addy `source-driven-development`, ECC `search-first` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | merged and rewritten: three modes, host-neutral | - |
+| `architect` | msf, merged from pstack `architect`, mattpocock/skills `codebase-design` and `improve-codebase-architecture` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | merged: two modes (design a change, improve what exists); support files renamed, host wording removed | vocabulary.md, deepening.md, design-it-twice.md, improve.md, report.md |
+| `prototype` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next added | LOGIC.md, UI.md |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
 ## Shared references (`references/`)
@@ -108,6 +106,8 @@ Checklists linked from Addy's skills (`../../references/...`), imported unchange
 | `search-first` | affaan-m/ECC | `research` (Look before building) |
 | `source-driven-development` | addyosmani/agent-skills | `research` (Check an API) |
 | `iterative-retrieval` | affaan-m/ECC | `how` (Explore in rounds) |
+| `codebase-design` | mattpocock/skills | `architect` (vocabulary.md, deepening.md, design-it-twice.md) |
+| `improve-codebase-architecture` | mattpocock/skills | `architect` (Improve what exists: improve.md, report.md) |
 
 ## Staged skills (15), not loaded
 
