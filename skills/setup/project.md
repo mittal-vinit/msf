@@ -37,6 +37,7 @@ Where to look when something breaks in a deployed environment. Read-only access 
 - Errors and traces: <...>
 - Deploys: <how to see what was deployed when>
 - Runbooks: <path or link>
+- Contacts: <on-call and security contacts as roles or channels, or unknown>
 
 ## Worker overrides
 Changes to the host map for **delegate** in this project, one per line as `<class or level> -> <class or level>`, for example `top -> strong/very high`. These win over the host map. Empty means none.

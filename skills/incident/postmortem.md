@@ -1,6 +1,6 @@
 # Postmortem: <title>
 
-**Date:** <YYYY-MM-DD> · **Severity:** <SEV1|SEV2|SEV3> · **Status:** <draft|final>
+**Date:** <YYYY-MM-DD> · **Severity:** <SEV1|SEV2|SEV3> · **Status:** <draft|final> · **Visibility:** <private|repo> · **Cause:** <confirmed|probable>
 
 Blameless: this names systems and decisions, never people.
 
@@ -10,7 +10,7 @@ Two or three sentences: what broke, for whom, for how long, and what fixed it.
 
 ## Impact
 
-- Users affected: <who and how many>
+- Users affected: <segment and count; no names, ids redacted>
 - Duration: <first bad signal> to <recovered>, UTC (<minutes>)
 - Data: <lost, corrupted, exposed, or none>
 
@@ -21,13 +21,13 @@ Two or three sentences: what broke, for whom, for how long, and what fixed it.
 | <hh:mm> | <first bad signal> |
 | <hh:mm> | <detected: how> |
 | <hh:mm> | <mitigation proposed / applied> |
-| <hh:mm> | <cause confirmed> |
+| <hh:mm> | <cause confirmed, or found probable> |
 | <hh:mm> | <fix deployed> |
 | <hh:mm> | <signals back to baseline> |
 
 ## Cause
 
-The root cause, and the evidence that confirmed it: it explains the start time, the affected scope and the unaffected scope.
+The root cause and its evidence: how it explains the start time, the affected scope and the unaffected scope (hosts and tenants aggregated or redacted). If probable: your confidence and the check that would confirm it.
 
 ## Contributing causes
 

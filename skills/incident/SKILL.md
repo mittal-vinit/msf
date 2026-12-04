@@ -39,7 +39,7 @@ Use the project's own severity scale when it has one. Start a timeline now and a
 
 **DATA OR SECURITY is yes or unknown:** switch to [Data or security incident](#data-or-security-incident) before anything else.
 
-**No human is reachable** for a SEV1 or SEV2: draft the page to the project's on-call contact (from the runbooks or `.msf/project.md`), keep investigating, and put the unapproved mitigation at the top of every reply. Never run it yourself because nobody answered.
+**No human is reachable** for a SEV1 or SEV2: draft the page to the on-call contact in `.msf/project.md` or the runbooks (to the human who started the session when none is named), keep investigating, and put the unapproved mitigation at the top of every reply. Never run it yourself because nobody answered.
 
 ## 2. Mitigate
 
@@ -105,7 +105,7 @@ When data may be lost, corrupted or exposed, or an attack may be under way, the 
 1. **Preserve evidence.** Propose snapshots of the relevant logs, artifacts and database state before anything changes. Do not propose rotating, deleting or truncating logs.
 2. **Escalate.** Draft the message to the project's security contact (or the human, when none is named). The human decides who else hears about it and when.
 3. **Contain, carefully.** A rollback or restart can destroy evidence or hide the hole. Propose containment (revoking access, blocking the source, disabling the feature) with what it would destroy, and let the human choose.
-4. **Keep it private.** No exploit details, affected records or attack paths in commits, PR text, tickets or anything public. The fix PR describes the change, not the attack.
+4. **Keep it private.** No exploit details, affected records or attack paths in commits, test names, PR text, tickets or anything public. The fix and its test describe behaviour, not the attack. Commit on a local branch and do not push or open a PR until the human approves: this overrides bug-fix's step 9. Keep the failing-then-passing output out of the PR and give it to the human privately.
 5. Then continue from step 4 with the security contact's guidance. The postmortem is private.
 
 ## Reply

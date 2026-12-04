@@ -21,7 +21,7 @@ Read what exists. Assume nothing.
 - **Commands:** the project's own scripts first (`package.json` scripts, `Makefile`, `justfile`, `Taskfile`, `tox.ini`, `noxfile.py`), then what CI runs (`.github/workflows/`, `.gitlab-ci.yml` and similar), then the README. Take the command the team uses, not a generic one.
 - **Tracker:** `git remote -v`. A `.scratch/` folder means local markdown is already in use.
 - **Domain docs:** `GLOSSARY.md`, `GLOSSARY-MAP.md`, the older `CONTEXT.md` and `CONTEXT-MAP.md`, `docs/adr/`, `src/*/docs/adr/`. Monorepo signals: `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, several `packages/*` with their own source.
-- **Runtime:** config, env var names and docs that point at logs, metrics, error tracking, tracing, deploys and runbooks. Record where they are and how to reach them read-only. Never copy a secret value: note the variable name only.
+- **Runtime:** config, env var names and docs that point at logs, metrics, error tracking, tracing, deploys, runbooks and on-call or security contacts. Record where they are and how to reach them read-only. Never copy a secret value: note the variable name only.
 - **Quality bar:** `CONSTRAINTS.md`.
 - **Earlier setup output:** `.msf/` (a re-run), or `docs/agents/` from the older setup (moved in step 4).
 - **Instructions files:** `AGENTS.md` and the file your host reads (hosts/README.md lists them) at the root, whether one is a symlink to the other, and which holds an `## msf` or older `## Agent skills` block.
