@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: "Write prose for people so it reads right the first time: one Diátaxis mode per document, sentences to the reader, one statement at a time, nothing open to two readings. Use when writing or reviewing docs, READMEs, RFCs, ADRs, PR descriptions or commit messages."
+description: "Write prose for people so it reads right the first time: one Diátaxis mode per document, sentences to the reader, one statement at a time, nothing open to two readings. Use when writing or reviewing docs, READMEs, RFCs, ADRs or a PR description; commit messages follow it too."
 ---
 
 # Technical writing
@@ -59,7 +59,8 @@ One document, one mode. Don't mix modes. Split and link instead.
 - Keep words like "only" and "not" next to the word they change.
 - Break up long noun strings.
 - Make every "it", "they", and "this" point at one obvious thing. Never use "this" or "which" to point at a whole clause.
-- Don't drop verbs, or the small words that show structure, such as "that".
+- Don't drop verbs, or the small words that show structure, such as "that". Write "to" or "becomes", not an arrow, and spell out an abbreviation the first time.
+- Code does not want, know or think. Say what it does.
 - Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
 - Use periods, not semicolons or em dashes. No slashes, and no "(s)". Make text in parentheses a full grammatical unit.
 - Call each thing by one name, everywhere.

@@ -1,17 +1,17 @@
 ---
 name: unslop
-description: "Cut AI tells from writing: AI vocabulary, filler, hedges, dashes, forced threes, chatbot openers and closers, decorative formatting. Use as the last pass on any prose for people, or when asked to unslop, de-AI or tighten text."
+description: "Cut AI tells from writing: AI vocabulary, filler, hedges, dashes, forced threes, chatbot openers and closers, decorative formatting. Use as the last pass on a written artifact for people (a doc, a PR body, a commit message, text the user hands over), or when asked to unslop, de-AI or tighten text."
 ---
 
 # Unslop
 
 Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
 
-- **In:** prose for people: a doc, a PR body, a reply.
-- **Out:** the same meaning with no pattern below left in it.
+- **In:** a written artifact for people: a doc, a PR body, a commit message, or text the user hands over.
+- **Out:** the same meaning with no pattern below left in it. This is a tell-only pass: it does not fix sentence style.
 - **Next:** nothing; this is the last pass. Sentence style (one idea per sentence, active voice, plain words, literal phrasing, whole sentences) is **technical-writing**'s.
 
-Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
+Rule numbers are stable ids, so a citation stays valid. A removed rule leaves a gap.
 
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 5. No vague attributions ("experts believe"). Name the source or delete.

@@ -7,7 +7,7 @@ description: "Write documents an agent reads so it takes the same path every run
 
 - **In:** a skill, an instructions file or a pointed-at doc to write or edit.
 - **Out:** the document, each line earning its load, every step ending on a completion criterion.
-- **Next:** for an msf skill, run msf's `scripts/check_skills.py`; prose for people goes through **technical-writing** instead.
+- **Next:** re-read it against its completion criteria; in the msf repo itself, also run `python3 scripts/check_skills.py`; prose for people goes through **technical-writing** instead.
 
 Reference for writing any document an agent consumes: a skill, an instructions file (`AGENTS.md`, or the host's own; `../../hosts/README.md` lists them), a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.
 

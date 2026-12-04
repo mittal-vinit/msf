@@ -13,6 +13,8 @@ metadata:
 - **Out:** a PR body built from the template below.
 - **Next:** the human reviews the PR.
 
+Write the prose in it with **technical-writing**, then run **unslop** on it.
+
 Use this template for writing the PR body:
 
 ```markdown
