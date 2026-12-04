@@ -117,6 +117,8 @@ return null;
 
 ### The Rollout Sequence
 
+A human performs each step; you watch the signals and recommend advance, hold or roll back.
+
 ```
 1. DEPLOY to staging
    └── Full test suite in staging environment
@@ -158,7 +160,7 @@ Use these thresholds to decide whether to advance, hold, or roll back at each st
 
 ### When to Roll Back
 
-Roll back immediately if:
+Recommend rolling back immediately if:
 - Error rate increases by more than 2x baseline
 - P95 latency increases by more than 50%
 - User-reported issues spike
@@ -328,7 +330,7 @@ Before deploying:
 - [ ] Feature flag configured (if applicable)
 - [ ] Rollback plan documented
 - [ ] Monitoring dashboards set up
-- [ ] Team notified of deployment
+- [ ] Team notice drafted (a human sends it)
 
 After deploying:
 
@@ -337,7 +339,7 @@ After deploying:
 - [ ] Latency is normal
 - [ ] Critical user flow works
 - [ ] Logs are flowing
-- [ ] Rollback tested or verified ready
+- [ ] Rollback verified ready (a human runs any dry run)
 
 For every shipped service:
 

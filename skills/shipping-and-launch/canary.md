@@ -87,7 +87,20 @@ When a critical threshold is crossed:
 | Static assets | 42/42 ✓ | 42/42 | — |
 | SSE /events | connected ✓ | connected | +80ms heartbeat |
 
-### No regressions detected. Deploy is clean.
+### No regressions detected. Recommendation: advance.
+```
+
+With no baseline, the relative rows read `unknown` and the verdict is INCONCLUSIVE:
+
+```markdown
+### Status: INCONCLUSIVE (no baseline)
+
+| Check | Result | Baseline | Delta |
+|-------|--------|----------|-------|
+| HTTP | 200 ✓ | none | unknown |
+| LCP | 1.8s ✓ (under 4s) | none | unknown |
+
+### Absolute thresholds pass. Take a baseline now and re-run before advancing.
 ```
 
 ## Integration
