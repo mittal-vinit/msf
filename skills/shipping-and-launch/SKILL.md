@@ -1,9 +1,15 @@
 ---
 name: shipping-and-launch
-description: Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. Use when you need a pre-launch checklist, when setting up monitoring, when planning a staged rollout, or when you need a rollback strategy.
+description: "Get a change to production safely and confirm it landed: pre-launch checklist, feature flags, staged rollout with advance/hold/roll-back thresholds, a rollback plan written before the deploy, and a post-deploy watch of the live URLs (HTTP, console, network, assets, streams, vitals). Use when preparing to deploy or release, planning a rollout or rollback, or checking a deployed URL after a release, merge or dependency upgrade."
 ---
 
-# Shipping and Launch
+# Shipping and launch
+
+- **In:** a reviewed, merged change that is about to reach users.
+- **Out:** a launch plan (checklist results, rollout stages, rollback plan) before the deploy, and a canary report after it.
+- **Next:** **retro** once the rollout is complete; **incident** if production breaks.
+
+**Who does what.** You prepare: run the checklist, write the rollout and rollback plan, watch the signals, and recommend advance, hold or roll back. A human deploys, flips flags, changes rollout percentages and rolls back, attended or not (the msf core's ask-first list).
 
 ## Overview
 
@@ -230,7 +236,7 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 
 ### Post-Launch Verification
 
-In the first hour after launch:
+Run the post-deploy watch in [canary.md](canary.md) against the live URLs (read-only). In the first hour after launch:
 
 ```
 1. Check health endpoint returns 200

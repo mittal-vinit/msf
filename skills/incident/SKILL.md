@@ -88,7 +88,7 @@ If the mitigation left something to undo after the fix ships (a disabled flag, a
 
 ## 7. Confirm recovery
 
-After the human deploys the fix, check that the signals from step 4 return to their pre-incident baseline: error rate, latency, the specific error type, queue depth or job success for back-end work. For a web surface, also run **canary-watch**. Record the numbers. If the deploy happens after this session ends, write the checks and baselines into the postmortem's follow-ups and keep its status at draft.
+After the human deploys the fix, check that the signals from step 4 return to their pre-incident baseline: error rate, latency, the specific error type, queue depth or job success for back-end work. For a web surface, also run the post-deploy watch in **shipping-and-launch** (`../shipping-and-launch/canary.md`). Record the numbers. If the deploy happens after this session ends, write the checks and baselines into the postmortem's follow-ups and keep its status at draft.
 
 ## 8. Postmortem
 

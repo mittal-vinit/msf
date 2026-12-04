@@ -63,6 +63,12 @@
 - `code-review`: output format unchanged. In/Out/Next added; standards sources now read "AGENTS.md and the instruction files and rule folders in `hosts/README.md`" instead of naming hosts, and that table is new in `hosts/README.md`.
 - `code-simplification`: Addy's skill cut to its rules, signal table and one-step-at-a-time loop, pointing at `why`, `laziness-protocol`, `minimize-reader-load` and `build-the-lever`. The TypeScript, Python and React examples are dropped.
 
+## msf rewrites (v0.14, ship slice)
+- `shipping-and-launch` owns feature flags, staged rollout, thresholds and the rollback plan, and absorbs ECC's `canary-watch` as its read-only post-deploy watch (`canary.md`). It states who does what: the agent prepares and watches; a human deploys, flips flags and rolls back. Webhook alerts count as messages to people.
+- `ci-cd-and-automation` drops its own copies of flags, staged rollouts and rollback and points to `shipping-and-launch`; the pipeline keeps the deploy, rollback and post-deploy jobs.
+- `browser-testing` merges Addy's `browser-testing-with-devtools` (inspect while building) with ECC's `browser-qa` (QA a deployed build, `qa.md`), sharing one set of security boundaries. MCP setup points at the host instead of naming one.
+- `e2e-testing` and `deprecation-and-migration` gain In/Out/Next and links to `tdd`, `ci-cd-and-automation` and `migrate-callers-then-delete-legacy-apis`.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

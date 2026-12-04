@@ -1,13 +1,19 @@
 ---
-name: browser-testing-with-devtools
-description: Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser. Use when you need to inspect the DOM, capture console errors, analyze network requests, profile performance, or verify visual output with real runtime data. Requires the chrome-devtools MCP server to be configured.
+name: browser-testing
+description: "See what the browser actually does instead of guessing. Inspect while building: DOM, console, network, styles, accessibility tree and performance traces through a browser automation tool. QA a deployed build: smoke, interaction, visual and accessibility checks on staging or preview, ending in a SHIP / DO-NOT-SHIP verdict. Use when building or debugging anything that renders in a browser, verifying a UI fix, testing a deployed feature on staging, or checking responsive layout and accessibility."
 ---
 
-# Browser Testing with DevTools
+# Browser testing
+
+- **In:** a page or flow that runs in a browser: local while building, or a deployed staging or preview URL.
+- **Out:** while building, the runtime evidence (console, network, DOM, screenshots) behind a fix; for a deployed build, a QA report with a SHIP / SHIP WITH FIXES / DO NOT SHIP / INCONCLUSIVE verdict.
+- **Next:** **debug** for what it finds, **e2e-testing** to pin a flow as a test, **shipping-and-launch** after a SHIP verdict.
+
+Two modes: **inspect while building** (this file) and **QA a deployed build** ([qa.md](qa.md)). Both follow the Security Boundaries below.
 
 ## Overview
 
-Use Chrome DevTools MCP to give your agent eyes into the browser. This bridges the gap between static code analysis and live browser execution — the agent can see what the user sees, inspect the DOM, read console logs, analyze network requests, and capture performance data. Instead of guessing what's happening at runtime, verify it.
+Use a browser automation tool (the Chrome DevTools MCP server, Playwright or similar) to see into the browser. This bridges the gap between static code analysis and live browser execution — the agent can see what the user sees, inspect the DOM, read console logs, analyze network requests, and capture performance data. Instead of guessing what's happening at runtime, verify it.
 
 ## When to Use
 
@@ -25,7 +31,7 @@ Use Chrome DevTools MCP to give your agent eyes into the browser. This bridges t
 
 ### Installation
 
-Add the following to your project's `.mcp.json` or Claude Code settings:
+Add the server to your host's MCP configuration (where that lives is host-specific; see `../../hosts/README.md`):
 
 ```json
 {
