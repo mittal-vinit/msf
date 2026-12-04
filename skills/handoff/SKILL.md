@@ -1,16 +1,24 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: "Compact the current session into a handoff document a fresh agent can pick up: goal, state, decisions, next steps and the skills to use, pointing at specs, tickets and commits instead of copying them. Use when you stop with work unfinished, when the context is nearly full, or when the user asks for a handoff."
 argument-hint: "What will the next session be used for?"
-disable-model-invocation: true
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+# Handoff
 
-Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
+Let a fresh session carry on without this conversation.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+- **In:** the current session, and optionally what the next session will focus on.
+- **Out:** one handoff document in the OS temporary directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), never in the repo, with a unique name (`mktemp` or the platform's equivalent) and readable only by the user. Its path in your reply.
+- **Next:** the next session reads it first.
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+Write these sections, tailored to the next session's focus when the user gave one:
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+1. **Goal:** the user's goal in their words, and what done looks like.
+2. **State:** the branch, the last commit, what works, what is broken, and the last check run with its result.
+3. **Decisions:** what was decided and why, in one line each. Link the spec, ticket or ADR when one holds it.
+4. **Next steps:** in order, each with the check that shows it is done.
+5. **Skills to use:** the msf skills the next session should run, and the playbook if one fits.
+6. **Open questions:** anything the user still has to decide.
+
+Point at what already exists (specs, tickets, ADRs, commits, diffs) by path or URL instead of copying it. Write `<REDACTED>` for keys, passwords, tokens and personal data, in pasted command output as well as in your own words.
