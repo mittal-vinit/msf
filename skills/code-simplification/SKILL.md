@@ -46,7 +46,7 @@ For each piece you want to change, answer: what is its job, what calls it and wh
 
 ## 3. Change one thing at a time
 
-For each simplification: make it, run the tests that cover it, then keep it or revert it. Never batch untested changes; when something breaks you need to know which change did it. Commit simplifications separately from features and fixes. A refactor that would touch more than about 500 lines gets a codemod or script, not hand edits (`build-the-lever`).
+For each simplification: make it, run the tests that cover it, then keep it or revert it. Never batch untested changes; when something breaks you need to know which change did it. Commit simplifications separately from features and fixes. A mechanical or repeated edit across more than about 500 lines gets a codemod or script, not hand edits (`build-the-lever`).
 
 ## 4. Check the whole
 

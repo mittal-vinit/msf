@@ -60,7 +60,7 @@ State the tier and why in one line at the top of the output.
 
 - **Standards sources**: every agent instructions file at the repo root (`AGENTS.md`, the file
   your host loads as its own, and any other agent's equivalent), every agent rule folder
-  (`.<agent>/rules/`; the known names are in `../../hosts/README.md`), `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `CONSTRAINTS.md`. Open only the rule
+  (list them with `ls -d .*/rules/`; the known names are in `../../hosts/README.md`), `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `CONSTRAINTS.md`. Open only the rule
   files whose globs or topic match the touched paths. Module notes (`.agents/modules/<app>/`,
   `GLOSSARY.md`, `docs/adr/`) for the touched area.
 - If the environment provides an org security-guidance skill, invoke it before the security pass.
