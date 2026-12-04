@@ -59,7 +59,7 @@ Read the leaf file in full before you apply a principle, at `../principle-<name>
 - `guard-the-context-window`. Large outputs, long files, wide searches. Send bulk to workers, keep summaries.
 
 **Architecture**
-- `foundational-thinking`. Before writing logic. Get the data shape and the scaffolding right first.
+- `foundational-thinking`. Before writing logic. Get the data shape and the scaffolding for new work right first.
 - `model-the-domain`. Stateful logic, or branching that repeats a shape across files. Encode it in a structure.
 - `redesign-from-first-principles`. A new requirement in an existing design. Redesign as if it had always been there.
 - `migrate-callers-then-delete-legacy-apis`. A new internal API replacing an old one. Move every caller, delete the old one, no shims.

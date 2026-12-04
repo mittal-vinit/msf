@@ -11,7 +11,7 @@ When a change has to fit into an existing design, do not bolt it on. Redesign as
 - Read every affected file and understand the current design first.
 - Ask: if we were writing this from scratch, with this requirement, what would we build?
 - Carry the change through every reference: types, docs, examples, rationale.
-- Redesign only what the requirement reaches. `laziness-protocol` still sizes the diff: the smallest change that leaves the design as if the requirement had always been there.
+- Redesign only what the requirement reaches. The msf core's smallest-diff rule and `laziness-protocol` still size the change: the smallest one that leaves the design as if the requirement had always been there. When the redesign would reach beyond what the requirement touches, put that scope in the plan or PR as a separate step, not inside the change.
 - Think through the whole redesign, then deliver it in small verified steps (`sequence-verifiable-units`).
 
 This keeps the design able to absorb the next change, instead of collecting special cases.

@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 When a new internal API replaces an old one, move every caller to it and delete the old one in the same effort. A compatibility layer kept "for now" becomes permanent debt.
 
-- Finish the job: no adapter, shim or deprecated alias survives the effort. Search for every caller, including tests, scripts, docs and examples.
+- Finish the job: no adapter, shim or deprecated alias survives the effort. A temporary one during an expand, migrate, contract sequence (**tickets**) is fine if the contract step deletes it. Search for every caller, including tests, scripts, docs and examples.
 - Update tests to assert the new contract. Delete tests that only protect the old implementation.
-- Aim at the end state, not at smooth intermediate states. Breakage in the middle is acceptable when it is planned, scoped and reversible: on one integration branch, with the project green again where it merges (see the wide-refactor sequence in **tickets**).
+- Aim at the end state, not at smooth intermediate states. Keep every step green where you can (`sequence-verifiable-units`). Only when even the migration batches cannot stay green alone, break things on one integration branch, as the wide-refactor fallback in **tickets** says: declare up front what may be broken there, and keep running the checks for the areas you touch.
 - Run the full checks at the end, not only on the files you touched.
 
 **Applies when** no external user depends on the old API, and the project can take a coordinated change. **Does not apply** to public APIs and data with outside consumers: use **deprecation-and-migration** for those.

@@ -1,6 +1,6 @@
 ---
 name: principle-foundational-thinking
-description: "Apply before writing logic: choosing core types and data structures, ordering scaffolding against features, and deciding what concurrent actors share. Get the data shape right so the code that follows becomes obvious."
+description: "Apply before writing logic: choosing core types and data structures, and ordering scaffolding against features. Get the data shape right so the code that follows becomes obvious."
 disable-model-invocation: true
 ---
 
@@ -8,6 +8,6 @@ disable-model-invocation: true
 
 Get the data shape right before writing logic. Define the core types early, trace every way the data is read and written, and choose structures that fit the common paths. Remove duplication in the structure, not in every line.
 
-- Before sharing state between actors, ask what happens if another one changes it at the same time. If the answer is not "nothing", isolate it (`separate-before-serializing-shared-state`).
-- Scaffold first. What helps every later step (CI, test setup, shared types) goes first, right after removing dead code.
+- Encode the domain in those structures (`model-the-domain`); for state that several actors share, see `separate-before-serializing-shared-state`.
+- Scaffold first, for new work: what helps every later step (shared types, test setup) goes before the features, after any removal (`subtract-before-you-add`). Add only the scaffolding the task needs.
 - Keep commits small and single-purpose, so each foundation can be reviewed and reverted alone.
