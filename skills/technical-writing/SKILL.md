@@ -1,12 +1,15 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
-disable-model-invocation: true
+description: "Write prose for people so it reads right the first time: one Diátaxis mode per document, sentences to the reader, one statement at a time, nothing open to two readings. Use when writing or reviewing docs, READMEs, RFCs, ADRs or a PR description; commit messages follow it too."
 ---
 
 # Technical writing
 
 Write so a tired engineer understands on the first read.
+
+- **In:** a document, PR body or commit message to write or review, and who reads it.
+- **Out:** the text, in one mode, passing the layers below.
+- **Next:** **unslop** on the result. A document an agent reads (a skill, an instructions file) follows **writing-for-agents** instead.
 
 - Cut every word that does no work.
 - Use the short, everyday word: "use", not "utilize".
@@ -56,7 +59,8 @@ One document, one mode. Don't mix modes. Split and link instead.
 - Keep words like "only" and "not" next to the word they change.
 - Break up long noun strings.
 - Make every "it", "they", and "this" point at one obvious thing. Never use "this" or "which" to point at a whole clause.
-- Don't drop verbs, or the small words that show structure, such as "that".
+- Don't drop verbs, or the small words that show structure, such as "that". Write "to" or "becomes", not an arrow, and spell out an abbreviation the first time.
+- Code does not want, know or think. Say what it does.
 - Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
 - Use periods, not semicolons or em dashes. No slashes, and no "(s)". Make text in parentheses a full grammatical unit.
 - Call each thing by one name, everywhere.
@@ -64,7 +68,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 ## Voice and repo specifics
 
-- Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
+- Run **unslop** on every doc this skill touches. It owns the catalog of AI tells: vocabulary, filler, hedging, formatting. This skill owns sentence style.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.

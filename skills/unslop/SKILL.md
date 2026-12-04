@@ -1,14 +1,17 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
-disable-model-invocation: true
+description: "Cut AI tells from writing: AI vocabulary, filler, hedges, dashes, forced threes, chatbot openers and closers, decorative formatting. Use as the last pass on a written artifact for people (a doc, a PR body, a commit message, text the user hands over), or when asked to unslop, de-AI or tighten text."
 ---
 
 # Unslop
 
 Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
 
-Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
+- **In:** a written artifact for people: a doc, a PR body, a commit message, or text the user hands over.
+- **Out:** the same meaning with no pattern below left in it. This is a tell-only pass: it does not fix sentence style.
+- **Next:** nothing; this is the last pass. Sentence style (one idea per sentence, active voice, plain words, literal phrasing, whole sentences) is **technical-writing**'s.
+
+Rule numbers are stable ids, so a citation stays valid. A removed rule leaves a gap.
 
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 5. No vague attributions ("experts believe"). Name the source or delete.
@@ -32,9 +35,4 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 25. No generic conclusions. State specific plans or facts.
 26. No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Use the concrete word.
 27. Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs.
-28. One idea per sentence. Split a sentence the reader has to reread.
-29. Active voice. Name the actor unless it is unknown or doesn't matter.
 30. Cut adverbs or use a stronger verb. Give the number.
-31. Use the plain word: "use", not "utilize" or "leverage".
-32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
-33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.

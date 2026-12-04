@@ -1,9 +1,15 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: "Write documents an agent reads so it takes the same path every run: context pointers, the two loads, the information hierarchy, completion criteria, leading words, pruning. Use when creating or editing a skill, an instructions file such as AGENTS.md, or any doc an agent reaches through a pointer."
 ---
 
-Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.
+# Writing for agents
+
+- **In:** a skill, an instructions file or a pointed-at doc to write or edit.
+- **Out:** the document, each line earning its load, every step ending on a completion criterion.
+- **Next:** re-read it against its completion criteria; in the msf repo itself, also run `python3 scripts/check_skills.py`; prose for people goes through **technical-writing** instead.
+
+Reference for writing any document an agent consumes: a skill, an instructions file (`AGENTS.md`, or the host's own; `../../hosts/README.md` lists them), a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.
 
 When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation choice, and router skills.
 
