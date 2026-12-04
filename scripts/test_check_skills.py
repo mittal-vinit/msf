@@ -9,7 +9,8 @@ def skill(root, name, body, desc="Does one thing. Use when testing."):
     with open(os.path.join(root, "skills", name, "SKILL.md"), "w") as f:
         f.write(f"---\nname: {name}\ndescription: \"{desc}\"\n---\n\n{body}\n")
 
-def run(files):
+def run(files, extra=None):
+    """files: skill name -> SKILL.md body. extra: relative path -> raw file content."""
     with tempfile.TemporaryDirectory() as root:
         skill(root, "good", "- **In:** a.\n- **Out:** b.\n- **Next:** **verify**.\n")
         skill(root, "verify", "Checks.")
@@ -17,8 +18,15 @@ def run(files):
             f.write("## Absorbed into msf skills\n\n| Former skill | Upstream | Now part of |\n|---|---|---|\n| `old-thing` | x | `verify` |\n")
         for name, body in files.items():
             skill(root, name, body)
+        for rel, content in (extra or {}).items():
+            os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+            with open(os.path.join(root, rel), "w") as f:
+                f.write(content)
         r = subprocess.run([sys.executable, os.path.join(HERE, "check_skills.py")], env={**os.environ, "MSF_ROOT": root}, capture_output=True, text=True)
         return r.returncode, r.stdout
+
+HUB = "---\nname: msf\ndescription: \"Hub.\"\n---\n\n## Principles\n\n- `kept`. x.\n"
+PRINCIPLE = "---\nname: principle-{0}\ndescription: \"P.\"\n---\n\nBody.\n"
 
 cases = {
     "retired skill": ({"a": "Then run **old-thing**."}, "mentions retired skill 'old-thing'"),
@@ -27,17 +35,33 @@ cases = {
     "product in reworked skill": ({"a": "- **In:** x.\n- **Out:** y.\n- **Next:** z.\n\nUse Opus here."}, "names host products or models"),
     "missing path": ({"a": "Read `../nowhere/SKILL.md`."}, "path '../nowhere/SKILL.md' does not exist"),
     "broken link": ({"a": "See [x](missing.md)."}, "broken relative link 'missing.md'"),
+    "link with title": ({"a": 'See [x](gone.md "t").'}, "broken relative link 'gone.md'"),
+    "missing anchor": ({"a": "See [x](#nowhere).\n\n## Here\n"}, "points at a heading that does not exist"),
+    "In/Out/Next too far down": ({"a": "Intro.\n" * 30 + "- **In:** x.\n- **Out:** y.\n- **Next:** z.\n"}, "must sit near the top"),
+    "name != folder": ({}, "!= folder", {"skills/b/SKILL.md": "---\nname: c\ndescription: \"x\"\n---\n"}),
+    "missing frontmatter": ({}, "missing frontmatter", {"skills/b/SKILL.md": "No frontmatter.\n"}),
+    "long description": ({}, "chars (>1024)", {"skills/b/SKILL.md": "---\nname: b\ndescription: \"" + "x" * 1100 + "\"\n---\n"}),
+    "secret": ({"a": "token ghp_" + "a" * 30}, "secret-like string"),
+    "retired name in support file": ({}, "mentions retired skill 'old-thing'", {"skills/good/notes.md": "Use **old-thing**.\n"}),
+    "product in support file of reworked skill": ({}, "names host products or models", {"skills/good/notes.md": "Ask Sonnet.\n"}),
+    "Skill tool call to missing skill": ({"a": 'Call the Skill tool with "nosuch".'}, "calls skill 'nosuch'"),
+    "principle missing dir": ({}, "principle 'kept' has no", {"skills/msf/SKILL.md": HUB}),
+    "principle not in index": ({}, "not listed in the hub's principle index", {"skills/msf/SKILL.md": HUB, "skills/principle-kept/SKILL.md": PRINCIPLE.format("kept"), "skills/principle-extra/SKILL.md": PRINCIPLE.format("extra")}),
 }
 failed = 0
 code, out = run({})
 if code != 0:
     failed += 1; print("FAIL clean tree:\n" + out)
-for label, (files, expected) in cases.items():
-    code, out = run(files)
+for label, (files, expected, *extra) in cases.items():
+    code, out = run(files, extra[0] if extra else None)
     if code == 0 or expected not in out:
         failed += 1; print(f"FAIL {label}: expected '{expected}'\n{out}")
 code, out = run({"a": "Mentions Claude, but this skill is not reworked yet."})
 if code != 0 or "not yet reworked" not in out:
     failed += 1; print("FAIL product in unreworked skill should warn, not fail:\n" + out)
-print(f"{len(cases) + 2 - failed}/{len(cases) + 2} passed")
+with tempfile.TemporaryDirectory() as empty:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "check_skills.py")], env={**os.environ, "MSF_ROOT": empty}, capture_output=True, text=True)
+    if r.returncode == 0:
+        failed += 1; print("FAIL empty root should fail")
+print(f"{len(cases) + 3 - failed}/{len(cases) + 3} passed")
 sys.exit(1 if failed else 0)

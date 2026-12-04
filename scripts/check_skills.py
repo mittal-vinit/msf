@@ -29,6 +29,8 @@ def read(path):
     return open(path, encoding="utf-8", errors="ignore").read()
 
 active = names_in("skills")
+if not active:
+    print(f"ERROR: no skills found under {os.path.join(ROOT, 'skills')}"); sys.exit(1)
 playbooks = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ROOT, "skills", "msf", "playbooks", "*.md"))}
 staged = names_in("skills-staging")
 
@@ -36,6 +38,8 @@ def retired_names():
     """Names in the SOURCES.md Absorbed table: removed from skills/, so nothing may reference them."""
     p = os.path.join(ROOT, "SOURCES.md")
     m = re.search(r"^## Absorbed.*?(?=^## |\Z)", read(p), re.S | re.M) if os.path.exists(p) else None
+    if not m:
+        errors.append("SOURCES.md: no '## Absorbed' section, so retired skill names cannot be checked")
     out = set()
     for row in (m.group(0).splitlines() if m else []):
         cells = row.split("|")
@@ -51,13 +55,25 @@ product = re.compile(r"\b(claude|cursor|codex|gemini|copilot|anthropic|openai|ha
 skill_call = re.compile(r"\b(?:run|runs|follow|follows|use|uses|apply|see|through)\s+(?:the\s+)?\*\*([a-z0-9][a-z0-9-]*)\*\*")
 unreworked_products = []
 
+def anchors(path):
+    """GitHub-style heading slugs of a Markdown file."""
+    heads = re.findall(r"^#{1,6}\s+(.+?)\s*$", re.sub(r"```.*?```", "", read(path), flags=re.S), re.M)
+    return {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in heads}
+
 def check_refs(path, folder):
     """Links, paths, retired and missing skill names in one Markdown file under skills/."""
     rel, d, text = os.path.relpath(path, ROOT), os.path.dirname(path), read(path)
-    for link in re.findall(r"\]\((?!https?:|#|mailto:)([^)\s]+)\)", strip_code(text)):
-        target = link.split("#")[0]
-        if target and not os.path.exists(os.path.normpath(os.path.join(d, target))):
+    prose = strip_code(text)
+    links = re.findall(r"\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)", prose) + re.findall(r"^\[[^\]]+\]:\s*(\S+)", prose, re.M)
+    for link in links:
+        if re.match(r"(https?:|mailto:)", link):
+            continue
+        target, _, anchor = link.partition("#")
+        full = os.path.normpath(os.path.join(d, target)) if target else path
+        if not os.path.exists(full):
             errors.append(f"{rel}: broken relative link '{link}'")
+        elif anchor and full.endswith(".md") and anchor not in anchors(full):
+            errors.append(f"{rel}: link '{link}' points at a heading that does not exist")
     for ref in re.findall(r"`(\.\./[^`\s]+)`", text):
         if "<" not in ref and not os.path.exists(os.path.normpath(os.path.join(d, ref.split("#")[0]))):
             errors.append(f"{rel}: path '{ref}' does not exist")
@@ -90,11 +106,13 @@ for path in sorted(glob.glob(os.path.join(ROOT, "skills", "*", "SKILL.md"))):
         if called not in active:
             (warnings if called in staged else errors).append(f"{rel}: calls skill '{called}' which is {'staged, not active' if called in staged else 'missing'}")
     # A reworked skill states In, Out and Next near the top: all three or none.
-    head = "\n".join(text.splitlines()[:30])
-    has = [bool(re.search(rf"^- \*\*{k}:\*\*", head, re.M)) for k in ("In", "Out", "Next")]
+    body = text[text.index("\n---", 3) + 4:]
+    has = [bool(re.search(rf"^- \*\*{k}:\*\*", body, re.M)) for k in ("In", "Out", "Next")]
     reworked = any(has)
     if reworked and not all(has):
-        errors.append(f"{rel}: has some of In/Out/Next in its first 30 lines but not all three")
+        errors.append(f"{rel}: has some of In/Out/Next but not all three")
+    elif reworked and not re.search(r"^- \*\*In:\*\*", "\n".join(body.splitlines()[:25]), re.M):
+        errors.append(f"{rel}: In/Out/Next must sit near the top (within 25 lines of the frontmatter)")
     named = set()
     for f in glob.glob(os.path.join(d, "**", "*"), recursive=True):
         if os.path.isfile(f) and f.endswith((".md", ".sh", ".mjs", ".json", ".txt")):
@@ -111,9 +129,13 @@ for path in sorted(glob.glob(os.path.join(ROOT, "skills", "*", "SKILL.md"))):
 hub = os.path.join(ROOT, "skills", "msf", "SKILL.md")
 if os.path.exists(hub):
     m = re.search(r"^## Principles.*?(?=^## |\Z)", read(hub), re.S | re.M)
-    for p in re.findall(r"^- `([a-z0-9-]+)`", m.group(0) if m else "", re.M):
-        if f"principle-{p}" not in active:
-            errors.append(f"skills/msf/SKILL.md: principle '{p}' has no skills/principle-{p}/")
+    if not m:
+        errors.append("skills/msf/SKILL.md: no '## Principles' section")
+    listed = set(re.findall(r"^- `([a-z0-9-]+)`", m.group(0) if m else "", re.M))
+    for p in sorted(listed - {a[len("principle-"):] for a in active if a.startswith("principle-")}):
+        errors.append(f"skills/msf/SKILL.md: principle '{p}' has no skills/principle-{p}/")
+    for a in sorted(a for a in active if a.startswith("principle-") and a[len("principle-"):] not in listed):
+        errors.append(f"skills/{a}: not listed in the hub's principle index")
 if unreworked_products:
     warnings.append(f"host or model names in {len(unreworked_products)} skills not yet reworked: {', '.join(sorted(unreworked_products))}")
 
