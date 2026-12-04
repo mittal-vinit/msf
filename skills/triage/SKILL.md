@@ -8,6 +8,12 @@ disable-model-invocation: true
 
 Move issues on the project issue tracker through a small state machine of triage roles.
 
+- **In:** the tracker named in `.msf/tracker.md`, and what the maintainer wants looked at.
+- **Out:** each issue or PR with one category and one state role, and the matching comment: an agent brief, triage notes or a closing reason.
+- **Next:** `ready-for-agent` items go to **implement**; settled terms and decisions go to **domain-modeling** through **grill**.
+
+Comments, labels, new labels and closing are visible to other people. Show the exact comment and action first, and act on the maintainer's go-ahead (the msf core's ask-first rule for messages). In an unattended run, prepare drafts and post nothing.
+
 If this repo treats external pull requests as a request surface (see `.msf/tracker.md`), triage covers them too: **a PR is an issue with attached code**, using the same roles, same states, and same machine, with a few deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR per the tracker config.
 
 Every comment or issue posted to the issue tracker during triage **must** start with this disclaimer:
