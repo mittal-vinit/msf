@@ -11,6 +11,8 @@ You own the experiment: plan it, blind it, run it, synthesize it. Scale it to th
 - **Out:** a verdict to promote, trim or reject, with the checks, per-run notes, the judge's verdict when one ran, and blinded pairs when quality is a matter of judgment.
 - **Next:** **pr** with the verdict; results go in `evals/results/` per `evals/README.md`.
 
+In this repo, `evals/run.sh` runs one arm (a task, an msf version, N trials, graded by the task's hidden check) through a clean agent profile, and `evals/summarize.py` tallies the results; `evals/README.md` has the steps.
+
 ## Blinding (never skip)
 
 - Nothing the candidate sees (directories, file names, the prompt) says eval, test, judge, experiment, rubric, score, compare, benchmark or candidate. Use project-shaped names.
