@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (67)
+## Active skills (68)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `shipping-and-launch` | addyosmani/agent-skills, with affaan-m/ECC `canary-watch` | MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa | owns flags, rollout and rollback; canary-watch became the post-deploy watch (canary.md); humans deploy | canary.md |
 | `e2e-testing` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | In/Out/Next | - |
 | `benchmark-checklist` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next; dead playbook references replaced | - |
-| `correct` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next | - |
+| `correct` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next; points at eval's prune mode | - |
 | `principle-boundary-discipline` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-encode-lessons-in-structure` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-explain-the-number` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
@@ -59,7 +59,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `msf` (hub, core.md, playbooks/) | original (msf), structure after pstack `poteto-mode` | MIT (c) 2026 Vinit Mittal | - | core.md, playbooks/bug-fix.md |
 | `delegate` (SKILL.md, tiering.md, worker.md) | msf, merged from savvy-flow-plus (https://github.com/mittal-vinit/savvy-flow-plus, own work; orchestrator, tiering, worker agents) and pstack `swarm`, `arena`, `poteto-mode` worker rules | MIT (c) 2026 Vinit Mittal; MIT (c) 2026 Lauren Tan | merged and rewritten, host-specific detail moved to `hosts/claude-code/` | tiering.md, worker.md |
 | `setup` | msf, rewritten from mattpocock/skills `setup-matt-pocock-skills`, absorbs pstack `setup-pstack` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: detect, run commands, write `.msf/`; templates renamed | project.md, tracker-github.md, tracker-gitlab.md, tracker-local.md, domain.md, triage-labels.md |
-| `grill` | msf, merged from mattpocock/skills `grilling`, `grill-me`, `grill-with-docs`, pstack `in-your-own-words`, Addy `interview-me` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Lauren Tan; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | merged and rewritten: restate with confidence, rounds, records through domain-modeling | - |
+| `grill` | msf, merged from mattpocock/skills `grilling`, `grill-me`, `grill-with-docs`, pstack `in-your-own-words`, Addy `interview-me` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Lauren Tan; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | merged and rewritten: restate with confidence, rounds, records through domain-modeling; Sharpen a request (from pstack `sharpen`) | - |
 | `spec` | msf, rewritten from mattpocock/skills `to-spec` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: threats and open questions added, seams recorded without a check-in | - |
 | `tickets` | msf, merged from mattpocock/skills `to-tickets` and `wayfinder` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten; wayfinder kept as the map | map.md |
 | `implement` | msf, merged from mattpocock/skills `implement` and `implement-spec`, Addy `incremental-implementation` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | merged and rewritten: increments, whole spec through delegate | - |
@@ -67,13 +67,14 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `incident` | original (msf) | MIT (c) 2026 Vinit Mittal | - | postmortem.md |
 | `how` | msf, rewritten from pstack `how`, absorbs ECC `iterative-retrieval` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | rewritten: explore in rounds, cited explanation | - |
 | `why` | msf, rewritten from pstack `why` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten: steps through git history and the tracker | - |
-| `research` | msf, merged from mattpocock/skills `research`, Addy `source-driven-development`, ECC `search-first` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | merged and rewritten: three modes, host-neutral | - |
+| `research` | msf, merged from mattpocock/skills `research`, Addy `source-driven-development`, ECC `search-first` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | merged and rewritten: three modes, host-neutral; Mode 4 reframe (from pstack `reframe`) | - |
 | `architect` | msf, merged from pstack `architect`, mattpocock/skills `codebase-design` and `improve-codebase-architecture` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | merged: two modes (design a change, improve what exists); support files renamed, host wording removed | vocabulary.md, deepening.md, design-it-twice.md, improve.md, report.md |
 | `prototype` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next added | LOGIC.md, UI.md |
 | `figure-it-out` | cursor/plugins (pstack/) `figure-it-out`, with `show-me-your-work` folded in | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf form; the decision log became decision-log.md with its audit and second reviewer; arena and poteto-mode references mapped to architect, delegate and the msf core | decision-log.md, scripts/log.sh |
 | `recall` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf form; session-log paths moved to `hosts/README.md`; shared record via `.msf/project.md` and `why` | - |
 | `ketchup` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf form; action items tied to the msf core's ask-first list | - |
 | `teach` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf form | - |
+| `eval` | cursor/plugins (pstack/) poteto-mode Eval playbook (as of aa9d1dfec) and `no-prose` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten as an msf skill: compare variants, and prune agent prose (no-prose) through correct and a blinded ablation | - |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | In/Out/Next; host-neutral | - |
 
 ## Shared references (`references/`)
@@ -108,6 +109,10 @@ Checklists linked from Addy's skills (`../../references/...`), imported unchange
 | `search-first` | affaan-m/ECC | `research` (Look before building) |
 | `source-driven-development` | addyosmani/agent-skills | `research` (Check an API) |
 | `iterative-retrieval` | affaan-m/ECC | `how` (Explore in rounds) |
+| `sharpen` | cursor/plugins (pstack/) | `grill` (Sharpen a request) |
+| `reframe` | cursor/plugins (pstack/) | `research` (Mode 4: reframe) |
+| `no-prose` | cursor/plugins (pstack/) | `eval` (Prune agent-facing prose) and `correct` |
+| `show-me-your-work` | cursor/plugins (pstack/) | `figure-it-out` (decision-log.md) |
 | `browser-qa` | affaan-m/ECC | `browser-testing` (QA a deployed build: qa.md) |
 | `browser-testing-with-devtools` | addyosmani/agent-skills | `browser-testing` (renamed; inspect while building) |
 | `canary-watch` | affaan-m/ECC | `shipping-and-launch` (post-deploy watch: canary.md) |

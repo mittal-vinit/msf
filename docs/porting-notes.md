@@ -96,6 +96,10 @@
 - `teach`: explanation for a person, built on `how` and `why`.
 - Not taken: `interrogate` (covered by verify's Doubt and Two reviewers) and `reflect` (covered by retro and correct). `sharpen`, `reframe`, the updated eval playbook and `no-prose` come in the next slice.
 
+## msf additions (v0.20, modes and eval)
+- `eval`: pstack's Eval playbook as updated in aa9d1dfec (preregistration, control arm, negative control, ablation, k trials, deterministic checks before a cross-vendor judge, order-swapped pairwise judging, intention-to-treat), plus `no-prose` as its prune mode, which enforces through `correct` before any ablation.
+- `grill` gains Sharpen a request (pstack `sharpen`); `research` gains Mode 4, reframe (pstack `reframe`, including its newer step that lists the problems a vague description could be).
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

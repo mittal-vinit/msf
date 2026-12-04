@@ -2,6 +2,8 @@
 
 Skills are prompts, so "training" means: run real tasks, find where the factory fails, change one skill, re-run, and keep the change only if the numbers improve.
 
+Each single experiment (a variant against a control) follows the **eval** skill (`skills/eval/SKILL.md`): preregistered, blinded, checks first. The tasks below are its cells, and the baseline below is its control arm.
+
 ## The loop
 1. Keep a fixed set of 10-20 tasks in `evals/tasks/` (copy `_template.md`). Mix: small bug, feature, risky migration, perf issue, security-sensitive change, ambiguous request.
 2. Run the whole funnel on each task with the current `skills/`. Record a baseline in `evals/results/YYYY-MM-DD-baseline.md`.
