@@ -1,9 +1,15 @@
 ---
 name: git-workflow-and-versioning
-description: Structures git workflow practices. Use when making any code change. Use when committing, branching, resolving conflicts, splitting uncommitted work in a messy working tree into clean atomic commits, opening or reviewing a pull request (PR), pushing to a remote, or when you need to organize work across multiple parallel streams. Use when cutting a release, choosing a semantic version bump, tagging, or writing a changelog. Use when asked to write a commit message or a changelog entry for a change, or to split a change into commits, even when the diff is pasted inline and the message seems easy to write from it.
+description: "Keep git history useful: small atomic commits with messages that say why, short-lived branches, worktrees for parallel work, save points, clean staging, bisect, and releases with semantic versions, tags and a changelog. Use when committing, splitting messy work into commits, writing a commit message or changelog entry (even for a pasted diff), branching, resolving conflicts, working in parallel streams, or cutting a release."
 ---
 
-# Git Workflow and Versioning
+# Git workflow and versioning
+
+- **In:** work to commit, split, branch or release.
+- **Out:** atomic commits with messages that say why, on a short-lived branch; for a release, a version bump, a changelog entry and a tag ready for a human to publish.
+- **Next:** **pr** for the PR body; **technical-writing** for long commit or changelog prose.
+
+The msf core's ask-first list holds here: no force-push, no push to the default branch, and no publishing a release tag without a go-ahead. Discarding work is deleting data unless it is your own uncommitted change.
 
 ## Overview
 
@@ -110,7 +116,7 @@ git commit -m "refactor validation and add phone number field"
 
 ### 5. Size Your Changes
 
-Target ~100 lines per commit/PR. Changes over ~1000 lines should be split. See the splitting strategies in `code-review-and-quality` for how to break down large changes.
+Target ~100 lines per commit/PR. Changes over ~1000 lines should be split. To break a large change down, slice it the way **implement** does, or split the work into tickets with **tickets**.
 
 ```
 ~100 lines  → Easy to review, easy to revert
@@ -160,7 +166,7 @@ ls ../
   project-feature-a/    ← task-creation branch
   project-feature-b/    ← user-settings branch
 
-# When done, merge and clean up
+# When done, land it through a PR (merging is a human's call), then clean up your own worktree
 git worktree remove ../project-feature-a
 ```
 
@@ -186,7 +192,7 @@ Agent starts work
     └── Feature complete → All commits form a clean history
 ```
 
-This pattern means you never lose more than one increment of work. If an agent goes off the rails, `git reset --hard HEAD` takes you back to the last successful state.
+This pattern means you never lose more than one increment of work. If your own change goes off the rails, get back to the last commit with `git stash` (recoverable) or `git restore -p` (pick only your own hunks); plain `git restore` discards every uncommitted change in a file, so use it only on files you alone edited. Run `git status` first: anything you did not write stays.
 
 ## Change Summaries
 
@@ -289,7 +295,7 @@ A release is an immutable point in history, not a moving branch. Tag it so it ca
 
 ```bash
 git tag -a v1.4.0 -m "Release 1.4.0"
-git push origin v1.4.0
+git push origin v1.4.0   # publishes the release: a human runs this, or you run it on their go-ahead
 ```
 
 Derive the version from the tag rather than hand-editing it in scattered files, so the artifact, the tag, and the changelog can never disagree.

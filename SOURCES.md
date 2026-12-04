@@ -8,17 +8,17 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
-| `api-and-interface-design` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
+| `api-and-interface-design` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | In/Out/Next; scoped to public interfaces, internal module shape is `architect`'s | - |
 | `browser-testing` | addyosmani/agent-skills `browser-testing-with-devtools`, merged with affaan-m/ECC `browser-qa` | MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa | merged: inspect while building, QA a deployed build (qa.md); In/Out/Next; host setup made neutral | qa.md |
 | `ci-cd-and-automation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs; flags, rollouts and rollback moved to shipping-and-launch; In/Out/Next | - |
 | `code-simplification` | addyosmani/agent-skills (which credits Anthropic's Claude Code Simplifier plugin as its inspiration) | MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | rewritten in msf form: rules, signal table, one step at a time; language examples dropped | - |
 | `constraint-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | test-driven-development->tdd; interview-me->grill; code-review-and-quality->code-review; In/Out/Next; lifecycle mapped to msf skills; host files via `hosts/README.md` | references/floor-guard.md, scripts/quality-gate.mjs |
 | `context-engineering` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | In/Out/Next; rules-file names moved to `hosts/README.md`; session restarts defer to `handoff` | - |
 | `deprecation-and-migration` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | In/Out/Next; defers to migrate-callers-then-delete when no outside users | - |
-| `git-workflow-and-versioning` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
-| `observability-and-instrumentation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs; flags, rollouts and rollback moved to shipping-and-launch; In/Out/Next | - |
-| `performance-optimization` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | references/optimization-patterns.md |
-| `security-and-hardening` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs | references/hardening-patterns.md |
+| `git-workflow-and-versioning` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | In/Out/Next; narrower trigger; no `reset --hard`; release tag published on a go-ahead | - |
+| `observability-and-instrumentation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs; flags, rollouts and rollback moved to shipping-and-launch; In/Out/Next; In/Out/Next | - |
+| `performance-optimization` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | In/Out/Next; numbers vetted by `benchmark-checklist` | references/optimization-patterns.md |
+| `security-and-hardening` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs; In/Out/Next | references/hardening-patterns.md |
 | `shipping-and-launch` | addyosmani/agent-skills, with affaan-m/ECC `canary-watch` | MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa | owns flags, rollout and rollback; canary-watch became the post-deploy watch (canary.md); humans deploy | canary.md |
 | `e2e-testing` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | In/Out/Next | - |
 | `benchmark-checklist` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next; dead playbook references replaced | - |

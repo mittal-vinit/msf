@@ -5,6 +5,10 @@ description: "The msf hub: how to run any development task with msf. Restate the
 
 # msf
 
+- **In:** any development task.
+- **Out:** the goal restated, a playbook chosen (or the skill for the moment), and the work run through it to a reviewed PR or a direct answer.
+- **Next:** the playbook's first step, or the skill the Moments table names.
+
 The rules in [core.md](core.md) always apply. Read it first if it is not already in your context.
 
 msf skills sit next to this folder, so a skill named `debug` is at `../debug/SKILL.md`. Read a skill by that path when a step names it, even if your agent cannot invoke it directly.
