@@ -29,4 +29,4 @@ For a large or contested design, compare more than two interfaces with [design-i
 
 **The whole codebase, or an area:** follow [improve.md](improve.md): choose where to look from the commit history's hot spots, walk the code for shallow modules and leaky seams, write the ranked report ([report.md](report.md)), then, once the user picks a candidate, **grill** it into an agreed shape. [deepening.md](deepening.md) covers how to deepen a module given its dependencies.
 
-Picking the candidate is a human gate: refactors are the user's call. This overrides the msf core's default of going on with the recommended answer: in an unattended run, stop after the report, implement nothing, and give the report's path and the top recommendation in the reply.
+Picking the candidate is a human gate: refactors are the user's call. This overrides the msf core's default of going on with the recommended answer: in an unattended run, stop after the report (or, for one named module, after naming the deepened shape and its candidate interfaces), implement nothing, and give the result and your recommendation in the reply.

@@ -36,7 +36,7 @@ When the moment comes up, read and follow the skill.
 | The user asks to be grilled on a plan or design, or to have their goal restated | **grill** |
 | Decided feature work to write up as a spec in the tracker | **spec** |
 | A spec or plan to split into tickets, or an effort too big for one session with decisions still open | **tickets** |
-| A change that adds or reshapes a module, interface or data model | **architect** (design a change) |
+| Before coding, a change that adds or reshapes a module, interface or data model whose shape is still undecided | **architect** (design a change) |
 | The user wants existing code's architecture improved, or one module made testable | **architect** (improve what exists) |
 | Decided work ready to code: a ticket, a spec, or a described change | **implement** |
 | Work that splits into several tasks, one task big enough to hand off, parallel coverage, or competing attempts at one artifact | **delegate** |
