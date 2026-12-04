@@ -55,13 +55,22 @@ Read the leaf file in full before you apply a principle, at `../principle-<name>
 - `laziness-protocol`. Sizing a diff, or tempted to add a layer or abstraction. Bias to deletion and the smallest change.
 - `subtract-before-you-add`. Sequencing an addition or refactor. Remove dead weight first.
 - `minimize-reader-load`. Code that is hard to trace. Collapse one-caller wrappers, shrink mutable scope.
+- `build-the-lever`. Non-trivial edits, migrations or checks. Build the small tool that does or proves it.
+- `guard-the-context-window`. Large outputs, long files, wide searches. Send bulk to workers, keep summaries.
 
 **Architecture**
+- `foundational-thinking`. Before writing logic. Get the data shape and the scaffolding for new work right first.
 - `model-the-domain`. Stateful logic, or branching that repeats a shape across files. Encode it in a structure.
+- `redesign-from-first-principles`. A new requirement in an existing design. Redesign as if it had always been there.
+- `migrate-callers-then-delete-legacy-apis`. A new internal API replacing an old one. Move every caller, delete the old one, no shims.
 - `boundary-discipline`. Validation, error handling, adapters. Guards at system edges, pure logic inside.
 - `type-system-discipline`. Designing types or signatures. Make illegal states unrepresentable.
 - `make-operations-idempotent`. Steps that can crash or retry. Converge to the same end state.
 - `separate-before-serializing-shared-state`. Concurrent writers to one thing. Remove the sharing first.
+
+**Product**
+- `experience-first`. Product, UX or scope tradeoffs. The user's experience over implementation convenience.
+- `exhaust-the-design-space`. A novel interaction or structure with no precedent. Compare two or three prototypes first.
 
 **Verification**
 - `prove-it-works`. Before declaring done. Check the real artifact, not a proxy.
