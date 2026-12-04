@@ -53,7 +53,6 @@ secret = re.compile(r"(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,
 product = re.compile(r"\b(claude|cursor|codex|gemini|copilot|anthropic|openai|haiku|sonnet|opus|fable)\b", re.I)
 # "run **x**", "follow **x**" ...: x must be a skill.
 skill_call = re.compile(r"\b(?:run|runs|follow|follows|use|uses|apply|see|through)\s+(?:the\s+)?\*\*([a-z0-9][a-z0-9-]*)\*\*")
-unreworked_products = []
 
 def anchors(path):
     """GitHub-style heading slugs of a Markdown file."""
@@ -105,13 +104,16 @@ for path in sorted(glob.glob(os.path.join(ROOT, "skills", "*", "SKILL.md"))):
     for called in re.findall(r"Skill tool (?:with|for) [\"“]([a-z0-9-]+)[\"”]", text):
         if called not in active:
             (warnings if called in staged else errors).append(f"{rel}: calls skill '{called}' which is {'staged, not active' if called in staged else 'missing'}")
-    # A reworked skill states In, Out and Next near the top: all three or none.
+    # Every skill except a principle states In, Out and Next near the top.
     body = text[text.index("\n---", 3) + 4:]
     has = [bool(re.search(rf"^- \*\*{k}:\*\*", body, re.M)) for k in ("In", "Out", "Next")]
-    reworked = any(has)
-    if reworked and not all(has):
+    if folder.startswith("principle-"):
+        pass
+    elif not any(has):
+        errors.append(f"{rel}: no In/Out/Next; every skill except a principle states them near the top")
+    elif not all(has):
         errors.append(f"{rel}: has some of In/Out/Next but not all three")
-    elif reworked and not re.search(r"^- \*\*In:\*\*", "\n".join(body.splitlines()[:25]), re.M):
+    elif not re.search(r"^- \*\*In:\*\*", "\n".join(body.splitlines()[:25]), re.M):
         errors.append(f"{rel}: In/Out/Next must sit near the top (within 25 lines of the frontmatter)")
     named = set()
     for f in glob.glob(os.path.join(d, "**", "*"), recursive=True):
@@ -121,10 +123,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "skills", "*", "SKILL.md"))):
             if m: errors.append(f"{os.path.relpath(f, ROOT)}: secret-like string '{m.group(0)[:12]}...'")
             named |= {w.lower() for w in product.findall(content)}
     if named:
-        if reworked or folder == "msf":
-            errors.append(f"{rel}: names host products or models {sorted(named)}; host detail belongs in hosts/")
-        else:
-            unreworked_products.append(folder)
+        errors.append(f"{rel}: names host products or models {sorted(named)}; host detail belongs in hosts/")
 
 hub = os.path.join(ROOT, "skills", "msf", "SKILL.md")
 if os.path.exists(hub):
@@ -136,8 +135,6 @@ if os.path.exists(hub):
         errors.append(f"skills/msf/SKILL.md: principle '{p}' has no skills/principle-{p}/")
     for a in sorted(a for a in active if a.startswith("principle-") and a[len("principle-"):] not in listed):
         errors.append(f"skills/{a}: not listed in the hub's principle index")
-if unreworked_products:
-    warnings.append(f"host or model names in {len(unreworked_products)} skills not yet reworked: {', '.join(sorted(unreworked_products))}")
 
 print(f"active skills: {len(active)} | staged: {len(staged)}")
 for w in warnings: print("warn :", w)

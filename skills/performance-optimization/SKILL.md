@@ -3,7 +3,11 @@ name: performance-optimization
 description: Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks.
 ---
 
-# Performance Optimization
+# Performance optimization
+
+- **In:** a performance requirement, a suspected regression, or a profile pointing at a bottleneck.
+- **Out:** a measured improvement on the path users wait on, with each number vetted by **benchmark-checklist**, or the evidence that no change is needed.
+- **Next:** **verify**, then **pr** with the before-and-after numbers.
 
 ## Overview
 

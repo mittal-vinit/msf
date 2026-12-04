@@ -3,7 +3,11 @@ name: observability-and-instrumentation
 description: Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when production issues are reported but you can't tell what happened from the available data.
 ---
 
-# Observability and Instrumentation
+# Observability and instrumentation
+
+- **In:** code that runs in production, or a failure nobody could explain from the telemetry.
+- **Out:** structured logs, metrics, traces and alerts that answer "what is it doing and why", with no secrets or personal data in them.
+- **Next:** **shipping-and-launch** uses the signals at rollout; **incident** reads them when production breaks.
 
 ## Overview
 

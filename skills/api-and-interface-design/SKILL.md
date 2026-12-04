@@ -1,9 +1,15 @@
 ---
 name: api-and-interface-design
-description: Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
+description: "Design public interfaces that are hard to misuse and safe to evolve: REST and GraphQL endpoints, SDK and package APIs, frontend-backend contracts, error shapes, pagination, versioning and deprecation. Use when adding or changing an endpoint, a published type contract, or any interface whose callers you cannot change in the same commit."
 ---
 
-# API and Interface Design
+# API and interface design
+
+- **In:** a public interface to add or change: an endpoint, a package API, a contract between services or between frontend and backend.
+- **Out:** the contract (types, errors, pagination, versioning), validated at the boundary, with a compatibility note for existing callers.
+- **Next:** **implement**; a breaking change goes through **deprecation-and-migration**.
+
+The shape of internal modules (depth, seams, what a module hides) is **architect**'s; this skill is for interfaces with callers you do not control.
 
 ## Overview
 

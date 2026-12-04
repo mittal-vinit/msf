@@ -83,6 +83,12 @@
 - `triage` treats comments, labels and closing as messages to people: shown first, posted on the maintainer's go-ahead, drafts only when unattended.
 - `benchmark-checklist` pointed at "Perf issue" and "Hillclimb" playbooks that do not exist; it now points at `debug` and `performance-optimization`.
 
+## msf rewrites (v0.18, last slice)
+- `security-and-hardening`, `observability-and-instrumentation`, `performance-optimization` and the `msf` hub gain In/Out/Next.
+- `api-and-interface-design` is scoped to interfaces whose callers you cannot change in the same commit; internal module shape belongs to `architect`.
+- `git-workflow-and-versioning`: its trigger no longer fires on every code change; `git reset --hard` becomes restoring your own files after `git status`; pushing a release tag needs a go-ahead; a dead pointer to `code-review-and-quality` now points at `implement` and `tickets`.
+- The validator now requires In/Out/Next on every skill except principles, and bans host product names in every skill, so a skill cannot slip back.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.
