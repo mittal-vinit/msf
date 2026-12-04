@@ -8,7 +8,7 @@ Every shipped line traces to runtime evidence. A change that "might help" is a h
 
 1. **Restate.** Write three lines. *Goal*: the symptom the user sees, in their words. *Smallest change*: the least that removes it. *Done when*: the command or observation that will show the symptom is gone.
 
-2. **Find the cause.** Follow **debug** through its Phase 4. Reproduce the bug yourself on the surface where the user saw it. Ask the user to reproduce only after you have driven that surface as far as it goes, and say why you could not reach it. For a regression, use **why** and `git log`/`git bisect` to find when it started.
+2. **Find the cause.** Follow **debug** through its Phase 4. Reproduce the bug yourself on the surface where the user saw it. When that surface is production, reproduce outside it (see **incident**). Ask the user to reproduce only after you have driven that surface as far as it goes, and say why you could not reach it. For a regression, use **why** and `git log`/`git bisect` to find when it started.
    *Out:* one red command you have run, a minimised repro, the cause confirmed by runtime evidence, and the correct seam for a regression test (debug Phase 5 explains what makes a seam correct), or "no correct seam".
 
 3. **Plan the fix.** Fix the cause where the system first went wrong (`fix-root-causes`). If the fix crosses a function boundary, run **architect** first. If two fixes that share one assumption have already failed, apply `attack-the-premise` before a third.

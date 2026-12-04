@@ -37,6 +37,9 @@
 - `handoff`: Matt's, with fixed sections (goal, state, decisions, next steps, skills, open questions) and no host-specific wording. It stays its own skill: passing work to a fresh session is a different job from building.
 - Hub: a `feature` playbook joins `bug-fix`, chaining grill, spec, tickets, architect, implement, verify, code-review and pr.
 
+## msf rewrites (v0.8, incident slice)
+- `incident`: new, original to msf. Triage, mitigation proposed before the cause is known, read-only evidence from the Runtime sources `setup` records, ranked hypotheses that must explain the affected and unaffected scope, the fix through the bug-fix playbook, canary-watch on the release, and a blameless postmortem whose lessons become checks through `correct`. Mitigations count as deploys and messages stay drafts, as the msf core requires.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices` and `principle-redesign-from-first-principles` (the latter pushes rework, against the minimal-diff goal, but `arena` depends on it); ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

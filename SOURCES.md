@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (62)
+## Active skills (63)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -69,6 +69,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `tickets` | msf, merged from mattpocock/skills `to-tickets` and `wayfinder` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten; wayfinder kept as the map | map.md |
 | `implement` | msf, merged from mattpocock/skills `implement` and `implement-spec`, Addy `incremental-implementation` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | merged and rewritten: increments, whole spec through delegate | - |
 | `handoff` | msf, rewritten from mattpocock/skills `handoff` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: fixed sections, host-neutral | - |
+| `incident` | original (msf) | MIT (c) 2026 Vinit Mittal | - | postmortem.md |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
 ## Absorbed into msf skills (removed from `skills/`, kept in git history)
