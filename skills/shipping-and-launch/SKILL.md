@@ -256,6 +256,8 @@ A high burn rate during a canary (consuming budget faster than the baseline pace
 
 ## Rollback Strategy
 
+When production is already broken, run the `incident` skill; this section is the plan you write before that happens.
+
 Every deployment needs a rollback plan before it happens:
 
 ```markdown

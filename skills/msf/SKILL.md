@@ -1,6 +1,6 @@
 ---
 name: msf
-description: "The msf hub: how to run any development task with msf. Restate the goal, pick a playbook (bug fix, feature or incident), apply the right skill at each moment, and cite the principles that shaped each decision. Use at the start of any task that changes code, for 'fix this bug', 'something is broken', 'add a feature', 'build this', or when unsure which msf skill fits."
+description: "The msf hub: how to run any development task with msf. Restate the goal, pick a playbook (bug fix or feature), apply the right skill at each moment, and cite the principles that shaped each decision. Use at the start of any task that changes code, for 'fix this bug', 'something is broken', 'add a feature', 'build this', or when unsure which msf skill fits."
 ---
 
 # msf
@@ -17,7 +17,6 @@ A playbook is the order of work for a whole task. Open it and copy its steps int
 |---|---|
 | A defect, regression, crash, wrong output or failing test | [bug-fix](playbooks/bug-fix.md) |
 | New behaviour, or a change to behaviour that is not a defect | [feature](playbooks/feature.md) |
-| A production incident: an alert, a page, an outage, errors spiking in a deployed environment | the **incident** skill |
 
 No playbook fits yet: follow the moments below in order, and say in one line that no playbook covered the task.
 
@@ -27,6 +26,7 @@ When the moment comes up, read and follow the skill.
 
 | Moment | Skill |
 |---|---|
+| A production incident: an alert, a page, an outage, errors spiking in a deployed environment | **incident** |
 | First use of msf in a repo, `.msf/project.md` missing, or commands or tracker changed | **setup** |
 | A question about how code works or where something belongs | **how** |
 | A question about why code is the way it is | **why** |

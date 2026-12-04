@@ -40,7 +40,7 @@ Reproduce on the surface where the user saw the bug. Ask the user to reproduce o
 
 **Flaky bugs.** Aim for a higher reproduction rate, not a clean repro. Loop the trigger, run it in parallel, add load, narrow timing windows. A bug that fails half the time is debuggable; one that fails 1% of the time is not yet.
 
-**When you cannot build a loop**, stop and say so. List what you tried. Ask for access to an environment that reproduces it, a redacted captured artifact (HAR file, log dump, core dump, timestamped recording), or permission to add temporary production instrumentation. Do not start hypothesising without a loop.
+**When you cannot build a loop**, stop and say so. List what you tried. Ask for access to an environment that reproduces it, a redacted captured artifact (HAR file, log dump, core dump, timestamped recording), or a human to add temporary production instrumentation (in a live incident, see **incident**). Do not start hypothesising without a loop.
 
 **Done when** you can name one command, already run at least once with its redacted output shown, that is:
 - red-capable: it drives the real bug path and asserts the user's exact symptom, so it goes red on this bug and green once fixed;
