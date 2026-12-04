@@ -52,9 +52,8 @@ This is delegation, so follow **delegate**: brief, tier and review each worker t
 1. Read the spec and tickets, and map the graph.
 2. Optional: one exploration worker reads what the tickets need and saves notes outside the repo, where every later worker can read them.
 3. Create the integration branch from the default branch.
-4. Start one fresh implementer per frontier ticket, each on its own branch from the integration branch, in isolation where the host offers it. Each implementer first confirms its branch starts at the integration branch tip and resets onto it if not, follows steps 1 to 3 above for its ticket, and merges the integration branch tip into its branch before reporting.
-5. When an implementer's work is accepted, you merge it into the integration branch and run the checks, as delegate step 6 does for its task branch. Workers never push or open PRs.
+4. Start one fresh implementer per frontier ticket, each on its own branch from the integration branch, in isolation where the host offers it. Each implementer first confirms its branch starts at the integration branch tip and resets onto it if not, follows steps 1 to 3 above for its ticket (without asking anyone or creating a branch, and listing anything it assumed in its report), and merges the integration branch tip into its branch before reporting.
+5. When an implementer's work is accepted, you merge it into the integration branch and run the checks: the integration branch is delegate's task branch here. Carry each worker's assumptions into the PR. Workers never push or open PRs.
 6. When the frontier moves, start implementers for the newly unblocked tickets.
-7. When every ticket is done, run **verify** and **code-review** on the integration branch. Fix the findings with one fresh implementer, reviewed and merged the same way as step 5.
-8. Push the integration branch and open one PR with **pr**, marked as closing the spec and its tickets where the tracker closes work through PRs. Otherwise resolve each ticket the way `.msf/tracker.md` says, after the PR is open.
-9. Remove the workers' worktrees and their local branches that are merged into the integration branch. Keep every unmerged branch, and never delete a remote branch.
+7. When every ticket is done, the integration branch is this skill's Out. Go on with **verify**, **code-review** and **pr** as for any change; fix review findings with a fresh implementer, reviewed and merged as in step 5. After the PR is open, resolve each ticket the way `.msf/tracker.md` says, unless the PR closes them.
+8. Remove the workers' worktrees and their local branches that are merged into the integration branch. Keep every unmerged branch, and never delete a remote branch.

@@ -25,7 +25,7 @@ For new behaviour, or a change to existing behaviour, that is not a defect. You 
 
 7. **Review.** Run **code-review** on the branch. Fix every Blocker and High finding in its own commit, then re-run verify's checks.
 
-8. **Open the PR.** Push the branch and open the PR without asking (for a whole spec, implement's step 8 opens it: write its body here). Write the body with **pr**, with the evidence from step 6 and every assumption from step 2.
+8. **Open the PR.** Push the branch and open the PR without asking . Write the body with **pr**, with the evidence from step 6 and every assumption from step 2.
    **Human gate:** the human reviews the PR. Do not merge.
 
 ## Reply
