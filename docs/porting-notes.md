@@ -7,7 +7,7 @@
 - One skill per job. Overlapping upstream skills are staged as alternatives for A/B evals.
 
 ## Edits made to upstream text
-- Addy skills: references to `test-driven-development` -> `tdd`; `debugging-and-error-recovery` -> `diagnosing-bugs` (now `debug`); `interview-me` -> `grilling`. In `constraint-driven-development` and `doubt-driven-development` only, `code-review-and-quality` -> `code-review`.
+- Addy skills: references to `test-driven-development` -> `tdd`; `debugging-and-error-recovery` -> `diagnosing-bugs` (now `debug`); `interview-me` -> `grilling` (now `grill`). In `constraint-driven-development` and `doubt-driven-development` only, `code-review-and-quality` -> `code-review`.
 - pstack `how`: "Task subagent with `subagent_type: generalPurpose`" -> a generic read-only subagent.
 - Everything else is unmodified. `SOURCES.md` lists exactly which skills changed.
 
@@ -26,6 +26,11 @@
 ## msf rewrites (v0.5, setup slice)
 - `setup`: replaces Matt Pocock's `setup-matt-pocock-skills` and pstack's `setup-pstack`. It detects instead of interviewing, applies stated defaults, runs each command once so `.msf/project.md` records facts, and lists every default in the PR. Output moved from `docs/agents/` to `.msf/` (a re-run migrates the old files). New: commands with last-run results, runtime sources (for incident work), and Worker overrides for `delegate`, which replace setup-pstack's per-role model rule.
 - The tracker, domain and triage-label templates are Matt's, renamed `tracker-*.md`, with the upstream-repo line removed.
+
+## msf rewrites (v0.6, define slice)
+- `grill`: one skill for `grilling`, `grill-me`, `grill-with-docs`, `in-your-own-words` and staged `interview-me`. Keeps Matt's design tree and rounds. Adds the restatement with a confidence number and the asked-vs-wanted check from Addy, records terms and ADRs through `domain-modeling` every time, and refuses to answer its own questions when no person is present.
+- `spec`: Matt's `to-spec`, with steps that run the threat model from security-and-hardening and contract design from api-and-interface-design (both still own those), and an Open questions section. Seams no longer need a check-in: grill settles them, or the spec states them for review.
+- `tickets`: Matt's `to-tickets`, plus `wayfinder` kept whole as `tickets/map.md`. The `wayfinder:` labels stay so existing maps keep working. The approval step stays a human gate, skipped only when the user said to run without check-ins.
 
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices` and `principle-redesign-from-first-principles` (the latter pushes rework, against the minimal-diff goal, but `arena` depends on it); ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.

@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (68)
+## Active skills (64)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `browser-testing-with-devtools` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `ci-cd-and-automation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs | - |
 | `code-simplification` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
-| `constraint-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | test-driven-development->tdd; interview-me->grilling; code-review-and-quality->code-review | references/floor-guard.md, scripts/quality-gate.mjs |
+| `constraint-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | test-driven-development->tdd; interview-me->grill; code-review-and-quality->code-review | references/floor-guard.md, scripts/quality-gate.mjs |
 | `context-engineering` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `deprecation-and-migration` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `git-workflow-and-versioning` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
@@ -31,7 +31,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `benchmark-checklist` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `correct` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `how` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | Cursor Task-tool wording -> generic read-only subagent | - |
-| `in-your-own-words` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-boundary-discipline` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-encode-lessons-in-structure` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-explain-the-number` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
@@ -52,9 +51,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius` | - |
 | `codebase-design` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | DEEPENING.md, DESIGN-IT-TWICE.md |
 | `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
-| `grill-me` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
-| `grill-with-docs` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
-| `grilling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `handoff` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `implement` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `implement-spec` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
@@ -64,10 +60,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `research` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `retro` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `tdd` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | mocking.md, tests.md |
-| `to-spec` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
-| `to-tickets` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `triage` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | AGENT-BRIEF.md, OUT-OF-SCOPE.md |
-| `wayfinder` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `writing-for-agents` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | SKILL-MECHANICS.md |
 | `principle-attack-the-premise` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none (fetched 2026-12-03, upstream eb55343) | - |
 | `debug` | msf, rewritten from mattpocock/skills `diagnosing-bugs` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten in msf form, adds pstack bug-fix rules | scripts/hitl-loop.template.sh |
@@ -75,6 +68,9 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `msf` (hub, core.md, playbooks/) | original (msf), structure after pstack `poteto-mode` | MIT (c) 2026 Vinit Mittal | - | core.md, playbooks/bug-fix.md |
 | `delegate` (SKILL.md, tiering.md, worker.md) | msf, merged from savvy-flow-plus (https://github.com/mittal-vinit/savvy-flow-plus, own work; orchestrator, tiering, worker agents) and pstack `swarm`, `arena`, `poteto-mode` worker rules | MIT (c) 2026 Vinit Mittal; MIT (c) 2026 Lauren Tan | merged and rewritten, host-specific detail moved to `hosts/claude-code/` | tiering.md, worker.md |
 | `setup` | msf, rewritten from mattpocock/skills `setup-matt-pocock-skills`, absorbs pstack `setup-pstack` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: detect, run commands, write `.msf/`; templates renamed | project.md, tracker-github.md, tracker-gitlab.md, tracker-local.md, domain.md, triage-labels.md |
+| `grill` | msf, merged from mattpocock/skills `grilling`, `grill-me`, `grill-with-docs`, pstack `in-your-own-words`, Addy `interview-me` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Lauren Tan; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | merged and rewritten: restate with confidence, rounds, records through domain-modeling | - |
+| `spec` | msf, rewritten from mattpocock/skills `to-spec` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: threats and open questions added, seams recorded without a check-in | - |
+| `tickets` | msf, merged from mattpocock/skills `to-tickets` and `wayfinder` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten; wayfinder kept as the map | map.md |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
 ## Absorbed into msf skills (removed from `skills/`, kept in git history)
@@ -92,14 +88,19 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `docs/model-selection.md` | savvy-flow-plus | `delegate/tiering.md` |
 | `setup-matt-pocock-skills` | mattpocock/skills | `setup` |
 | `setup-pstack` (was staged) | cursor/plugins (pstack/) | `setup` (Worker overrides) |
+| `grilling`, `grill-me`, `grill-with-docs` | mattpocock/skills | `grill` |
+| `in-your-own-words` | cursor/plugins (pstack/) | `grill` (Restate) |
+| `interview-me` (was staged) | addyosmani/agent-skills | `grill` (confidence, want vs asked) |
+| `to-spec` | mattpocock/skills | `spec` |
+| `to-tickets` | mattpocock/skills | `tickets` |
+| `wayfinder` | mattpocock/skills | `tickets/map.md` |
 
-## Staged skills (17), not loaded
+## Staged skills (16), not loaded
 
 | Skill | Upstream | License | Status | Helper files copied |
 |---|---|---|---|---|
 | `code-review-and-quality` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | staged: alternative (A/B candidate) | - |
 | `debugging-and-error-recovery` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | staged: alternative (A/B candidate) | - |
-| `interview-me` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | staged: alternative (A/B candidate) | - |
 | `planning-and-task-breakdown` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | staged: alternative (A/B candidate) | - |
 | `spec-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | staged: alternative (A/B candidate) | - |
 | `tdd` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: alternative (A/B candidate) | - |

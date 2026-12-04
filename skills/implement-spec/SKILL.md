@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: "Implement the result of /to-spec and /to-tickets in code."
+description: "Implement a spec and its tickets (from the spec and tickets skills) in code on one integration branch."
 disable-model-invocation: true
 ---
 

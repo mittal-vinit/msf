@@ -8,9 +8,9 @@ Each stage has an exit gate. A PR that reaches the end has passed all of them. O
 |---|---|---|---|
 | 0 | Foundation (once per repo) | `setup`, `constraint-driven-development`, `context-engineering` | No tracker config, no written quality bar |
 | 1 | Discover | `why`, `how`, `research`, `search-first`, `source-driven-development` | Claims not traced to a primary source, or a new dependency where existing code or the stdlib would do |
-| 2 | Grill | `grill-with-docs` (= `grilling` + `domain-modeling`), `in-your-own-words`, `grill-me` for plans | Open branches in the design tree, or no human confirmation |
-| 3 | Spec | `to-spec`, `security-and-hardening` (threat model, abuse cases), `api-and-interface-design`, `wayfinder` for work too big for one session | No testable stories, no agreed test seams, no named trust boundaries |
-| 4 | Tickets | `to-tickets` | A ticket is a horizontal layer, too big for one context window, or has no declared blockers. Human approves |
+| 2 | Grill | `grill` (restate, rounds of decisions, records terms and ADRs through `domain-modeling`) | Open branches in the design tree, or no human confirmation |
+| 3 | Spec | `spec` (runs the threat model from `security-and-hardening` and contracts from `api-and-interface-design`) | No testable stories, no agreed test seams, no named trust boundaries |
+| 4 | Tickets | `tickets` (its map for work too big for one session) | A ticket is a horizontal layer, too big for one context window, or has no declared blockers. Human approves |
 | 5 | Design check | `architect`, `prototype`, `codebase-design` | Only one design considered; state has no single owner |
 | 6 | Implement | `implement-spec` / `implement`, `incremental-implementation`, `handoff`, and the principles: `boundary-discipline`, `type-system-discipline`, `model-the-domain`, `make-operations-idempotent`, `separate-before-serializing-shared-state`, `sequence-verifiable-units`, `fix-root-causes` | Diff wider than the ticket, or a check was weakened to pass |
 | 7 | Test and debug | `tdd`, `principle-test-behavior-not-implementation`, `browser-testing-with-devtools`, `e2e-testing`, `debug` | A test passes when behavior is broken, or fails when only internals change; UI behavior without runtime evidence |
