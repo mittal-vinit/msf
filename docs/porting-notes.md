@@ -100,6 +100,9 @@
 - `eval`: pstack's Eval playbook as updated in aa9d1dfec (preregistration, control arm, negative control, ablation, k trials, deterministic checks before a cross-vendor judge, order-swapped pairwise judging, intention-to-treat), plus `no-prose` as its prune mode, which enforces through `correct` before any ablation.
 - `grill` gains Sharpen a request (pstack `sharpen`); `research` gains Mode 4, reframe (pstack `reframe`, including its newer step that lists the problems a vague description could be).
 
+## msf additions (v0.21, eval runner)
+- `evals/run.sh` runs one eval arm headless through a clean agent profile (no API key), `evals/summarize.py` tallies pass rates, `evals/selftest.sh` proves each task's check passes the known-good solution and fails an untouched project (CI runs it). Two starter tasks: a boundary bug (001) and a small feature (002), each with a hidden check.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

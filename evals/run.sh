@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Run one eval arm: a task, one msf version, N trials. Each trial is a fresh headless agent session
+# in a scratch copy of the task's project, graded afterwards by the task's hidden check.
+#
+# Usage: evals/run.sh <task-dir> <msf-dir> <arm-label> [trials]
+#   task-dir   evals/tasks/NNN-name (holds name, prompt.txt, repo/, check/check.sh)
+#   msf-dir    the msf checkout to load as the plugin for this arm (a variant, or an unchanged copy as control)
+#   arm-label  a neutral label for this arm in the results, e.g. arm-a (never shown to the agent)
+#   trials     default 2
+#
+# Environment:
+#   AGENT_BIN        agent command (default: claude). The self-test swaps in a fake.
+#   EVAL_CONFIG_DIR  clean agent profile (default: ~/.claude-eval). Log in to it once:
+#                    CLAUDE_CONFIG_DIR=~/.claude-eval claude
+#   EVAL_RESULTS     results file (default: evals/results/runs.jsonl)
+#
+# Uses your normal login through the clean profile; no API key. Never pass --bare: it ignores the login.
+set -euo pipefail
+
+if [ "$#" -lt 3 ] || [ "$#" -gt 4 ]; then
+	sed -n '4,10p' "$0" >&2
+	exit 2
+fi
+task="$(cd "$1" && pwd)"; msf="$(cd "$2" && pwd)"; arm="$3"; trials="${4:-2}"
+here="$(cd "$(dirname "$0")" && pwd)"
+agent="${AGENT_BIN:-claude}"
+config="${EVAL_CONFIG_DIR:-$HOME/.claude-eval}"
+results="${EVAL_RESULTS:-$here/results/runs.jsonl}"
+for f in name prompt.txt repo check/check.sh; do
+	[ -e "$task/$f" ] || { echo "missing $task/$f" >&2; exit 2; }
+done
+[ -f "$msf/.claude-plugin/plugin.json" ] || { echo "$msf is not an msf checkout (no .claude-plugin/plugin.json)" >&2; exit 2; }
+if [ -z "${AGENT_BIN:-}" ] && [ ! -d "$config" ]; then
+	echo "no clean profile at $config; log in once with: CLAUDE_CONFIG_DIR=$config claude" >&2
+	exit 2
+fi
+mkdir -p "$(dirname "$results")"
+name="$(tr -cd 'a-z0-9-' < "$task/name")"
+prompt="$(cat "$task/prompt.txt")"
+
+for i in $(seq 1 "$trials"); do
+	work="$(mktemp -d)"
+	proj="$work/$name"
+	cp -R "$task/repo" "$proj"
+	(cd "$proj" && git init -q && git add -A && git -c user.name=dev -c user.email=dev@localhost commit -qm "initial" )
+	start=$(date +%s)
+	set +e
+	(cd "$proj" && CLAUDE_CONFIG_DIR="$config" "$agent" -p "$prompt" \
+		--plugin-dir "$msf" \
+		--output-format json \
+		--permission-mode acceptEdits \
+		--allowedTools "Read" "Edit" "Write" "Glob" "Grep" "Bash(python3:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(ls:*)" \
+		> "$work/agent.json" 2> "$work/agent.err")
+	agent_exit=$?
+	bash "$task/check/check.sh" "$proj" "$task/repo" > "$work/check.txt" 2>&1
+	check_exit=$?
+	set -e
+	secs=$(( $(date +%s) - start ))
+	python3 - "$results" "$(basename "$task")" "$arm" "$i" "$check_exit" "$agent_exit" "$secs" "$work" <<'PY'
+import json, sys
+results, task, arm, trial, check_exit, agent_exit, secs, work = sys.argv[1:]
+meta = {}
+try:
+    meta = json.load(open(f"{work}/agent.json"))
+except Exception:
+    pass
+row = {
+    "task": task, "arm": arm, "trial": int(trial),
+    "pass": check_exit == "0", "agent_exit": int(agent_exit), "seconds": int(secs),
+    "session_id": meta.get("session_id"), "cost_usd": meta.get("total_cost_usd"), "turns": meta.get("num_turns"),
+    "workdir": work,
+}
+open(results, "a").write(json.dumps(row) + "\n")
+print(f"{task} {arm} trial {trial}: {'PASS' if row['pass'] else 'FAIL'} ({secs}s) -> {work}")
+PY
+done

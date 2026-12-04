@@ -1,0 +1,1 @@
+Our blog URLs get too long. Add an optional max_length to slugify so long titles produce shorter slugs, cut at a word boundary so we never end up with half a word. Existing calls must behave exactly as before.

@@ -4,8 +4,38 @@ Skills are prompts, so "training" means: run real tasks, find where the factory 
 
 Each single experiment (a variant against a control) follows the **eval** skill (`skills/eval/SKILL.md`): preregistered, blinded, checks first. The tasks below are its cells, and the baseline below is its control arm.
 
+## Run an eval
+
+No API key: the runs use your normal login through a separate, clean profile.
+
+1. **Once:** make the clean profile and log in to it, so your own settings, hooks and installed plugins cannot leak into the runs:
+   `CLAUDE_CONFIG_DIR=~/.claude-eval claude` (log in, then exit).
+2. **Make the two versions** to compare, as two msf folders. The control is an unchanged copy; the variant has the one change under test. For example, msf without the principles:
+   ```bash
+   git worktree add --detach /tmp/msf-control main
+   git worktree add --detach /tmp/msf-variant main && rm -rf /tmp/msf-variant/skills/principle-*
+   ```
+3. **Run each version on each task**, 2 trials or more (each trial is one full agent session and uses your plan's usage):
+   ```bash
+   for t in evals/tasks/[0-9]*/; do
+     evals/run.sh "$t" /tmp/msf-control arm-a 2
+     evals/run.sh "$t" /tmp/msf-variant arm-b 2
+   done
+   python3 evals/summarize.py
+   ```
+   Keep which arm is which out of anything a judge reads.
+4. **Or just ask** in a Claude Code session: "Use the eval skill to compare msf with and without the principles on the evals tasks." It follows the same steps, plus the blinding and session checks in `skills/eval/SKILL.md`.
+
+Each run's folder (in `runs.jsonl`) holds the finished project, the agent's output and the check result. The agent runs as you, with edits and `python3` allowed inside its scratch folder: that folder is not a sandbox, so run only tasks you trust.
+
+`bash evals/selftest.sh` checks the harness without an agent: each task's known-good solution must pass and an untouched project must fail. CI runs it.
+
+## Add a task
+
+Copy `tasks/_template.md` into a new `tasks/NNN-name/task.md`, and add next to it: `name` (the project folder name the agent sees, project-shaped), `prompt.txt` (what a user would type), `repo/` (the starting project), `check/check.sh <project> <original-repo>` (hidden from the agent; exit 0 = pass), and `solution/` (one known-good version, for the self-test). Nothing the agent sees may say eval, test harness, judge, rubric or score.
+
 ## The loop
-1. Keep a fixed set of 10-20 tasks in `evals/tasks/` (copy `_template.md`). Mix: small bug, feature, risky migration, perf issue, security-sensitive change, ambiguous request.
+1. Keep a fixed set of 10-20 tasks in `evals/tasks/` (two to start; see Add a task). Mix: small bug, feature, risky migration, perf issue, security-sensitive change, ambiguous request.
 2. Run the whole funnel on each task with the current `skills/`. Record a baseline in `evals/results/YYYY-MM-DD-baseline.md`.
 3. Change **one** skill (or swap an active skill for one from `skills-staging/alternatives/`).
 4. Re-run the same tasks. Compare.
