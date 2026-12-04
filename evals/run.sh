@@ -40,10 +40,11 @@ fi
 mkdir -p "$(dirname "$results")"
 # The agent sees only this copy, at a neutral path: no hidden checks, no solutions, no arm name.
 plugin_root="$(mktemp -d)"; plugin="$plugin_root/msf"; mkdir "$plugin"
-trap 'rm -rf "$plugin_root"' EXIT
+trap 'chmod -R u+w "$plugin_root"; rm -rf "$plugin_root"' EXIT
 for d in .claude-plugin skills hosts references; do
 	[ -e "$msf/$d" ] && cp -R "$msf/$d" "$plugin/"
 done
+chmod -R a-w "$plugin"  # one copy serves every trial: a run must not change what the next one loads
 name="$(tr -cd 'a-z0-9-' < "$task/name")"
 prompt="$(cat "$task/prompt.txt")"
 
