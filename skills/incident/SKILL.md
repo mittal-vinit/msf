@@ -75,7 +75,7 @@ When a source is missing from the profile or you cannot reach it, say which and 
 
 ## 5. Rank hypotheses
 
-List every cause the evidence allows, most likely first. For each: the evidence for it, the evidence against it, and the one check that would confirm or kill it. Run the cheapest decisive check first. Keep the list in the timeline and strike hypotheses as checks kill them.
+List every cause the evidence allows, most likely first, across every layer: code, config and flags, data, infrastructure (capacity, network, DNS, certificates), and dependencies (databases, queues, third-party services). Do not assume the cause is in the code because the symptom shows up there. For each: the evidence for it, the evidence against it, and the one check that would confirm or kill it. Run the cheapest decisive check first. Keep the list in the timeline and strike hypotheses as checks kill them.
 
 A cause is **confirmed** when it explains the start time, the affected scope and the unaffected scope. For an intermittent failure, compare failure rates across many occurrences against the baseline instead of trusting one case. When the evidence cannot reach confirmed, call it **probable**, give your confidence and the check that would settle it, and say so everywhere you report it. If two fixes on one assumption failed, apply `attack-the-premise` (`../principle-attack-the-premise/SKILL.md`) before a third.
 
