@@ -29,7 +29,7 @@ Ask: "What's the public interface, and which seams should we test?" Give each pr
 
 In a bug fix, use the seam **debug** named for the minimised repro. Name it in your reply so the user can object, and write the regression test there without waiting.
 
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), read `../codebase-design/SKILL.md` for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), read `../architect/vocabulary.md` for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
 ## Anti-patterns
 

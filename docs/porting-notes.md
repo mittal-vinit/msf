@@ -55,6 +55,10 @@
 - `how`: host-neutral (no named subagent type), explores in at most three rounds (from ECC's `iterative-retrieval`), and cites `path:line` for every claim.
 - `why`: concrete steps through `git log -S`, blame, PRs, issues and ADRs, with inferences marked.
 
+## msf rewrites (v0.12, design slice)
+- `architect`: one skill with two modes. Design a change (pstack's `architect`: trace, sketch two shapes, pick, stay in the loop) and improve what exists (Matt's `improve-codebase-architecture`: hot spots, friction walk, ranked HTML report, grill the pick). Matt's `codebase-design` becomes its `vocabulary.md`, `deepening.md` and `design-it-twice.md`, which other skills read by path. Plain language such as "improve the architecture of this codebase" now reaches it, since `architect` is model-invocable; the old improve command was user-only. Picking a refactor stays a human gate; unattended runs stop at the report.
+- `prototype` stays its own skill (grill, the map and two principles call it), with In/Out/Next added.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

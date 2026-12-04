@@ -7,6 +7,10 @@ description: Build a throwaway prototype to answer a design question. Use when t
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
 
+- **In:** a design question that reading and sketching cannot settle: does this logic feel right, what should this look like.
+- **Out:** a runnable throwaway artifact, the answer it gave, and the validated decision folded into the real work.
+- **Next:** the skill that asked the question, usually **architect**, **grill** or **spec**.
+
 ## Pick a branch
 
 Identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around:
