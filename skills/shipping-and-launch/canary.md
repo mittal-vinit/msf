@@ -12,6 +12,12 @@ Part of **shipping-and-launch**. Read-only: it fetches and observes, and never c
 
 ## How It Works
 
+**Requests are GET or HEAD only**, with no real user credentials; it never posts to an API, even a health endpoint that accepts writes.
+
+**Baseline:** a snapshot taken before the deploy, or the last healthy run. With no baseline, judge only the absolute thresholds (status, 5xx, LCP > 4s, broken assets, dead streams), report every relative check as unknown, and give the verdict INCONCLUSIVE rather than HEALTHY.
+
+**Verdict:** HEALTHY (advance), HOLD (a warning, or a yellow row of the rollout thresholds in [SKILL.md](SKILL.md)), ROLL BACK (a critical threshold, or a red row) or INCONCLUSIVE. The verdict is a recommendation; a human acts on it.
+
 Monitors a deployed URL for regressions. Runs in a loop until stopped or until the watch window expires.
 
 ### What It Watches

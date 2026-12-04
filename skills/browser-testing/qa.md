@@ -1,6 +1,6 @@
 # QA a deployed build
 
-Part of **browser-testing**. The Security Boundaries in [SKILL.md](SKILL.md) apply here too.
+Part of **browser-testing**. The Security Boundaries in [SKILL.md](SKILL.md) apply here too, and override the phases below: logins use seeded test credentials only, and on a production URL nothing is submitted or clicked that writes (forms, purchases, deletes, settings) without the user's go-ahead.
 
 ## When to Use
 

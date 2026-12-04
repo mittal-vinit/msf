@@ -21,7 +21,7 @@ Each stage has an exit gate. A PR that reaches the end has passed all of them. O
 | 12 | Review | `code-review` | A Blocker or High finding (any axis: correctness, security, scale, tests, spec, standards, lean, reach) |
 | 13 | Ship and learn | `shipping-and-launch`, `ci-cd-and-automation`, `browser-testing` (QA mode), `deprecation-and-migration`, `retro`, `correct`, `triage`; scheduled: `architect` (improve what exists) | No rollback plan; a repeated mistake only documented, not enforced |
 
-Off the line: a production incident runs `incident`, which mitigates first, then feeds its confirmed cause into the bug-fix playbook (stages 7 to 12) and ends in stage 13 with `canary-watch` and a postmortem.
+Off the line: a production incident runs `incident`, which mitigates first, then feeds its confirmed cause into the bug-fix playbook (stages 7 to 12) and ends in stage 13 with the post-deploy watch in `shipping-and-launch` and a postmortem.
 
 ## Not yet filled (staged)
 - Parallel fan-out and bake-offs are now modes of `delegate`. Adversarial review from `interrogate` is the Adversaries mode of `verify`.

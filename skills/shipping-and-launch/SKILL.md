@@ -242,9 +242,9 @@ Run the post-deploy watch in [canary.md](canary.md) against the live URLs (read-
 1. Check health endpoint returns 200
 2. Check error monitoring dashboard (no new error types)
 3. Check latency dashboard (no regression)
-4. Test the critical user flow manually
+4. Test the critical user flow (read-only on production; anything that writes runs on staging, or a human does it)
 5. Verify logs are flowing and readable
-6. Confirm rollback mechanism works (dry run if possible)
+6. Confirm the rollback mechanism works (a human runs any dry run; the agent only checks it exists and is documented)
 ```
 
 ## Error Budget Release Gate
@@ -274,12 +274,12 @@ Every deployment needs a rollback plan before it happens:
 - P95 latency > [X]ms
 - User reports of [specific issue]
 
-### Rollback Steps
+### Rollback Steps (run by a human; the agent proposes them and verifies after)
 1. Disable feature flag (if applicable)
    OR
-1. Deploy previous version: `git revert <commit> && git push`
-2. Verify rollback: health check, error monitoring
-3. Communicate: notify team of rollback
+1. Redeploy the previous artifact, or revert through a reviewed PR
+2. Verify rollback: health check, error monitoring (the agent can run the canary quick check)
+3. Communicate: notify the team (the agent may draft the message; a human sends it)
 
 ### Database Considerations
 - Migration [X] has a rollback: <verified command or runbook link>

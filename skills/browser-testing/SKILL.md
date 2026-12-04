@@ -67,6 +67,8 @@ Chrome DevTools MCP provides these capabilities:
 
 ### Profile Isolation
 
+Whatever the tool (a DevTools server, Playwright, an extension bridge), drive a dedicated test profile, never the user's logged-in everyday browser, unless the user asks for it for this test. The flags below are how the DevTools server does it.
+
 The blast radius of every rule below depends on which browser the agent is attached to. With `--autoConnect`, the agent attaches to your running Chrome's default profile and — per the chrome-devtools-mcp docs — has access to **all open windows** of that profile: logged-in email, banking, GitHub sessions, saved cookies. (`--browser-url` is less exposed by design: Chrome requires a non-default user data directory to enable the remote debugging port — don't defeat that by pointing it at a copy of your real profile.) One page with injected instructions plus an agent holding your authenticated browser is the worst-case combination — the untrusted-data rules below become the only line of defense instead of one of two.
 
 **Rules:**

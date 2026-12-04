@@ -215,7 +215,7 @@ deploy-preview:
 
 ### Flags, rollouts and rollback
 
-Feature flags, staged rollouts, rollout thresholds and the rollback plan belong to **shipping-and-launch**. The pipeline's part is to make them cheap: a deploy job that takes a version, a rollback job that redeploys a previous one (pass inputs through `env`, never interpolate them into the script), and a post-deploy job that runs its quick check.
+Feature flags, staged rollouts, rollout thresholds and the rollback plan belong to **shipping-and-launch**. The pipeline's part is to make them cheap: a deploy job that takes a version, a rollback job that redeploys a previous one (pass inputs through `env`, never interpolate them into the script), and a post-deploy job that runs its quick check. Production deploy, rollback and flag jobs are human-triggered (a manual dispatch), never run by the agent unasked.
 
 ## Environment Management
 
@@ -321,8 +321,7 @@ jobs:
 - No CI pipeline in the project
 - CI failures ignored or silenced
 - Tests disabled in CI to make the pipeline pass
-- Production deploys without staging verification
-- No rollback mechanism
+- No deploy, rollback or post-deploy job for what **shipping-and-launch** plans
 - Secrets stored in code or CI config files (not secrets manager)
 - Long CI times with no optimization effort
 
@@ -335,5 +334,5 @@ After setting up or modifying CI:
 - [ ] Failures block merge (branch protection configured)
 - [ ] CI results feed back into the development loop
 - [ ] Secrets are stored in the secrets manager, not in code
-- [ ] Deployment has a rollback mechanism
+- [ ] The pipeline has the deploy, rollback and post-deploy jobs that **shipping-and-launch** needs
 - [ ] Pipeline runs in under 10 minutes for the test suite
