@@ -11,7 +11,7 @@ For new behaviour, or a change to existing behaviour, that is not a defect. You 
 
 3. **Size it.**
    - One session, one or two slices: go to step 5.
-   - Several slices, or the user asked for a spec: run **spec**, then **tickets**.
+   - Several slices, or the user asked for a spec: run **spec**, then **tickets**, and publish both to the tracker (this step is the playbook's ask).
    - Too big for one session with decisions still open: chart a map with **tickets** and stop when it is charted. This is the only step that ends without a PR.
    *Out:* a plan of slices, or a spec and tickets.
 
@@ -25,7 +25,7 @@ For new behaviour, or a change to existing behaviour, that is not a defect. You 
 
 7. **Review.** Run **code-review** on the branch. Fix every Blocker and High finding in its own commit, then re-run verify's checks.
 
-8. **Open the PR.** Push the branch and open the PR without asking. Write the body with **pr**, with the evidence from step 6 and every assumption from step 2.
+8. **Open the PR.** Push the branch and open the PR without asking (for a whole spec, implement's step 8 opens it: write its body here). Write the body with **pr**, with the evidence from step 6 and every assumption from step 2.
    **Human gate:** the human reviews the PR. Do not merge.
 
 ## Reply

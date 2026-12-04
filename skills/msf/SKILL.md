@@ -44,7 +44,7 @@ When the moment comes up, read and follow the skill.
 | Reviewing a diff or PR | **code-review** |
 | Prose for people: docs, PR text, commit messages | **technical-writing**, then **unslop** |
 | The same correction a second time | **correct** |
-| The session is long, or you stop mid-task | **handoff** |
+| You stop with work unfinished, or the user asks for a handoff | **handoff** |
 
 ## Principles
 
