@@ -18,7 +18,7 @@ Show this to the user, then immediately proceed to Step 2. The user reads and th
 
 ### 2. Start the workers
 
-Start three or more fresh-context workers in parallel. Each must produce a **radically different** interface for the deepened module.
+Start three or more fresh-context workers in parallel, read-only (they design, they do not edit), each brief opening with delegate's worker.md line and a role from its tiering. Each must produce a **radically different** interface for the deepened module.
 
 Brief each worker with a separate technical brief (file paths, coupling details, dependency category from [deepening.md](deepening.md), what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each worker a different design constraint:
 
@@ -38,6 +38,8 @@ Each worker returns:
 5. Trade-offs: where leverage is high, where it's thin
 
 ### 3. Present and compare
+
+Review each result the way delegate's step 5 says before you present it: drop or return any design that ignores its constraint or the brief.
 
 Present designs sequentially so the user can absorb each one, then compare them in prose. Contrast by **depth** (leverage at the interface), **locality** (where change concentrates), and **seam placement**.
 

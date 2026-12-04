@@ -19,7 +19,7 @@ Each stage has an exit gate. A PR that reaches the end has passed all of them. O
 | 10 | Cross-verify | `verify` (checks, blast radius, doubt, two reviewers, adversaries), `principle-prove-it-works` | An unresolved proven finding, or a safety fact marked unproven |
 | 11 | Raise PR | `git-workflow-and-versioning`, `pr`, `technical-writing`, `unslop` | No before/after evidence, no one-way/two-way call, oversized change |
 | 12 | Review | `code-review` | A Blocker or High finding (any axis: correctness, security, scale, tests, spec, standards, lean, reach) |
-| 13 | Ship and learn | `shipping-and-launch`, `ci-cd-and-automation`, `canary-watch`, `browser-qa`, `deprecation-and-migration`, `retro`, `correct`, `triage`; scheduled: `improve-codebase-architecture` | No rollback plan; a repeated mistake only documented, not enforced |
+| 13 | Ship and learn | `shipping-and-launch`, `ci-cd-and-automation`, `canary-watch`, `browser-qa`, `deprecation-and-migration`, `retro`, `correct`, `triage`; scheduled: `architect` (improve what exists) | No rollback plan; a repeated mistake only documented, not enforced |
 
 Off the line: a production incident runs `incident`, which mitigates first, then feeds its confirmed cause into the bug-fix playbook (stages 7 to 12) and ends in stage 13 with `canary-watch` and a postmortem.
 
