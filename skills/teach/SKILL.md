@@ -1,6 +1,6 @@
 ---
 name: teach
-description: "Explain a body of work so a person actually understands it, at their pace and toward what they need it for (how answers a single question): what it is, how it works and why it is built that way, at their pace, built from how and why. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'."
+description: "Explain a body of work so a person actually understands it, at their pace and toward what they need it for (how answers a single question): what it is, how it works and why it is built that way, built from how and why. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'."
 ---
 
 # Teach
