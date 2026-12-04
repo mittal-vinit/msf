@@ -141,7 +141,7 @@ number and no command in this column is an aspiration, not a constraint.
 | W1 | `no-explicit-any` | `src/legacy/**` | Rewrite tracked in ENG-441 | @addy | 2026-11-01 |
 ```
 
-Then add one line, once, to the instructions file **setup** chose (follow symlinks, so a linked pair gets it once): `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
+Then add one line, once, to the instructions file **setup** chose (the one with the `## msf` block; before setup has run, `AGENTS.md`). Follow symlinks, so a linked pair gets it once, and skip it if the line is already there: `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
 
 ### Step 4: Install what each dimension needs
 
@@ -200,10 +200,12 @@ The single biggest mistake is running everything everywhere. A check that stalls
 
 | Phase | Where | What runs | Budget |
 |-------|---------|-----------|--------|
-| BUILD | **implement**, each slice | Types, lint, secrets, the floor | under 5s, changed file only |
-| VERIFY | **verify** | Related tests, coverage on changed lines | under 90s |
-| REVIEW | **code-review** | Everything, plus the guards below | minutes |
-| SHIP | **pr**, CI | Direction checks, no regressions | CI |
+| BUILD (`every edit`) | an edit or pre-commit hook you install in Step 4 | Types, lint, secrets, the floor | under 5s, changed file only |
+| VERIFY (`task end`) | **verify**, at the end of each task | Related tests, coverage on changed lines | under 90s |
+| REVIEW | **code-review** reads `CONSTRAINTS.md` as a standard | The diff against the bar, plus the guards below | minutes |
+| SHIP (`CI`, `preview deploy`) | the pipeline (**ci-cd-and-automation**) | Direction checks, no regressions | CI |
+
+The `Runs at` column in `CONSTRAINTS.md` uses these names, so each skill and hook knows which rows are its own.
 
 Two rules that keep this tolerable:
 

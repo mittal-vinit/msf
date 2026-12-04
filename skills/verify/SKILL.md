@@ -48,7 +48,7 @@ Run the project's own commands from `.msf/project.md`, or the ones its README an
 2. Type check.
 3. Lint.
 4. Tests, with coverage if the project measures it.
-5. The project's quality bar: if `CONSTRAINTS.md` exists, run the commands it lists for this stage, and report any constraint the change weakened.
+5. The project's quality bar: if `CONSTRAINTS.md` exists, run the commands in rows whose `Runs at` is `every edit` or `task end` (skip what checks 1 to 4 already ran), list the `CI` and `preview deploy` rows as not run, and report any constraint the change weakened.
 6. Secrets and leftovers: search the diff for keys, tokens, private keys, debug logs and tagged `[DEBUG-` lines.
 7. Diff review: read every changed line once. Look for unintended changes, missing error handling and edge cases.
 
