@@ -9,7 +9,7 @@ Turn decided work into tickets an agent can pick up one at a time, in an order t
 
 - **In:** a spec (an issue link or path), a plan, or the conversation.
 - **Out:** one ticket per slice, published to the tracker when asked (otherwise in the reply), labelled `ready-for-agent`, with native blocking links where the tracker has them. Or, for the map, a map issue and its decision tickets.
-- **Next:** **implement-spec** to build every slice ticket, or one ticket at a time. Map tickets are decisions, never built by implement-spec.
+- **Next:** **implement**, for the whole spec or one ticket at a time. Map tickets are decisions, never built by implement.
 
 The tracker and its labels are in `.msf/tracker.md` and `.msf/triage-labels.md`. If they are missing, run **setup** first.
 

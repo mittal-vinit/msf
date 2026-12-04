@@ -32,6 +32,11 @@
 - `spec`: Matt's `to-spec`, with steps that run the threat model from security-and-hardening and contract design from api-and-interface-design (both still own those), and an Open questions section. Seams no longer need a check-in: grill settles them, or the spec states them for review.
 - `tickets`: Matt's `to-tickets`, plus `wayfinder` kept whole as `tickets/map.md`. The `wayfinder:` labels stay so existing maps keep working. The approval step stays a human gate, skipped only when the user said to run without check-ins.
 
+## msf rewrites (v0.7, build slice)
+- `implement`: one skill for Matt's `implement` and `implement-spec` and Addy's `incremental-implementation`. Keeps Addy's slice orders (vertical, risk first, contract first) and rules (scope, green, safe defaults, revertable), cut to what changes behaviour. A whole spec runs through `delegate` on an integration branch, as `implement-spec` did.
+- `handoff`: Matt's, with fixed sections (goal, state, decisions, next steps, skills, open questions) and no host-specific wording. It stays its own skill: passing work to a fresh session is a different job from building.
+- Hub: a `feature` playbook joins `bug-fix`, chaining grill, spec, tickets, architect, implement, verify, code-review and pr.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices` and `principle-redesign-from-first-principles` (the latter pushes rework, against the minimal-diff goal, but `arena` depends on it); ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

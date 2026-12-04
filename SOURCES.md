@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (64)
+## Active skills (62)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -16,7 +16,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `context-engineering` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `deprecation-and-migration` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `git-workflow-and-versioning` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
-| `incremental-implementation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | test-driven-development->tdd | - |
 | `observability-and-instrumentation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs | - |
 | `performance-optimization` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | references/optimization-patterns.md |
 | `security-and-hardening` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs | references/hardening-patterns.md |
@@ -51,9 +50,6 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius` | - |
 | `codebase-design` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | DEEPENING.md, DESIGN-IT-TWICE.md |
 | `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
-| `handoff` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
-| `implement` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
-| `implement-spec` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `improve-codebase-architecture` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | HTML-REPORT.md |
 | `pr` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `prototype` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | LOGIC.md, UI.md |
@@ -71,6 +67,8 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `grill` | msf, merged from mattpocock/skills `grilling`, `grill-me`, `grill-with-docs`, pstack `in-your-own-words`, Addy `interview-me` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Lauren Tan; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | merged and rewritten: restate with confidence, rounds, records through domain-modeling | - |
 | `spec` | msf, rewritten from mattpocock/skills `to-spec` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: threats and open questions added, seams recorded without a check-in | - |
 | `tickets` | msf, merged from mattpocock/skills `to-tickets` and `wayfinder` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten; wayfinder kept as the map | map.md |
+| `implement` | msf, merged from mattpocock/skills `implement` and `implement-spec`, Addy `incremental-implementation` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | merged and rewritten: increments, whole spec through delegate | - |
+| `handoff` | msf, rewritten from mattpocock/skills `handoff` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten: fixed sections, host-neutral | - |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
 ## Absorbed into msf skills (removed from `skills/`, kept in git history)
@@ -94,6 +92,8 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `to-spec` | mattpocock/skills | `spec` |
 | `to-tickets` | mattpocock/skills | `tickets` |
 | `wayfinder` | mattpocock/skills | `tickets/map.md` |
+| `implement-spec` | mattpocock/skills | `implement` (A whole spec) |
+| `incremental-implementation` | addyosmani/agent-skills | `implement` (slices and rules) |
 
 ## Staged skills (16), not loaded
 

@@ -1,6 +1,6 @@
 ---
 name: msf
-description: "The msf hub: how to run any development task with msf. Restate the goal, pick a playbook (bug fix today), apply the right skill at each moment, and cite the principles that shaped each decision. Use at the start of any task that changes code, for 'fix this bug', 'something is broken', or when unsure which msf skill fits."
+description: "The msf hub: how to run any development task with msf. Restate the goal, pick a playbook (bug fix or feature), apply the right skill at each moment, and cite the principles that shaped each decision. Use at the start of any task that changes code, for 'fix this bug', 'something is broken', 'add a feature', 'build this', or when unsure which msf skill fits."
 ---
 
 # msf
@@ -16,6 +16,7 @@ A playbook is the order of work for a whole task. Open it and copy its steps int
 | Task | Playbook |
 |---|---|
 | A defect, regression, crash, wrong output or failing test | [bug-fix](playbooks/bug-fix.md) |
+| New behaviour, or a change to behaviour that is not a defect | [feature](playbooks/feature.md) |
 
 No playbook fits yet: follow the moments below in order, and say in one line that no playbook covered the task.
 
@@ -35,6 +36,7 @@ When the moment comes up, read and follow the skill.
 | Decided feature work to write up as a spec in the tracker | **spec** |
 | A spec or plan to split into tickets, or an effort too big for one session with decisions still open | **tickets** |
 | A design that crosses a function boundary | **architect** |
+| Decided work ready to code: a ticket, a spec, or a described change | **implement** |
 | Work that splits into several tasks, one task big enough to hand off, parallel coverage, or competing attempts at one artifact | **delegate** |
 | A number you measured | **benchmark-checklist** |
 | Before you call a change done, or before a PR | **verify** |
@@ -42,6 +44,7 @@ When the moment comes up, read and follow the skill.
 | Reviewing a diff or PR | **code-review** |
 | Prose for people: docs, PR text, commit messages | **technical-writing**, then **unslop** |
 | The same correction a second time | **correct** |
+| The session is long, or you stop mid-task | **handoff** |
 
 ## Principles
 
