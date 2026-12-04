@@ -4,7 +4,9 @@
 #
 # Usage: evals/run.sh <task-dir> <msf-dir> <arm-label> [trials]
 #   task-dir   evals/tasks/NNN-name (holds name, prompt.txt, repo/, check/check.sh)
-#   msf-dir    the msf checkout to load as the plugin for this arm (a variant, or an unchanged copy as control)
+#   msf-dir    the msf version for this arm (a variant, or an unchanged copy as control). Only the plugin's own
+#              folders are copied in (.claude-plugin, skills, hosts, references): evals/, with its hidden checks
+#              and solutions, never reaches the agent.
 #   arm-label  a neutral label for this arm in the results, e.g. arm-a (never shown to the agent)
 #   trials     default 2
 #
@@ -22,6 +24,7 @@ if [ "$#" -lt 3 ] || [ "$#" -gt 4 ]; then
 	exit 2
 fi
 task="$(cd "$1" && pwd)"; msf="$(cd "$2" && pwd)"; arm="$3"; trials="${4:-2}"
+case "$trials" in ''|*[!0-9]*|0) echo "trials must be a whole number of at least 1, got: $trials" >&2; exit 2;; esac
 here="$(cd "$(dirname "$0")" && pwd)"
 agent="${AGENT_BIN:-claude}"
 config="${EVAL_CONFIG_DIR:-$HOME/.claude-eval}"
@@ -35,6 +38,12 @@ if [ -z "${AGENT_BIN:-}" ] && [ ! -d "$config" ]; then
 	exit 2
 fi
 mkdir -p "$(dirname "$results")"
+# The agent sees only this copy, at a neutral path: no hidden checks, no solutions, no arm name.
+plugin_root="$(mktemp -d)"; plugin="$plugin_root/msf"; mkdir "$plugin"
+trap 'rm -rf "$plugin_root"' EXIT
+for d in .claude-plugin skills hosts references; do
+	[ -e "$msf/$d" ] && cp -R "$msf/$d" "$plugin/"
+done
 name="$(tr -cd 'a-z0-9-' < "$task/name")"
 prompt="$(cat "$task/prompt.txt")"
 
@@ -46,31 +55,34 @@ for i in $(seq 1 "$trials"); do
 	start=$(date +%s)
 	set +e
 	(cd "$proj" && CLAUDE_CONFIG_DIR="$config" "$agent" -p "$prompt" \
-		--plugin-dir "$msf" \
+		--plugin-dir "$plugin" \
 		--output-format json \
 		--permission-mode acceptEdits \
 		--allowedTools "Read" "Edit" "Write" "Glob" "Grep" "Bash(python3:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(ls:*)" \
 		> "$work/agent.json" 2> "$work/agent.err")
 	agent_exit=$?
-	bash "$task/check/check.sh" "$proj" "$task/repo" > "$work/check.txt" 2>&1
+	PYTHONDONTWRITEBYTECODE=1 bash "$task/check/check.sh" "$proj" "$task/repo" > "$work/check.txt" 2>&1
 	check_exit=$?
 	set -e
 	secs=$(( $(date +%s) - start ))
 	python3 - "$results" "$(basename "$task")" "$arm" "$i" "$check_exit" "$agent_exit" "$secs" "$work" <<'PY'
 import json, sys
 results, task, arm, trial, check_exit, agent_exit, secs, work = sys.argv[1:]
-meta = {}
+meta, harness_error = {}, None
 try:
     meta = json.load(open(f"{work}/agent.json"))
 except Exception:
-    pass
+    harness_error = "agent produced no JSON (see agent.err)"
+if agent_exit != "0" and not harness_error:
+    harness_error = f"agent exited {agent_exit}"
 row = {
     "task": task, "arm": arm, "trial": int(trial),
     "pass": check_exit == "0", "agent_exit": int(agent_exit), "seconds": int(secs),
     "session_id": meta.get("session_id"), "cost_usd": meta.get("total_cost_usd"), "turns": meta.get("num_turns"),
-    "workdir": work,
+    "harness_error": harness_error, "workdir": work,
 }
 open(results, "a").write(json.dumps(row) + "\n")
-print(f"{task} {arm} trial {trial}: {'PASS' if row['pass'] else 'FAIL'} ({secs}s) -> {work}")
+verdict = "HARNESS ERROR: " + harness_error if harness_error else ("PASS" if row["pass"] else "FAIL")
+print(f"{task} {arm} trial {trial}: {verdict} ({secs}s) -> {work}")
 PY
 done
