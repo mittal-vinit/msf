@@ -44,6 +44,7 @@ When the moment comes up, read and follow the skill.
 | Before you call a change done, or before a PR | **verify** |
 | Writing a PR description | **pr** |
 | Reviewing a diff or PR | **code-review** |
+| Working code is harder to read than it should be, or the user asks to simplify or clean it up | **code-simplification** |
 | Prose for people: docs, PR text, commit messages | **technical-writing**, then **unslop** |
 | The same correction a second time | **correct** |
 | You stop with work unfinished, or the user asks for a handoff | **handoff** |

@@ -11,7 +11,7 @@ edit code. `--quick` / `--deep` override the tier in §2; `--rereview` switches 
 
 - **In:** a PR, a branch, a diff, or a fixed point to review from.
 - **Out:** the findings in the §9 format (severity, comment to post, `file:line`, fix), each verified against the code, plus what was dropped and what was not checked.
-- **Next:** the author fixes Blocker and High findings in their own commits, then **pr**; for a re-review, `--rereview`.
+- **Next:** the author fixes Blocker and High findings in their own commits, runs **verify** again, then **pr**; for a re-review, `--rereview`.
 
 A review predicts what will break, with evidence. Four questions drive it:
 
@@ -58,8 +58,9 @@ State the tier and why in one line at the top of the output.
 
 ## 3. Load what the repo knows
 
-- **Standards sources**: `AGENTS.md` and the other agent instruction files and rule folders
-  (`hosts/README.md` lists them per host), `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `CONSTRAINTS.md`. Open only the rule
+- **Standards sources**: every agent instructions file at the repo root (`AGENTS.md`, the file
+  your host loads as its own, and any other agent's equivalent), every agent rule folder
+  (`.<agent>/rules/`; the known names are in `../../hosts/README.md`), `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `CONSTRAINTS.md`. Open only the rule
   files whose globs or topic match the touched paths. Module notes (`.agents/modules/<app>/`,
   `GLOSSARY.md`, `docs/adr/`) for the touched area.
 - If the environment provides an org security-guidance skill, invoke it before the security pass.

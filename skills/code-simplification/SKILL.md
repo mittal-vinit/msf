@@ -1,6 +1,6 @@
 ---
 name: code-simplification
-description: "Make working code easier to read and change without changing what it does: flatten nesting, name things for what they hold, remove dead code and wrappers that add nothing, one tested step at a time, in its own commit. Use when code works but is harder to follow than it should be, after a feature lands heavy, when a review flags readability, or for 'simplify', 'clean up', 'reduce nesting' or 'is this over-engineered'."
+description: "Make working code easier to read and change without changing what it does: flatten nesting, name things for what they hold, remove dead code and wrappers that add nothing, one tested step at a time, in its own commit. Use when code works but is harder to follow than it should be, after a feature lands heavy, when a review flags readability, or for 'simplify', 'clean up' or 'reduce nesting', even when the code is pasted inline and nothing else needs to change. Judging a whole diff for over-engineering is code-review's job."
 ---
 
 # Code simplification
@@ -19,9 +19,10 @@ Skip it when the code is already clear, when you do not understand it yet, when 
 2. **The project's conventions win** over any outside preference: read the agent instructions file and the neighbouring code, and match their naming, error handling, imports and type style.
 3. **Clarity over cleverness.** A five-line `if` beats a one-line nested ternary. Fewer lines is not the goal.
 4. **Do not over-simplify.** A helper that gives a concept a name, or an abstraction that makes code testable, stays. Two simple functions merged into one complex one is not simpler.
-5. **Stay in scope.** Simplify what the task touched. A wider pass happens only when asked (`laziness-protocol`, `minimize-reader-load`).
+5. **Stay in scope.** Simplify what the task touched. A wider pass happens only when asked.
+6. **Never rename to taste.** Rename only when a name misleads or hides what it holds, and then in the project's style.
 
-## 1. Understand before touching
+## 1. Understand before touching (Chesterton's fence)
 
 For each piece you want to change, answer: what is its job, what calls it and what does it call, which edge cases and error paths does it handle, which tests pin its behaviour, and why might it be written this way? Run **why** (or `git blame`) when the reason is not obvious. If you cannot answer, read more before changing anything.
 
@@ -45,7 +46,7 @@ For each piece you want to change, answer: what is its job, what calls it and wh
 
 ## 3. Change one thing at a time
 
-For each simplification: make it, run the tests that cover it, then keep it or revert it. Never batch untested changes; when something breaks you need to know which change did it. Commit simplifications separately from features and fixes. A change that reaches hundreds of call sites gets a codemod or script, not hand edits (`build-the-lever`).
+For each simplification: make it, run the tests that cover it, then keep it or revert it. Never batch untested changes; when something breaks you need to know which change did it. Commit simplifications separately from features and fixes. A refactor that would touch more than about 500 lines gets a codemod or script, not hand edits (`build-the-lever`).
 
 ## 4. Check the whole
 
