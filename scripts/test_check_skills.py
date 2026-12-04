@@ -14,8 +14,9 @@ def run(files, extra=None):
     with tempfile.TemporaryDirectory() as root:
         skill(root, "good", "- **In:** a.\n- **Out:** b.\n- **Next:** **verify**.\n")
         skill(root, "verify", "- **In:** a.\n- **Out:** b.\n- **Next:** c.\n")
-        with open(os.path.join(root, "SOURCES.md"), "w") as f:
-            f.write("## Absorbed into msf skills\n\n| Former skill | Upstream | Now part of |\n|---|---|---|\n| `old-thing` | x | `verify` |\n")
+        os.makedirs(os.path.join(root, "scripts"), exist_ok=True)
+        with open(os.path.join(root, "scripts", "retired-skills.txt"), "w") as f:
+            f.write("# retired\nold-thing\tverify\n")
         for name, body in files.items():
             skill(root, name, body)
         for rel, content in (extra or {}).items():

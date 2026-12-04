@@ -23,9 +23,8 @@ Each stage has an exit gate. A PR that reaches the end has passed all of them. O
 
 Off the line: a production incident runs `incident`, which mitigates first, then feeds its confirmed cause into the bug-fix playbook (stages 7 to 12) and ends in stage 13 with the post-deploy watch in `shipping-and-launch` and a postmortem.
 
-## Not yet filled (staged)
-- Parallel fan-out and bake-offs are now modes of `delegate`. Adversarial review from `interrogate` is the Adversaries mode of `verify`.
-- Write-time lint with config-tamper guard (`plankton-code-quality`): needs the external Plankton tool.
-- Read-only change impact (`change-impact`): references several ECC skills we have not imported.
+## Not yet filled
+- Write-time lint with a guard against config tampering.
+- Read-only change impact before a refactor.
 
 Work that fits neither playbook goes through `figure-it-out`, which designs its own order of work from these stages and keeps a decision log. `ketchup` catches the user up at any point.

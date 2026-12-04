@@ -38,7 +38,7 @@ Copy `tasks/_template.md` into a new `tasks/NNN-name/task.md`, and add next to i
 ## The loop
 1. Keep a fixed set of 10-20 tasks in `evals/tasks/` (two to start; see Add a task). Mix: small bug, feature, risky migration, perf issue, security-sensitive change, ambiguous request.
 2. Run the whole funnel on each task with the current `skills/`. Record a baseline in `evals/results/YYYY-MM-DD-baseline.md`.
-3. Change **one** skill (or swap an active skill for one from `skills-staging/alternatives/`).
+3. Change **one** skill.
 4. Re-run the same tasks. Compare.
 5. Keep, revert, or iterate. Note the decision in the results file.
 
@@ -50,6 +50,5 @@ Copy `tasks/_template.md` into a new `tasks/NNN-name/task.md`, and add next to i
 - For A/B: which variant, and a one-line reason
 
 ## Good first experiments
-- Matt `tdd` vs Addy `test-driven-development` (staged in `alternatives/`)
 - `verify` depth: checks and blast radius only vs adding doubt, on the same tasks
-- With and without the pstack principles (do they change diffs or just add context cost?)
+- With and without the principle skills (do they change diffs or just add context cost?)
