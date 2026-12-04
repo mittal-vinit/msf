@@ -1,6 +1,7 @@
 ---
 name: figure-it-out
-description: "Design the order of work when no playbook fits: a large migration, a multi-part change, a long unattended run, or anything a human will review after stepping away. Frames done as a test that can fail, sequences the riskiest unknown first, runs each unit as an experiment and keeps a decision log. Use for 'figure it out', or a large task with no spec or tickets that fits neither the bug-fix nor the feature playbook. Not for work that already has a spec or tickets (that is implement)."
+description: "When a large task has no spec or tickets and fits neither the bug-fix nor the feature playbook (a big migration, a long unattended run), design its order of work: done as a test that can fail, riskiest unknown first, each unit an experiment, a decision log throughout. Use for 'figure it out'."
+disable-model-invocation: true
 ---
 
 # Figure it out
@@ -44,7 +45,7 @@ Each unit is an experiment: state the hypothesis, make the smallest change, meas
 
 ## D. Keep the decision log
 
-Log as you go, a row as each decision lands, following [decision-log.md](decision-log.md). Work this size usually commits its log so the reviewer can read it in the PR.
+Log as you go, a row as each decision lands, following [decision-log.md](decision-log.md). Commit it when the reviewer needs the trail to trust the result, after reading it through ([decision-log.md](decision-log.md), Where it lives).
 
 ## E. Verify and hand back
 

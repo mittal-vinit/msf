@@ -9,7 +9,7 @@ Give a senior engineer new to this area a mental model good enough to start work
 
 - **In:** a question about how something works or where something belongs.
 - **Out:** an explanation with file paths and line numbers for every claim: the parts, how a request or call flows through them, who owns what, and the answer to the placement question if there was one.
-- **Next:** whatever the question was for, often **architect** or **implement**. Use **why** when the question becomes "why is it like this".
+- **Next:** whatever the question was for, often **architect** or **implement**. Use **why** when the question becomes "why is it like this". To be taught a subsystem layer by layer, **teach**.
 
 If the scope is unclear, state the reading you chose and go on. The user can redirect.
 
