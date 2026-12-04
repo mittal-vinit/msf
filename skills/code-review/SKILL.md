@@ -9,6 +9,10 @@ argument-hint: "<PR number/URL, branch, or fixed point> [--quick|--deep] [--rere
 Review the change named in the arguments. Report findings; never post comments, approve, push or
 edit code. `--quick` / `--deep` override the tier in §2; `--rereview` switches to §7.
 
+- **In:** a PR, a branch, a diff, or a fixed point to review from.
+- **Out:** the findings in the §9 format (severity, comment to post, `file:line`, fix), each verified against the code, plus what was dropped and what was not checked.
+- **Next:** the author fixes Blocker and High findings in their own commits, then **pr**; for a re-review, `--rereview`.
+
 A review predicts what will break, with evidence. Four questions drive it:
 
 1. **Spec**: does the change do what its ticket asked, no less and no more?
@@ -37,7 +41,7 @@ A review predicts what will break, with evidence. Four questions drive it:
 - **Expected load**: find it in the repo (README, deploy config, the product). One person running
   a script, or many users and workers at once? Judge scale against it and state what you assumed.
 - If **this session wrote the code**, don't trust your own reasoning about it: run §4's hunt
-  through fresh-context subagents and only verify their candidates yourself.
+  through fresh-context workers (see **delegate**) and only verify their candidates yourself.
 
 ## 2. Hypothesis, then depth
 
@@ -54,8 +58,8 @@ State the tier and why in one line at the top of the output.
 
 ## 3. Load what the repo knows
 
-- **Standards sources**: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`,
-  `CONSTRAINTS.md`, and rule folders (`.cursor/rules/`, `.claude/rules/`). Open only the rule
+- **Standards sources**: `AGENTS.md` and the other agent instruction files and rule folders
+  (`hosts/README.md` lists them per host), `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `CONSTRAINTS.md`. Open only the rule
   files whose globs or topic match the touched paths. Module notes (`.agents/modules/<app>/`,
   `GLOSSARY.md`, `docs/adr/`) for the touched area.
 - If the environment provides an org security-guidance skill, invoke it before the security pass.
@@ -131,8 +135,8 @@ still read the whole diff yourself, and never relay a hunter's finding you didn'
   Confirm it with the path that triggers it, drop it (it goes in **Dropped**), or mark it
   `(unverified)` with what you couldn't check. Check the obvious killers: a unique constraint, a
   default manager, a caller that doesn't exist, a value that can't be empty.
-- Run checks when cheap: the touched test modules (the repo's `CLAUDE.md` or test docs name the
-  command), the typechecker if types changed, a one-off script when a finding hinges on a value.
+- Run checks when cheap: the touched test modules (`.msf/project.md`, the agent instructions file or the
+  test docs name the command), the typechecker if types changed, a one-off script when a finding hinges on a value.
   Quote the command and the relevant output. For each green check, say what it proved and what it
   didn't.
 - Compare the author's testing claims with what exists and what you ran. A claim with no matching
@@ -216,7 +220,7 @@ The **Fix** stays precise and technical.
 - **Not checked**: what this review didn't verify, and what the automated checks would miss. If
   you can't name the latter, say the PR needs a human read, not a quick approval.
 - If the same class of finding keeps recurring in this repo, one line on where it belongs
-  permanently (a rule file, `CLAUDE.md`, a lint, a hook).
+  permanently (a rule file, the agent instructions file, a lint, a hook).
 
 ## 10. Record the review (optional gate)
 
