@@ -24,7 +24,7 @@ Read what exists. Assume nothing.
 - **Runtime:** config, env var names and docs that point at logs, metrics, error tracking, tracing, deploys, runbooks and on-call or security contacts. Record where they are and how to reach them read-only. Never copy a secret value: note the variable name only.
 - **Quality bar:** `CONSTRAINTS.md`.
 - **Earlier setup output:** `.msf/` (a re-run), or `docs/agents/` from the older setup (moved in step 4).
-- **Instructions files:** `AGENTS.md` and the file your host reads (hosts/README.md lists them) at the root, whether one is a symlink to the other, and which holds an `## msf` or older `## Agent skills` block.
+- **Instructions files:** `AGENTS.md` and the file your host loads as its own (the known names are in `../../hosts/README.md`) at the root, whether one is a symlink to the other, and which holds an `## msf` or older `## Agent skills` block.
 - **Tracker target:** for GitHub, `gh repo view --json nameWithOwner,isFork,parent`; for GitLab, `glab repo view`. If the command cannot print the project, record the tracker as unreachable.
 
 ## 2. Decide

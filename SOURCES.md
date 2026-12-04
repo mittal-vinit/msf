@@ -11,7 +11,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `api-and-interface-design` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `browser-testing-with-devtools` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `ci-cd-and-automation` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs | - |
-| `code-simplification` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
+| `code-simplification` | addyosmani/agent-skills (which credits Anthropic's Claude Code Simplifier plugin as its inspiration) | MIT (c) 2025 Addy Osmani; MIT (c) 2026 Vinit Mittal | rewritten in msf form: rules, signal table, one step at a time; language examples dropped | - |
 | `constraint-driven-development` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | test-driven-development->tdd; interview-me->grill; code-review-and-quality->code-review | references/floor-guard.md, scripts/quality-gate.mjs |
 | `context-engineering` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
 | `deprecation-and-migration` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | none | - |
@@ -41,7 +41,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `principle-type-system-discipline` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `technical-writing` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `unslop` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
-| `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius` | - |
+| `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius`; In/Out/Next added, host file names moved to `hosts/README.md` | - |
 | `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
 | `pr` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `retro` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |

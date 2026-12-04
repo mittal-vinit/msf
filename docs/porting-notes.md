@@ -59,6 +59,10 @@
 - `architect`: one skill with two modes. Design a change (pstack's `architect`: trace, sketch two shapes, pick, stay in the loop) and improve what exists (Matt's `improve-codebase-architecture`: hot spots, friction walk, ranked HTML report, grill the pick). Matt's `codebase-design` becomes its `vocabulary.md`, `deepening.md` and `design-it-twice.md`, which other skills read by path. Plain language such as "improve the architecture of this codebase" now reaches it, since `architect` is model-invocable; the old improve command was user-only. Picking a refactor stays a human gate; unattended runs stop at the report.
 - `prototype` stays its own skill (grill, the map and two principles call it), with In/Out/Next added.
 
+## msf rewrites (v0.13, review slice)
+- `code-review`: output format unchanged. In/Out/Next added; standards sources now read "AGENTS.md and the instruction files and rule folders in `hosts/README.md`" instead of naming hosts, and that table is new in `hosts/README.md`.
+- `code-simplification`: Addy's skill cut to its rules, signal table and one-step-at-a-time loop, pointing at `why`, `laziness-protocol`, `minimize-reader-load` and `build-the-lever`. The TypeScript, Python and React examples are dropped.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

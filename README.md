@@ -37,7 +37,7 @@ Tasks without a playbook yet follow the hub's Moments table and the stage map in
 
 ## Status
 
-v0.12. msf is moving from a collection of copied skills to one line with one owner skill per job, a slice at a time. Done: the hub, `core.md`, the Claude Code adapter, the bug-fix path (`debug`, `tdd`, `verify`, `pr`), `delegate` (lead and tiered workers, fan-out, bake-off) `setup`, the define stages (`grill`, `spec`, `tickets`), the build stage (`implement`, `handoff`, the feature playbook), `incident` (on-call investigation and fix), the full principle set, a validator that enforces the msf rules, the understand stage (`how`, `why`, `research`), and the design stage (`architect`, `prototype`). Next: the remaining stages. Skills not yet reworked keep their upstream names. Nothing has been evaluated end to end yet (see `evals/`).
+v0.13. msf is moving from a collection of copied skills to one line with one owner skill per job, a slice at a time. Done: the hub, `core.md`, the Claude Code adapter, the bug-fix path (`debug`, `tdd`, `verify`, `pr`), `delegate` (lead and tiered workers, fan-out, bake-off) `setup`, the define stages (`grill`, `spec`, `tickets`), the build stage (`implement`, `handoff`, the feature playbook), `incident` (on-call investigation and fix), the full principle set, a validator that enforces the msf rules, the understand stage (`how`, `why`, `research`), the design stage (`architect`, `prototype`), and the review stage (`code-review`, `code-simplification`). Next: the remaining stages. Skills not yet reworked keep their upstream names. Nothing has been evaluated end to end yet (see `evals/`).
 
 ## Contributing / changing a skill
 
