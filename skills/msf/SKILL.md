@@ -26,6 +26,7 @@ When the moment comes up, read and follow the skill.
 
 | Moment | Skill |
 |---|---|
+| A production incident: an alert, a page, an outage, errors spiking in a deployed environment | **incident** |
 | First use of msf in a repo, `.msf/project.md` missing, or commands or tracker changed | **setup** |
 | A question about how code works or where something belongs | **how** |
 | A question about why code is the way it is | **why** |

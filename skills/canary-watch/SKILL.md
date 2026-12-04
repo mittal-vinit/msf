@@ -11,7 +11,7 @@ metadata:
 
 - After deploying to production or staging
 - After merging a risky PR
-- When you want to verify a fix actually fixed it
+- When you want to verify a fix actually fixed it (after an incident, the `incident` skill says which signals must return to baseline)
 - Continuous monitoring during a launch window
 - After dependency upgrades
 
