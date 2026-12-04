@@ -166,7 +166,7 @@ ls ../
   project-feature-a/    ← task-creation branch
   project-feature-b/    ← user-settings branch
 
-# When done, merge and clean up
+# When done, land it through a PR (merging is a human's call), then clean up your own worktree
 git worktree remove ../project-feature-a
 ```
 
@@ -192,7 +192,7 @@ Agent starts work
     └── Feature complete → All commits form a clean history
 ```
 
-This pattern means you never lose more than one increment of work. If your own change goes off the rails, `git restore` the files you changed (or `git stash` them) to get back to the last commit. Run `git status` first: anything you did not write stays.
+This pattern means you never lose more than one increment of work. If your own change goes off the rails, get back to the last commit with `git stash` (recoverable) or `git restore -p` (pick only your own hunks); plain `git restore` discards every uncommitted change in a file, so use it only on files you alone edited. Run `git status` first: anything you did not write stays.
 
 ## Change Summaries
 

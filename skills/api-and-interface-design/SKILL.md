@@ -13,13 +13,13 @@ The shape of internal modules (depth, seams, what a module hides) is **architect
 
 ## Overview
 
-Design stable, well-documented interfaces that are hard to misuse. Good interfaces make the right thing easy and the wrong thing hard. This applies to REST APIs, GraphQL schemas, module boundaries, component props, and any surface where one piece of code talks to another.
+Design stable, well-documented interfaces that are hard to misuse. Good interfaces make the right thing easy and the wrong thing hard. This applies to REST APIs, GraphQL schemas, published packages, shared component libraries, and any contract whose callers you cannot change in the same commit.
 
 ## When to Use
 
 - Designing new API endpoints
-- Defining module boundaries or contracts between teams
-- Creating component prop interfaces
+- Defining contracts between teams or services
+- Creating prop interfaces for a shared component library
 - Establishing database schema that informs API shape
 - Changing existing public interfaces
 
@@ -338,7 +338,7 @@ function getTask(id: TaskId): Promise<Task> { ... }
 | "We'll version the API when we need to" | Breaking changes without versioning break consumers. Design for extension from the start. |
 | "Nobody uses that undocumented behavior" | Hyrum's Law: if it's observable, somebody depends on it. Treat every public behavior as a commitment. |
 | "We can just maintain two versions" | Multiple versions multiply maintenance cost and create diamond dependency problems. Prefer the One-Version Rule. |
-| "Internal APIs don't need contracts" | Internal consumers are still consumers. Contracts prevent coupling and enable parallel work. |
+| "Other teams in our org don't need a contract" | Internal consumers are still consumers. Contracts prevent coupling and enable parallel work. |
 | "Accepting the Idempotency-Key header is enough" | The header is the contract; storing the key against the result is the implementation. A key you accept but don't honour tells the client retrying is safe when it isn't. |
 | "Our queue guarantees exactly-once delivery" | No queue does across a consumer crash — the broker's ack and your side effect are not in one transaction. Design for at-least-once with idempotent processing. |
 | "Duplicate requests are rare" | They're *correlated*. Retries spike exactly when a dependency is degraded — the moment duplicates are most likely and most expensive. |
