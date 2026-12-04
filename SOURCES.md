@@ -79,6 +79,10 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `incident` | original (msf) | MIT (c) 2026 Vinit Mittal | - | postmortem.md |
 | `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
 
+## Shared references (`references/`)
+
+Checklists linked from Addy's skills (`../../references/...`), imported unchanged from addyosmani/agent-skills (upstream 57d90c8), MIT (c) 2025 Addy Osmani: `accessibility-checklist.md`, `definition-of-done.md`, `observability-checklist.md`, `performance-checklist.md`, `security-checklist.md`.
+
 ## Absorbed into msf skills (removed from `skills/`, kept in git history)
 
 | Former skill | Upstream | Now part of |

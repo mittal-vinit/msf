@@ -45,6 +45,11 @@
 - `outcome-oriented-execution` folds into `migrate-callers-then-delete-legacy-apis`: both say converge on the end state, and breakage is allowed only on one integration branch, matching `implement` and `tickets`.
 - `never-block-on-the-human` is not imported: the msf core's Autonomy rules already say it, with the ask-first list.
 
+## msf rewrites (v0.10, validator slice)
+- `scripts/check_skills.py` now checks every Markdown file under `skills/`, not only `SKILL.md`: relative links, backticked `../` paths, references to retired skills written as `name` or **name** (read from the Absorbed table in `SOURCES.md`; plain prose is not checked), anchors of links, and skill names after "run", "follow", "use", "apply", "see" and "through". Reworked skills must have all of In, Out and Next and name no host product or model; skills not yet reworked get one summary warning instead. The hub's principle index must list exactly the `skills/principle-*` folders.
+- `scripts/test_check_skills.py` plants each mistake in a temporary tree and checks it fails.
+- The new checks found Addy's skills linking to a `references/` folder that was never imported. The five checklists they use are now at `references/`, unchanged.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

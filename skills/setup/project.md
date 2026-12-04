@@ -21,7 +21,7 @@ Each with the date setup last ran it and the result. "unknown" means no command 
 | Run locally | `<cmd>` | |
 
 ## Tracker
-<one line>. Operations: [tracker.md](tracker.md).
+<one line>. Operations: `.msf/tracker.md`.
 
 ## Domain docs
 <single-context or multi-context>. Rules: [domain.md](domain.md).

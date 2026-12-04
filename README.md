@@ -17,7 +17,8 @@ msf is assembled from MIT-licensed skills by Matt Pocock, Addy Osmani, Lauren Ta
 | `docs/porting-notes.md` | What we changed from upstream, and why. |
 | `AGENTS.md` | Rules for agents changing msf itself. |
 | `evals/` | The loop for improving skills: a fixed task set, baselines, results. |
-| `scripts/check_skills.py` | Validator, run in CI (`.github/workflows/validate.yml`). |
+| `scripts/check_skills.py` | Validator, run in CI (`.github/workflows/validate.yml`), with its self-test `scripts/test_check_skills.py`. |
+| `references/` | Shared checklists that several skills link to. |
 
 ## Use it
 
@@ -36,7 +37,7 @@ Tasks without a playbook yet follow the hub's Moments table and the stage map in
 
 ## Status
 
-v0.9. msf is moving from a collection of copied skills to one line with one owner skill per job, a slice at a time. Done: the hub, `core.md`, the Claude Code adapter, the bug-fix path (`debug`, `tdd`, `verify`, `pr`), `delegate` (lead and tiered workers, fan-out, bake-off) `setup`, the define stages (`grill`, `spec`, `tickets`), the build stage (`implement`, `handoff`, the feature playbook), `incident` (on-call investigation and fix), and the full principle set. Next: validator checks, then the remaining stages. Skills not yet reworked keep their upstream names. Nothing has been evaluated end to end yet (see `evals/`).
+v0.10. msf is moving from a collection of copied skills to one line with one owner skill per job, a slice at a time. Done: the hub, `core.md`, the Claude Code adapter, the bug-fix path (`debug`, `tdd`, `verify`, `pr`), `delegate` (lead and tiered workers, fan-out, bake-off) `setup`, the define stages (`grill`, `spec`, `tickets`), the build stage (`implement`, `handoff`, the feature playbook), `incident` (on-call investigation and fix), the full principle set, and a validator that enforces the msf rules. Next: the remaining stages. Skills not yet reworked keep their upstream names. Nothing has been evaluated end to end yet (see `evals/`).
 
 ## Contributing / changing a skill
 
