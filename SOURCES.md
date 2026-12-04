@@ -21,8 +21,8 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `security-and-hardening` | addyosmani/agent-skills | MIT (c) 2025 Addy Osmani | debugging-and-error-recovery->diagnosing-bugs | references/hardening-patterns.md |
 | `shipping-and-launch` | addyosmani/agent-skills, with affaan-m/ECC `canary-watch` | MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa | owns flags, rollout and rollback; canary-watch became the post-deploy watch (canary.md); humans deploy | canary.md |
 | `e2e-testing` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | In/Out/Next | - |
-| `benchmark-checklist` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
-| `correct` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
+| `benchmark-checklist` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next; dead playbook references replaced | - |
+| `correct` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next | - |
 | `principle-boundary-discipline` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-encode-lessons-in-structure` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-explain-the-number` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
@@ -40,11 +40,11 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `technical-writing` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next; model-invocable; sentence style owned here, AI tells in `unslop` | - |
 | `unslop` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next; model-invocable; rules 28, 29, 31, 32, 33 removed (sentence style, owned by `technical-writing`) | - |
 | `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius`; In/Out/Next added, host file names moved to `hosts/README.md` | - |
-| `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
+| `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
 | `pr` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
-| `retro` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
+| `retro` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next; host-neutral; hands repeated classes to `correct` | - |
 | `tdd` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | mocking.md, tests.md |
-| `triage` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | AGENT-BRIEF.md, OUT-OF-SCOPE.md |
+| `triage` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next; posting, labelling and closing need the maintainer's go-ahead; drafts only when unattended | AGENT-BRIEF.md, OUT-OF-SCOPE.md |
 | `writing-for-agents` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next; host-neutral description and instructions-file wording | SKILL-MECHANICS.md |
 | `principle-attack-the-premise` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none (fetched 2026-12-03, upstream eb55343) | - |
 | `principle-build-the-lever` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf voice (fetched 2026-12-04) | - |
@@ -70,7 +70,7 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `research` | msf, merged from mattpocock/skills `research`, Addy `source-driven-development`, ECC `search-first` | MIT (c) 2026 Matt Pocock; MIT (c) 2025 Addy Osmani; MIT (c) 2026 Affaan Mustafa; MIT (c) 2026 Vinit Mittal | merged and rewritten: three modes, host-neutral | - |
 | `architect` | msf, merged from pstack `architect`, mattpocock/skills `codebase-design` and `improve-codebase-architecture` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | merged: two modes (design a change, improve what exists); support files renamed, host wording removed | vocabulary.md, deepening.md, design-it-twice.md, improve.md, report.md |
 | `prototype` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next added | LOGIC.md, UI.md |
-| `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | none | - |
+| `tool-upgrade` | original (msf) | MIT (c) 2026 Vinit Mittal | In/Out/Next; host-neutral | - |
 
 ## Shared references (`references/`)
 

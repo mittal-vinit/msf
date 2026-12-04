@@ -5,6 +5,10 @@ description: Replaces one dev tool with another, or moves a tool across a breaki
 
 # Tool upgrade
 
+- **In:** a tool to replace or move across a breaking version, or the question whether to.
+- **Out:** the upgrade report (inventory, parity table, baseline vs dry run, cutover plan), and after the go, the cutover in slices with nothing checked less than before.
+- **Next:** **verify**, then **pr** with the report's path.
+
 Swapping a tool is a migration, not a find-and-replace. The failure it prevents: the new tool goes in, CI turns green, and nobody notices it now checks less than the old one did. Every step below produces evidence for the **upgrade report**, one Markdown file that the human reads at the gate.
 
 Save the report where the repo keeps such notes (`docs/`, an ADR folder); if there is none, use `docs/upgrades/<old>-to-<new>.md` and say so. Do all work on a branch.
@@ -19,14 +23,14 @@ Find every place the old tool is wired in. Grep for its name, its binary, its co
 - config files (dedicated files, `pyproject.toml`, `package.json`, `setup.cfg`)
 - CI workflows, pre-commit hooks, Makefile and package scripts, Dockerfiles
 - editor settings (`.vscode/`, `.idea/`), devcontainers
-- docs, READMEs, contributing guides, `AGENTS.md` / `CLAUDE.md`
+- docs, READMEs, contributing guides, agent instructions files (`AGENTS.md` and the host's own)
 - inline suppressions in source, with a count
 
 Done when every grep hit is listed in the report with its file and what it does.
 
 ## 2. Research
 
-Read **primary sources** only: the new tool's docs, config reference, official migration guide, changelog and issue tracker. For a version bump, read the changelog of every version between current and target, not just the target. Use the `research` skill if the reading is large.
+Read **primary sources** only: the new tool's docs, config reference, official migration guide, changelog and issue tracker. For a version bump, read the changelog of every version between current and target, not just the target. Use **research** if the reading is large.
 
 Record in the report:
 
@@ -86,6 +90,6 @@ Done when a grep for the old tool's name, binary and suppression syntax returns 
 
 ## 7. Verify
 
-On a throwaway branch off the cutover branch, push the planted violations from step 4 and confirm each fails CI; then delete that branch. Note the rollback (revert the cutover commits) in the report, and put the report's path in the PR description.
+On your own throwaway branch off the cutover branch (never the default branch; pushing and deleting it needs no ask), push the planted violations from step 4 and confirm each fails CI; then delete that branch. Note the rollback (revert the cutover commits) in the report, and put the report's path in the PR description.
 
 Done when every planted violation failed the real CI and the report records the rollback.

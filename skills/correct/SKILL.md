@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 # Correct
 
+- **In:** the repo's history of corrections: commits, reverts, review comments, instruction files; or the correction the operator just made.
+- **Out:** each repeated mistake class fixed at the highest level that works (architecture, types, lint, test, docs last), one commit each, with a check proven to fail on a real past mistake, and the rule table updated.
+- **Next:** **verify**, then **pr**. **retro** feeds it candidates.
+
 The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
 
 Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.

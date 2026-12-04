@@ -77,6 +77,12 @@
 - `technical-writing` and `unslop` become model-invocable, so the hub's "prose for people" row and other skills can reach them; both gain In/Out/Next. One owner each: `technical-writing` owns sentence style, `unslop` owns the AI-tell catalog, so unslop's rules 28, 29, 31, 32 and 33 (which restated sentence style) are removed, leaving gaps so cited numbers stay stable.
 - `writing-for-agents`: In/Out/Next, a title, and a description and instructions-file wording that name no host.
 
+## msf rewrites (v0.17, learning-loop slice)
+- `retro`, `correct`, `triage`, `tool-upgrade`, `benchmark-checklist`, `domain-modeling`: In/Out/Next on each; no skill under `skills/` names a host product any more.
+- `retro` finds candidates and hands a repeated mistake class to `correct`, which makes it impossible; session-log locations live in `hosts/README.md`.
+- `triage` treats comments, labels and closing as messages to people: shown first, posted on the maintainer's go-ahead, drafts only when unattended.
+- `benchmark-checklist` pointed at "Perf issue" and "Hillclimb" playbooks that do not exist; it now points at `debug` and `performance-optimization`.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.
