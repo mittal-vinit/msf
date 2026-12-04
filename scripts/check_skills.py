@@ -32,20 +32,15 @@ active = names_in("skills")
 if not active:
     print(f"ERROR: no skills found under {os.path.join(ROOT, 'skills')}"); sys.exit(1)
 playbooks = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ROOT, "skills", "msf", "playbooks", "*.md"))}
-staged = names_in("skills-staging")
 
 def retired_names():
-    """Names in the SOURCES.md Absorbed table: removed from skills/, so nothing may reference them."""
-    p = os.path.join(ROOT, "SOURCES.md")
-    m = re.search(r"^## Absorbed.*?(?=^## |\Z)", read(p), re.S | re.M) if os.path.exists(p) else None
-    if not m:
-        errors.append("SOURCES.md: no '## Absorbed' section, so retired skill names cannot be checked")
-    out = set()
-    for row in (m.group(0).splitlines() if m else []):
-        cells = row.split("|")
-        if len(cells) > 2:
-            out |= set(re.findall(r"`([a-z0-9][a-z0-9-]*)`", cells[1]))
-    return out - active
+    """Names in scripts/retired-skills.txt: removed from skills/, so nothing may reference them."""
+    p = os.path.join(ROOT, "scripts", "retired-skills.txt")
+    if not os.path.exists(p):
+        errors.append("scripts/retired-skills.txt is missing, so retired skill names cannot be checked")
+        return set()
+    lines = [l.split("\t")[0].strip() for l in read(p).splitlines() if l.strip() and not l.startswith("#")]
+    return set(lines) - active
 
 retired = retired_names()
 secret = re.compile(r"(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
@@ -79,10 +74,8 @@ def check_refs(path, folder):
     no_fences = re.sub(r"```.*?```", "", text, flags=re.S)
     for ref in set(re.findall(r"(?:`|\*\*)([a-z0-9][a-z0-9-]*)(?:`|\*\*)", no_fences)):
         if ref in retired:
-            errors.append(f"{rel}: mentions retired skill '{ref}' (see SOURCES.md, Absorbed)")
-        elif ref in staged and ref not in active and ref != folder:
-            warnings.append(f"{rel}: mentions staged skill '{ref}'")
-    for called in set(skill_call.findall(no_fences)) - active - retired - staged - playbooks:
+            errors.append(f"{rel}: mentions retired skill '{ref}' (see scripts/retired-skills.txt)")
+    for called in set(skill_call.findall(no_fences)) - active - retired - playbooks:
         errors.append(f"{rel}: names skill '{called}', which does not exist")
 
 for path in sorted(glob.glob(os.path.join(ROOT, "skills", "*", "**", "*.md"), recursive=True)):
@@ -103,7 +96,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "skills", "*", "SKILL.md"))):
     elif len(desc) > 1024: errors.append(f"{rel}: description {len(desc)} chars (>1024)")
     for called in re.findall(r"Skill tool (?:with|for) [\"“]([a-z0-9-]+)[\"”]", text):
         if called not in active:
-            (warnings if called in staged else errors).append(f"{rel}: calls skill '{called}' which is {'staged, not active' if called in staged else 'missing'}")
+            errors.append(f"{rel}: calls skill '{called}' which is missing")
     # Every skill except a principle states In, Out and Next near the top.
     body = text[text.index("\n---", 3) + 4:]
     has = [bool(re.search(rf"^- \*\*{k}:\*\*", body, re.M)) for k in ("In", "Out", "Next")]
@@ -136,7 +129,7 @@ if os.path.exists(hub):
     for a in sorted(a for a in active if a.startswith("principle-") and a[len("principle-"):] not in listed):
         errors.append(f"skills/{a}: not listed in the hub's principle index")
 
-print(f"active skills: {len(active)} | staged: {len(staged)}")
+print(f"active skills: {len(active)}")
 for w in warnings: print("warn :", w)
 for e in errors: print("ERROR:", e)
 print(f"{len(errors)} error(s), {len(warnings)} warning(s)")

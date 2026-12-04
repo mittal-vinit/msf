@@ -1,6 +1,6 @@
 # Third-party notices
 
-msf includes skills copied or adapted from the following MIT-licensed projects. Their copyright and permission notices are reproduced below as the MIT license requires.
+Some msf skills are adapted from the MIT-licensed projects below. The MIT license requires their copyright and permission notices to stay with any copy, so they are reproduced here.
 
 ## Matt Pocock — mattpocock/skills
 Source: https://github.com/mattpocock/skills
