@@ -1,6 +1,6 @@
 ---
 name: figure-it-out
-description: "Design the order of work when no playbook fits: a large migration, a multi-part change, a long unattended run, or anything a human will review after stepping away. Frames done as a test that can fail, sequences the riskiest unknown first, runs each unit as an experiment and keeps a decision log. Use for 'figure it out', or a big task that is neither a bug fix nor a single feature."
+description: "Design the order of work when no playbook fits: a large migration, a multi-part change, a long unattended run, or anything a human will review after stepping away. Frames done as a test that can fail, sequences the riskiest unknown first, runs each unit as an experiment and keeps a decision log. Use for 'figure it out', or a large task with no spec or tickets that fits neither the bug-fix nor the feature playbook. Not for work that already has a spec or tickets (that is implement)."
 ---
 
 # Figure it out
@@ -30,6 +30,9 @@ Present the framing before a long run. When attended, this is the one checkpoint
 - A one-way-door design decision goes through **architect**. Skip it for mechanical work whose shape is already clear.
 - Fan out only across seams, each worker in its own worktree (`separate-before-serializing-shared-state`), through **delegate**.
 - Write the phase list down. It is what the human reviews.
+- Do not run a second design round over a settled design.
+
+Then run it: add the designed units to the task list between C and E, run each under C, and log each as it lands (D), not at the end.
 
 ## C. Run the loop
 
@@ -37,7 +40,7 @@ Each unit is an experiment: state the hypothesis, make the smallest change, meas
 
 - Inspect the artifact, never a self-report. When something passes too easily, suspect the check before the system.
 - Review delegated work before accepting it (delegate's step 5). A worker that games the gate gets a reset and a harder contract; a wrong gate gets fixed in its own change.
-- Each verdict is VERIFIED, NOT VERIFIED or INCONCLUSIVE. Inconclusive is not a pass.
+- Each verdict is VERIFIED, NOT VERIFIED or INCONCLUSIVE. Inconclusive is not a pass, and a negative result is reported, never hidden.
 
 ## D. Keep the decision log
 

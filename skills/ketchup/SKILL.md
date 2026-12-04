@@ -11,7 +11,7 @@ Catch the user up on what changed since the last message they wrote, so they und
 - **Out:** one reply: what waits on the user, what happened (pictures first), and each action item with your pick.
 - **Next:** the user's calls; then the work they unblock.
 
-This turn is read-only: change no code, start no job, post nothing. Check the current state of each PR, CI run or worker it mentions.
+This turn is read-only: change no code, start no job, post nothing. Check the current state of each PR, CI run or worker it mentions, and each number against its source; say when you correct one. Notifications and worker results are not messages from the user: "since their last message" means since the last thing they typed, and assume they remember that and nothing after it. The msf core's reply rules still hold: label what was measured, inferred or guessed, and say what you did not verify.
 
 ## What counts
 
@@ -19,7 +19,7 @@ An **action item** is a call only the user can make: a product choice, an approv
 
 ## The reply
 
-Plain words, short sentences, the way one person catches another up. Say what changed for the user, not how: "the tests pass", not "CI is green". Leave out hashes, paths, commands and counts unless the user needs them for a call. Run it through **unslop**.
+Plain words, short sentences, the way one person catches another up. Say what changed for the user, not how: "the tests pass", not "CI is green". Leave out hashes, paths, commands and counts unless the user needs them for a call, and name each PR or worker in words the user knows. Run it through **unslop**.
 
 1. **One sentence** naming what waits on the user, or that nothing does. If nothing happened and nothing waits, say so and stop.
 2. **What happened**, under 100 words not counting pictures. Pictures first: screenshots or videos the work produced, then a diagram that explains a change. Then one bullet per thing the user asked for: what came of it, and done, running, failed or not checked. Each line stays true read alone, and nothing waiting on the user is marked done. Then at most three lines that change what the user knows or must do, and one line of work left that you can do yourself.

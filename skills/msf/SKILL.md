@@ -21,7 +21,7 @@ A playbook is the order of work for a whole task. Open it and copy its steps int
 |---|---|
 | A defect, regression, crash, wrong output or failing test | [bug-fix](playbooks/bug-fix.md) |
 | New behaviour, or a change to behaviour that is not a defect | [feature](playbooks/feature.md) |
-| Neither: a large migration, a multi-part change, a long unattended run | design one with **figure-it-out** |
+| Neither, with no spec or tickets: a large migration, a multi-part change, a long unattended run | design one with **figure-it-out** |
 
 No playbook fits yet: follow the moments below in order, and say in one line that no playbook covered the task.
 
@@ -55,9 +55,9 @@ When the moment comes up, read and follow the skill.
 | Prose for people: docs, PR text, commit messages | **technical-writing**, then **unslop** |
 | The same correction a second time | **correct** |
 | You stop with work unfinished, or the user asks for a handoff | **handoff** |
-| Starting or resuming work: "where did I leave off", "recall my work on X" | **recall** |
+| Starting or resuming work with no handoff document: "where did I leave off", "recall my work on X" | **recall** |
 | The user returns, or asks to be caught up on this session | **ketchup** |
-| The user wants to understand a subsystem or change, not change it | **teach** |
+| The user wants to be taught a subsystem or change at their pace (one question about the code is **how**) | **teach** |
 
 ## Principles
 
