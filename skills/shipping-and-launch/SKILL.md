@@ -1,9 +1,15 @@
 ---
 name: shipping-and-launch
-description: Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. Use when you need a pre-launch checklist, when setting up monitoring, when planning a staged rollout, or when you need a rollback strategy.
+description: "Get a change to production safely and confirm it landed: pre-launch checklist, feature flags, staged rollout with advance/hold/roll-back thresholds, a rollback plan written before the deploy, and a post-deploy watch of the live URLs (HTTP, console, network, assets, streams, vitals). Use when preparing to deploy or release, planning a rollout or rollback, or checking a deployed URL after a release, merge or dependency upgrade."
 ---
 
-# Shipping and Launch
+# Shipping and launch
+
+- **In:** a reviewed, merged change that is about to reach users.
+- **Out:** a launch plan (checklist results, rollout stages, rollback plan) before the deploy, and a canary report after it.
+- **Next:** **retro** once the rollout is complete; **incident** if production breaks.
+
+**Who does what.** You prepare: run the checklist, write the rollout and rollback plan, watch the signals, and recommend advance, hold or roll back. A human deploys, flips flags, changes rollout percentages and rolls back, attended or not (the msf core's ask-first list).
 
 ## Overview
 
@@ -111,6 +117,8 @@ return null;
 
 ### The Rollout Sequence
 
+A human performs each step; you watch the signals and recommend advance, hold or roll back.
+
 ```
 1. DEPLOY to staging
    └── Full test suite in staging environment
@@ -152,7 +160,7 @@ Use these thresholds to decide whether to advance, hold, or roll back at each st
 
 ### When to Roll Back
 
-Roll back immediately if:
+Recommend rolling back immediately if:
 - Error rate increases by more than 2x baseline
 - P95 latency increases by more than 50%
 - User-reported issues spike
@@ -230,15 +238,15 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 
 ### Post-Launch Verification
 
-In the first hour after launch:
+Run the post-deploy watch in [canary.md](canary.md) against the live URLs (read-only). In the first hour after launch:
 
 ```
 1. Check health endpoint returns 200
 2. Check error monitoring dashboard (no new error types)
 3. Check latency dashboard (no regression)
-4. Test the critical user flow manually
+4. Test the critical user flow (read-only on production; anything that writes runs on staging, or a human does it)
 5. Verify logs are flowing and readable
-6. Confirm rollback mechanism works (dry run if possible)
+6. Confirm the rollback mechanism works (a human runs any dry run; the agent only checks it exists and is documented)
 ```
 
 ## Error Budget Release Gate
@@ -268,12 +276,12 @@ Every deployment needs a rollback plan before it happens:
 - P95 latency > [X]ms
 - User reports of [specific issue]
 
-### Rollback Steps
+### Rollback Steps (run by a human; the agent proposes them and verifies after)
 1. Disable feature flag (if applicable)
    OR
-1. Deploy previous version: `git revert <commit> && git push`
-2. Verify rollback: health check, error monitoring
-3. Communicate: notify team of rollback
+1. Redeploy the previous artifact, or revert through a reviewed PR
+2. Verify rollback: health check, error monitoring (the agent can run the canary quick check)
+3. Communicate: notify the team (the agent may draft the message; a human sends it)
 
 ### Database Considerations
 - Migration [X] has a rollback: <verified command or runbook link>
@@ -322,7 +330,7 @@ Before deploying:
 - [ ] Feature flag configured (if applicable)
 - [ ] Rollback plan documented
 - [ ] Monitoring dashboards set up
-- [ ] Team notified of deployment
+- [ ] Team notice drafted (a human sends it)
 
 After deploying:
 
@@ -331,7 +339,7 @@ After deploying:
 - [ ] Latency is normal
 - [ ] Critical user flow works
 - [ ] Logs are flowing
-- [ ] Rollback tested or verified ready
+- [ ] Rollback verified ready (a human runs any dry run)
 
 For every shipped service:
 

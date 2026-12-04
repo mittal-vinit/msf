@@ -1,11 +1,6 @@
----
-name: browser-qa
-description: "Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and auth-flow interaction tests, screenshot visual regression across three breakpoints, and axe-core accessibility audits ending in a SHIP / DO-NOT-SHIP verdict. Use when testing a deployed feature on staging or preview, before shipping frontend changes, reviewing a frontend PR, or checking responsive layout and accessibility."
-metadata:
-  origin: ECC
----
+# QA a deployed build
 
-# Browser QA — Automated Visual Testing & Interaction
+Part of **browser-testing**. The Security Boundaries in [SKILL.md](SKILL.md) apply here too, and override the phases below: logins use seeded test credentials only, and on a production URL nothing is submitted or clicked that writes (forms, purchases, deletes, settings). Writing journeys run only on staging or preview, with the user's opt-in.
 
 ## When to Use
 
@@ -17,7 +12,7 @@ metadata:
 
 ## How It Works
 
-Uses the browser automation MCP (claude-in-chrome, Playwright, or Puppeteer) to interact with live pages like a real user.
+Uses a browser automation tool (a browser extension bridge, Playwright or Puppeteer) to interact with live pages like a real user.
 
 ### Safety first — blast radius (run read-only by default)
 
@@ -97,9 +92,4 @@ credentials/tokens/PII before saving any screenshot.
 
 ## Integration
 
-Works with any browser MCP:
-- `mcp__claude-in-chrome__*` tools (preferred — uses your actual Chrome)
-- Playwright via `mcp__browserbase__*`
-- Direct Puppeteer scripts
-
-Pair with `/canary-watch` for post-deploy monitoring.
+Works with any browser automation tool the host provides, or direct Playwright or Puppeteer scripts. After a SHIP verdict and the deploy, the post-deploy watch in **shipping-and-launch** ([canary.md](../shipping-and-launch/canary.md)) takes over.

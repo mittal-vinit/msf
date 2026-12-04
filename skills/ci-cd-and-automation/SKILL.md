@@ -1,9 +1,15 @@
 ---
 name: ci-cd-and-automation
-description: Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.
+description: "Make the pipeline enforce the quality bar on every change: lint, types, tests, build and security checks in order, preview deploys, environment and secret separation, failures fed back to the agent, and fast runs. Use when setting up or changing CI or deploy pipelines, adding an automated check, or debugging a CI failure."
 ---
 
-# CI/CD and Automation
+# CI/CD and automation
+
+- **In:** a repo whose checks should run on every change, or a pipeline to change or fix.
+- **Out:** pipeline config that runs the project's checks in order and blocks merges on failure, with secrets kept out of CI logs and out of reach of untrusted PRs.
+- **Next:** **verify** runs the same checks locally; **shipping-and-launch** owns what happens at deploy.
+
+Pipeline changes are code: they go through **code-review** and a PR like any other change. Running a production deploy job is a production change (ask first).
 
 ## Overview
 
@@ -207,71 +213,9 @@ deploy-preview:
       run: npx vercel --token=${{ secrets.VERCEL_TOKEN }}
 ```
 
-### Feature Flags
+### Flags, rollouts and rollback
 
-Feature flags decouple deployment from release. Deploy incomplete or risky features behind flags so you can:
-
-- **Ship code without enabling it.** Merge to main early, enable when ready.
-- **Roll back without redeploying.** Disable the flag instead of reverting code.
-- **Canary new features.** Enable for 1% of users, then 10%, then 100%.
-- **Run A/B tests.** Compare behavior with and without the feature.
-
-```typescript
-// Simple feature flag pattern
-if (featureFlags.isEnabled('new-checkout-flow', { userId })) {
-  return renderNewCheckout();
-}
-return renderLegacyCheckout();
-```
-
-**Flag lifecycle:** Create → Enable for testing → Canary → Full rollout → Remove the flag and dead code. Flags that live forever become technical debt — set a cleanup date when you create them.
-
-### Staged Rollouts
-
-```
-PR merged to main
-    │
-    ▼
-  Staging deployment (auto)
-    │ Manual verification
-    ▼
-  Production deployment (manual trigger or auto after staging)
-    │
-    ▼
-  Monitor for errors (15-minute window)
-    │
-    ├── Errors detected → Rollback
-    └── Clean → Done
-```
-
-### Rollback Plan
-
-Every deployment should be reversible:
-
-```yaml
-# Manual rollback workflow
-name: Rollback
-on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: 'Version to rollback to'
-        required: true
-
-jobs:
-  rollback:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Rollback deployment
-        env:
-          VERSION: ${{ inputs.version }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: |
-          # Deploy the specified previous version. Pass the input through env,
-          # never interpolate it into the script (shell injection). The runner
-          # has no Vercel login, so the CLI needs the token explicitly.
-          npx vercel rollback "$VERSION" --token "$VERCEL_TOKEN" --yes
-```
+Feature flags, staged rollouts, rollout thresholds and the rollback plan belong to **shipping-and-launch**. The pipeline's part is to make them cheap: a deploy job that takes a version, a rollback job that redeploys a previous one (pass inputs through `env`, never interpolate them into the script), and a post-deploy job that runs its quick check. Production deploy, rollback and flag jobs are human-triggered (a manual dispatch), never run by the agent unasked.
 
 ## Environment Management
 
@@ -377,8 +321,7 @@ jobs:
 - No CI pipeline in the project
 - CI failures ignored or silenced
 - Tests disabled in CI to make the pipeline pass
-- Production deploys without staging verification
-- No rollback mechanism
+- No deploy, rollback or post-deploy job for what **shipping-and-launch** plans
 - Secrets stored in code or CI config files (not secrets manager)
 - Long CI times with no optimization effort
 
@@ -391,5 +334,5 @@ After setting up or modifying CI:
 - [ ] Failures block merge (branch protection configured)
 - [ ] CI results feed back into the development loop
 - [ ] Secrets are stored in the secrets manager, not in code
-- [ ] Deployment has a rollback mechanism
+- [ ] The pipeline has the deploy, rollback and post-deploy jobs that **shipping-and-launch** needs
 - [ ] Pipeline runs in under 10 minutes for the test suite

@@ -1,13 +1,19 @@
 ---
 name: e2e-testing
-description: Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.
+description: "Write end-to-end browser tests that stay stable: file layout, page objects, Playwright config, flaky-test quarantine and fixes, traces and screenshots, and CI runs. Use when writing or structuring Playwright tests, pinning a user flow as a test, or fixing flaky end-to-end runs in CI."
 metadata:
   origin: ECC
 ---
 
-# E2E Testing Patterns
+# End-to-end testing
 
-Comprehensive Playwright patterns for building stable, fast, and maintainable E2E test suites.
+- **In:** a user flow worth pinning end to end, or a flaky suite.
+- **Out:** Playwright tests that drive the flow through the UI and pass reliably, with artifacts on failure.
+- **Next:** **verify**; the CI job lives with **ci-cd-and-automation**.
+
+Follow `tdd` for the loop (a failing test first) and `test-behavior-not-implementation` for what to assert. To look at a page while writing tests, use **browser-testing**.
+
+Patterns for stable, fast and maintainable Playwright suites.
 
 ## Test File Organization
 

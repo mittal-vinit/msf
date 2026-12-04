@@ -3,7 +3,13 @@ name: deprecation-and-migration
 description: Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or dropping a column without downtime (expand/contract). Use when deciding whether to maintain or sunset existing code.
 ---
 
-# Deprecation and Migration
+# Deprecation and migration
+
+- **In:** an old system, API, feature or schema to retire, or a new one whose end of life should be planned now.
+- **Out:** a decision (maintain, migrate or remove), a migration plan with its notice and guide, the callers moved in slices, and the old path deleted.
+- **Next:** **tickets** to split the migration, **implement** for each slice, **shipping-and-launch** for any production cutover.
+
+When no outside user depends on the old API and the change can be coordinated, move every caller and delete it in one go (`migrate-callers-then-delete-legacy-apis`); the full process below is for APIs with users you cannot change yourself. Dropping a column or deleting data in production is on the msf core's ask-first list.
 
 ## Overview
 

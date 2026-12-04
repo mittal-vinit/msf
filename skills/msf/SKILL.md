@@ -44,6 +44,8 @@ When the moment comes up, read and follow the skill.
 | Before you call a change done, or before a PR | **verify** |
 | Writing a PR description | **pr** |
 | Reviewing a diff or PR | **code-review** |
+| Anything that renders in a browser: debugging it, verifying a UI fix, or QA on a deployed build | **browser-testing** |
+| Preparing a deploy or release, planning a rollout or rollback, or checking a live URL after one | **shipping-and-launch** |
 | Working code is harder to read than it should be, or the user asks to simplify or clean it up | **code-simplification** |
 | Prose for people: docs, PR text, commit messages | **technical-writing**, then **unslop** |
 | The same correction a second time | **correct** |
