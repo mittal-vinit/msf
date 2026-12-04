@@ -73,6 +73,10 @@
 - `constraint-driven-development`: In/Out/Next. Its lifecycle table now names msf's own stages (implement, verify, code-review, pr) instead of `/build`, `/test`, `/review`, `/ship`; agent folders and instruction files come from `hosts/README.md`.
 - `context-engineering`: In/Out/Next. The per-tool rules-file list moved to `hosts/README.md` (now with Codex, Copilot and Windsurf rows); restartable sessions defer to `handoff`; `setup` owns writing the msf block, this skill owns what else goes in and how context is managed during the work.
 
+## msf rewrites (v0.16, writing slice)
+- `technical-writing` and `unslop` become model-invocable, so the hub's "prose for people" row and other skills can reach them; both gain In/Out/Next. One owner each: `technical-writing` owns sentence style, `unslop` owns the AI-tell catalog, so unslop's rules 28, 29, 31, 32 and 33 (which restated sentence style) are removed, leaving gaps so cited numbers stay stable.
+- `writing-for-agents`: In/Out/Next, a title, and a description and instructions-file wording that name no host.
+
 ## Staged, and why
 - `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.

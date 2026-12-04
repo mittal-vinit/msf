@@ -1,12 +1,15 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
-disable-model-invocation: true
+description: "Write prose for people so it reads right the first time: one Diátaxis mode per document, sentences to the reader, one statement at a time, nothing open to two readings. Use when writing or reviewing docs, READMEs, RFCs, ADRs, PR descriptions or commit messages."
 ---
 
 # Technical writing
 
 Write so a tired engineer understands on the first read.
+
+- **In:** a document, PR body or commit message to write or review, and who reads it.
+- **Out:** the text, in one mode, passing the layers below.
+- **Next:** **unslop** on the result. A document an agent reads (a skill, an instructions file) follows **writing-for-agents** instead.
 
 - Cut every word that does no work.
 - Use the short, everyday word: "use", not "utilize".
@@ -64,7 +67,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 ## Voice and repo specifics
 
-- Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
+- Run **unslop** on every doc this skill touches. It owns the catalog of AI tells: vocabulary, filler, hedging, formatting. This skill owns sentence style.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.

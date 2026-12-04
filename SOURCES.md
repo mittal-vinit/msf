@@ -37,15 +37,15 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `principle-subtract-before-you-add` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-test-behavior-not-implementation` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
 | `principle-type-system-discipline` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
-| `technical-writing` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
-| `unslop` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none | - |
+| `technical-writing` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next; model-invocable; sentence style owned here, AI tells in `unslop` | - |
+| `unslop` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | In/Out/Next; model-invocable; rules 28, 29, 31, 32, 33 removed (sentence style, owned by `technical-writing`) | - |
 | `code-review` | mattpocock/skills | MIT (c) 2026 Matt Pocock | merged with our own review skill; reach section adapted from `blast-radius`; In/Out/Next added, host file names moved to `hosts/README.md` | - |
 | `domain-modeling` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | GLOSSARY-FORMAT.md, ADR-FORMAT.md |
 | `pr` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `retro` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | - |
 | `tdd` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | mocking.md, tests.md |
 | `triage` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | AGENT-BRIEF.md, OUT-OF-SCOPE.md |
-| `writing-for-agents` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | SKILL-MECHANICS.md |
+| `writing-for-agents` | mattpocock/skills | MIT (c) 2026 Matt Pocock | In/Out/Next; host-neutral description and instructions-file wording | SKILL-MECHANICS.md |
 | `principle-attack-the-premise` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none (fetched 2026-12-03, upstream eb55343) | - |
 | `principle-build-the-lever` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf voice (fetched 2026-12-04) | - |
 | `principle-exhaust-the-design-space` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | upstream body was a stub; written for msf | - |
