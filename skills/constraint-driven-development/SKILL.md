@@ -7,7 +7,7 @@ description: Establishes a project's quality bar as a written contract and stops
 
 - **In:** a project with no written quality bar, or one being changed; or a diff to check against the bar.
 - **Out:** `CONSTRAINTS.md` with a reason for every number, the tools and commands that enforce it, a pointer from the instructions file, and guards that catch a weakened bar.
-- **Next:** **verify** and **code-review** enforce it on every change; **ci-cd-and-automation** runs it in the pipeline.
+- **Next:** **verify** runs its commands on every change and **code-review** checks the diff against it; **ci-cd-and-automation** runs it in the pipeline.
 
 ## Overview
 
@@ -39,7 +39,7 @@ Apply this skill when:
 
 ## Loading Constraints
 
-The interview needs a live user. **Don't run it in non-interactive contexts** (CI, scheduled loops, unattended runs). If constraints are missing and you're in one of those, apply the Floor below, note that you did, and flag the rest for a human.
+The interview needs a live user. **Don't run it in non-interactive contexts** (CI, scheduled loops, unattended runs). If constraints are missing and you're in one of those, this is the msf core's unattended rule with a fixed recommended answer: apply the Floor below and nothing more, mark it "assumed", and list it in the PR or reply so a human runs the interview later.
 
 ## The Process
 
@@ -141,7 +141,7 @@ number and no command in this column is an aspiration, not a constraint.
 | W1 | `no-explicit-any` | `src/legacy/**` | Rewrite tracked in ENG-441 | @addy | 2026-11-01 |
 ```
 
-Then add one line to `AGENTS.md` and to the host's own instructions file if it has one: `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
+Then add one line, once, to the instructions file **setup** chose (follow symlinks, so a linked pair gets it once): `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
 
 ### Step 4: Install what each dimension needs
 
@@ -309,7 +309,7 @@ The skill was applied correctly when:
 - [ ] At least one constraint is external (not judged by this project's own tests)
 - [ ] Measured-only metrics record today's value and a direction
 - [ ] Exceptions have an owner and an expiry date
-- [ ] `AGENTS.md` (and the host's own instructions file, if separate) points at the file
+- [ ] The instructions file points at it, once
 - [ ] A trial run on the current branch produces no failures the user disagrees with
 - [ ] Each enforced command fails on a deliberate violation and scanner error, passes a clean control, and preserves the agreed severity threshold
 

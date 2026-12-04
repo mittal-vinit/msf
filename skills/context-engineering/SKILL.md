@@ -77,7 +77,7 @@ Create a rules file that persists across sessions. This is the highest-leverage 
 [One short example of a well-written component in your style]
 ```
 
-Each host reads its own file and rule folders; `../../hosts/README.md` lists them. Keep one source (for example `AGENTS.md`, with the host's file a symlink or a one-line include) so the rules do not drift apart.
+Each host reads its own file and rule folders; `../../hosts/README.md` lists them. Keep one source (for example `AGENTS.md`) so the rules do not drift apart: make the host's file a symlink to it, or a one-line include where the host supports includes.
 
 ### Level 2: Specs and Architecture
 

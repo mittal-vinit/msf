@@ -22,7 +22,7 @@ Skills that read or write a repo's standards (**code-review**, **setup**, **cont
 | Claude Code | `CLAUDE.md` | `.claude/rules/` |
 | Cursor | `AGENTS.md` (older: `.cursorrules`) | `.cursor/rules/` |
 | Codex | `AGENTS.md` | - |
-| GitHub Copilot | `.github/copilot-instructions.md` | `.github/instructions/` |
-| Windsurf | `.windsurfrules` | `.windsurf/rules/` |
+| GitHub Copilot | `.github/copilot-instructions.md`, also `AGENTS.md` | `.github/instructions/` |
+| Windsurf | `AGENTS.md` (older: `.windsurfrules`) | `.windsurf/rules/` |
 
 To add a host: write its folder here, with the files that host needs and a short note on anything it cannot do (for example, no subagents, so **verify** runs its reviewers inline and marks them degraded).

@@ -15,10 +15,10 @@ Let a fresh session carry on without this conversation.
 Write these sections, tailored to the next session's focus when the user gave one:
 
 1. **Goal:** the user's goal in their words, and what done looks like.
-2. **State:** the branch, the last commit, what works, what is broken, and the last check run with its result.
+2. **State:** the branch, the last commit, uncommitted changes and the files they touch, what works, what is broken, and the exact check commands with their last results.
 3. **Decisions:** what was decided and why, in one line each. Link the spec, ticket or ADR when one holds it.
 4. **Next steps:** in order, each with the check that shows it is done.
 5. **Skills to use:** the msf skills the next session should run, and the playbook if one fits.
-6. **Open questions:** anything the user still has to decide.
+6. **Open questions:** anything the user still has to decide, and approvals: which were given (and where they are recorded) and which are still needed.
 
 Point at what already exists (specs, tickets, ADRs, commits, diffs) by path or URL instead of copying it. Write `<REDACTED>` for keys, passwords, tokens and personal data, in pasted command output as well as in your own words.

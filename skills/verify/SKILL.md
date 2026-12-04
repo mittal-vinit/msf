@@ -48,8 +48,9 @@ Run the project's own commands from `.msf/project.md`, or the ones its README an
 2. Type check.
 3. Lint.
 4. Tests, with coverage if the project measures it.
-5. Secrets and leftovers: search the diff for keys, tokens, private keys, debug logs and tagged `[DEBUG-` lines.
-6. Diff review: read every changed line once. Look for unintended changes, missing error handling and edge cases.
+5. The project's quality bar: if `CONSTRAINTS.md` exists, run the commands it lists for this stage, and report any constraint the change weakened.
+6. Secrets and leftovers: search the diff for keys, tokens, private keys, debug logs and tagged `[DEBUG-` lines.
+7. Diff review: read every changed line once. Look for unintended changes, missing error handling and edge cases.
 
 If the outcome needs a deployed environment, report that separately. Local checks, review and merge do not prove the target works. Record the environment, the evidence, and the next check someone with access can run. Never touch production without permission.
 
