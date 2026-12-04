@@ -11,7 +11,7 @@ Reach one shared understanding with the user before anything gets written down o
 - **Out:** the user's confirmation that you share their understanding, a list of the decisions made (which **spec** carries into Implementation decisions), and new terms and hard-to-reverse decisions recorded by **domain-modeling**.
 - **Next:** **spec**, or **tickets** directly when the work is already clear, or the map in **tickets** when it is too big for one session.
 
-Grilling needs a person answering. When nobody is (an unattended run, a scheduled job), do not grill and do not answer your own questions. Write each open decision with your recommended answer, marked "assumed", and go on as the msf core says: **spec** lists them under Open questions, or the PR does.
+Grilling needs a person answering. When nobody is (an unattended run, a scheduled job), do not grill and do not answer your own questions. Write each open decision with your recommended answer, marked "assumed", and go on as the msf core says: **spec** lists them under Open questions, or the PR does. The exception is Sharpen a request below, which asks nothing and runs unattended too.
 
 ## 1. Restate
 
@@ -52,7 +52,13 @@ After each round, settled decisions push the frontier out. Recompute it and ask 
 
 When a term gets a settled meaning, or a decision would be hard to reverse, follow **domain-modeling**: it writes `GLOSSARY.md` and ADRs where `.msf/domain.md` says they live.
 
+## 5. Finish
+
+The grill is done when the frontier is empty: every branch visited and nothing left silently assumed. Give the decisions in one list and ask the user to confirm that it is the shared understanding. Do not act on it before they confirm. This is a human gate.
+
 ## Sharpen a request (instead of 1 to 5)
+
+This mode replaces the steps above, including the Finish gate: the user taking or editing the rewrite is its only gate.
 
 When the user asks for a deeper version of a task or prompt ("sharpen this"), not a bigger one, skip the rounds; this also runs unattended, since it asks the user nothing. Instead:
 
@@ -62,7 +68,3 @@ When the user asks for a deeper version of a task or prompt ("sharpen this"), no
 4. Say what, other than you or the user, would show the result is right.
 
 Then rewrite the request to ask for exactly that. The rewrite tells whoever runs it to prototype any choice an experiment can settle (**prototype**) and recommend from what it observed, and leaves product and preference choices to the user. Present the rewrite for the user to take or edit; unattended, use it and mark it "assumed".
-
-## 5. Finish
-
-The grill is done when the frontier is empty: every branch visited and nothing left silently assumed. Give the decisions in one list and ask the user to confirm that it is the shared understanding. Do not act on it before they confirm. This is a human gate.
