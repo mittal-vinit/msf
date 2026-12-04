@@ -4,7 +4,7 @@ Every skill in this repo was copied from an upstream MIT-licensed repository, ex
 
 See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream names.
 
-## Active skills (63)
+## Active skills (70)
 
 | Skill | Upstream | License | Local changes | Helper files copied |
 |---|---|---|---|---|
@@ -59,6 +59,13 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `triage` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | AGENT-BRIEF.md, OUT-OF-SCOPE.md |
 | `writing-for-agents` | mattpocock/skills | MIT (c) 2026 Matt Pocock | none | SKILL-MECHANICS.md |
 | `principle-attack-the-premise` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | none (fetched 2026-12-03, upstream eb55343) | - |
+| `principle-build-the-lever` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf voice (fetched 2026-12-04) | - |
+| `principle-exhaust-the-design-space` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | upstream body was a stub; written for msf | - |
+| `principle-experience-first` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf voice | - |
+| `principle-foundational-thinking` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | rewritten in msf voice | - |
+| `principle-guard-the-context-window` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | upstream body was partial; completed for msf | - |
+| `principle-migrate-callers-then-delete-legacy-apis` | cursor/plugins (pstack/), absorbs `principle-outcome-oriented-execution` | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | merged and completed | - |
+| `principle-redesign-from-first-principles` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan; MIT (c) 2026 Vinit Mittal | promoted from staging, rewritten in msf voice | - |
 | `debug` | msf, rewritten from mattpocock/skills `diagnosing-bugs` | MIT (c) 2026 Matt Pocock; MIT (c) 2026 Vinit Mittal | rewritten in msf form, adds pstack bug-fix rules | scripts/hitl-loop.template.sh |
 | `verify` | msf, merged from ECC `verification-loop` and `santa-method`, pstack `blast-radius` and `interrogate`, Addy `doubt-driven-development` | MIT notices of each source; MIT (c) 2026 Vinit Mittal | merged and rewritten, host-specific detail removed | - |
 | `msf` (hub, core.md, playbooks/) | original (msf), structure after pstack `poteto-mode` | MIT (c) 2026 Vinit Mittal | - | core.md, playbooks/bug-fix.md |
@@ -95,8 +102,10 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `wayfinder` | mattpocock/skills | `tickets/map.md` |
 | `implement-spec` | mattpocock/skills | `implement` (A whole spec) |
 | `incremental-implementation` | addyosmani/agent-skills | `implement` (slices and rules) |
+| `principle-outcome-oriented-execution` (never imported) | cursor/plugins (pstack/) | `principle-migrate-callers-then-delete-legacy-apis` |
+| `principle-never-block-on-the-human` (never imported) | cursor/plugins (pstack/) | `msf/core.md` (Autonomy) |
 
-## Staged skills (16), not loaded
+## Staged skills (15), not loaded
 
 | Skill | Upstream | License | Status | Helper files copied |
 |---|---|---|---|---|
@@ -113,6 +122,5 @@ See `THIRD_PARTY_NOTICES.md` for the license texts. Skills keep their upstream n
 | `maintain-verification-skill` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `no-comments` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `plankton-code-quality` | affaan-m/ECC | MIT (c) 2026 Affaan Mustafa | staged: needs-adaptation | - |
-| `principle-redesign-from-first-principles` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `reflect` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | - |
 | `typescript-best-practices` | cursor/plugins (pstack/) | MIT (c) 2026 Lauren Tan | staged: needs-adaptation | references/patterns.md |

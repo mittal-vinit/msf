@@ -40,8 +40,13 @@
 ## msf rewrites (v0.8, incident slice)
 - `incident`: new, original to msf. Triage, mitigation proposed before the cause is known, read-only evidence from the Runtime sources `setup` records, ranked hypotheses that must explain the affected and unaffected scope, the fix through the bug-fix playbook, canary-watch on the release, and a blameless postmortem whose lessons become checks through `correct`. Mitigations count as deploys and messages stay drafts, as the msf core requires.
 
+## msf rewrites (v0.9, principles slice)
+- Seven pstack principles join the hub's index: `build-the-lever`, `exhaust-the-design-space`, `experience-first`, `foundational-thinking`, `guard-the-context-window`, `migrate-callers-then-delete-legacy-apis`, `redesign-from-first-principles` (promoted from staging). Each is rewritten in msf's voice and points at msf skills. Upstream `exhaust-the-design-space` and `guard-the-context-window` were partial, so their bodies are msf's own.
+- `outcome-oriented-execution` folds into `migrate-callers-then-delete-legacy-apis`: both say converge on the end state, and breakage is allowed only on one integration branch, matching `implement` and `tickets`.
+- `never-block-on-the-human` is not imported: the msf core's Autonomy rules already say it, with the ask-first list.
+
 ## Staged, and why
-- `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices` and `principle-redesign-from-first-principles` (the latter pushes rework, against the minimal-diff goal, but `arena` depends on it); ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
+- `needs-adaptation/`: pstack `create-verification-skill`, `maintain-verification-skill`, `no-comments`, `reflect` (Cursor rules path, Task tool, model slugs, or `.cursor/skills` output path); pstack `typescript-best-practices`; ECC `plankton-code-quality` (external tool), `change-impact` (references skills we have not imported), `council`.
 - `alternatives/`: Addy `test-driven-development`, `debugging-and-error-recovery`, `code-review-and-quality`, `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`; ECC `tdd-workflow`; pstack `tdd`.
 
 ## Known gaps and follow-ups
