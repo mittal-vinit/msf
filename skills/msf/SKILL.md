@@ -30,7 +30,7 @@ When the moment comes up, read and follow the skill.
 | First use of msf in a repo, `.msf/project.md` missing, or commands or tracker changed | **setup** |
 | A question about how code works or where something belongs | **how** |
 | A question about why code is the way it is | **why** |
-| Facts about a library, API or tool; before writing framework code from memory, adding a dependency, or building a utility that may exist | **research** |
+| Facts about a library, API or tool; using an API you are unsure of at the project's version; adding a dependency or building a utility that may exist | **research** |
 | Something is broken or slow and the cause is not obvious | **debug** |
 | Writing a test, or fixing a bug test-first | **tdd** |
 | The user asks to be grilled on a plan or design, or to have their goal restated | **grill** |

@@ -29,21 +29,21 @@ Blog posts, forum answers, AI summaries and your own memory are leads to check, 
 ## Mode 1: answer a question
 
 1. Follow every claim back to the source that owns it.
-2. Write the findings to one Markdown file, each claim with its link. Save it where the repo keeps such notes; with no convention, pick a sensible place and say where.
+2. Write the findings to one new Markdown file, each claim with its link. Save it where the repo keeps such notes; with no convention, pick a sensible place and say where. Never overwrite an existing file, and keep credentials and pasted page dumps out of it. Facts only: settled terms and decisions belong to **domain-modeling**.
 3. Lead with the answer, then the evidence, then what you could not settle.
 
 ## Mode 2: check an API before using it
 
-1. **Find the version.** Read the manifest and lock file (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml` and so on) and state the exact version. If it cannot be found, say which version you assumed.
+1. **Find the version.** Read the manifest and lock file (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml` and so on) and state the exact version. If it cannot be found, take the oldest version the declared range allows, and record that assumption in a code comment and the PR.
 2. **Read the exact page** for the feature, not the homepage. Note deprecations and migration notes.
-3. **Follow it.** Use the signatures and patterns the docs show for that version. Where the docs and the project's existing code disagree, follow the project's convention and put the documented alternative, with its link, in the PR, unless the existing pattern is deprecated or broken for this version.
+3. **Follow it.** Use the signatures and patterns the docs show for that version. Where the docs and the project's existing code disagree, follow the project's convention and put the documented alternative, with its link, in the PR. Leave the convention only when the docs say it is removed in this version or has a security problem, and say so in the PR.
 4. **Cite it.** A comment with the deep link where the choice is not obvious, and the links in the PR. Anything you could not verify, mark "unverified" in the code comment and the PR.
 
 ## Mode 3: look before building
 
 Before writing a utility, a wrapper or an integration, or adding a dependency:
 
-1. **The repo first.** Search for an existing helper, component or pattern. If one exists, use it the way the surrounding code does.
+1. **The repo first.** Search for an existing helper, component or pattern. If one exists, use it the way the surrounding code does (`laziness-protocol`).
 2. **Then the ecosystem.** The project's package registry, the platform's standard library, maintained open-source projects, and tools or skills your host already provides. Say which channels you could not search.
 3. **Compare** each candidate on fit, maintenance, license, size and dependencies.
 4. **Decide:**
@@ -55,4 +55,4 @@ Before writing a utility, a wrapper or an integration, or adding a dependency:
 | Several small partial fits | **Compose** two or three |
 | Nothing suitable, or a large package for a few lines | **Build** the minimum, informed by what you saw |
 
-Put the decision and the candidates in the PR. Never add a large dependency for one small feature.
+Before adding any package, run the dependency checks in **security-and-hardening** (provenance, install scripts, known vulnerabilities). Put the decision, the candidates and every added dependency in the PR. Never add a large dependency for one small feature.
