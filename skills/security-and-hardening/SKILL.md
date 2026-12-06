@@ -1,6 +1,6 @@
 ---
 name: security-and-hardening
-description: Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data storage, or external integrations, or when checking a login flow is safe against the OWASP Top Ten. Use when building any feature that accepts untrusted data, manages user sessions or session cookies, or interacts with third-party services. Use when auditing dependencies for known vulnerabilities, triaging package-manager audit findings, or assessing supply-chain risk in a new package. Use when personal data or privacy compliance (GDPR, CCPA) is involved. Also audits an existing feature end to end for vulnerabilities, across repos, services and infrastructure ('security audit this feature', 'find vulnerabilities in X').
+description: Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data storage, or external integrations, or when checking a login flow is safe against the OWASP Top Ten. Use when building any feature that accepts untrusted data, manages user sessions or session cookies, or interacts with third-party services. Use when auditing dependencies for known vulnerabilities, triaging package-manager audit findings, or assessing supply-chain risk in a new package. Use when personal data or privacy compliance (GDPR, CCPA) is involved. Also audits an existing feature that spans more than one repo or service, end to end ('security audit this feature across our services').
 ---
 
 # Security and hardening
@@ -9,7 +9,7 @@ description: Hardens code against vulnerabilities. Use when auditing an input ha
 - **Out:** the change hardened against the relevant threats, with each finding fixed or recorded with its reason, and dependency checks run where packages changed; for an audit, a read-only report of proven findings, each with its path across repos and the repo that owns the fix.
 - **Next:** **verify**, then **code-review**, which checks security on every diff; after an audit, each fix through the owning repo's bug-fix playbook.
 
-To find vulnerabilities in a feature that already exists, especially one spanning several repos and the infrastructure between them, follow [audit.md](audit.md) instead of the process below. It is read-only and keeps the report private.
+To find vulnerabilities in an existing feature that spans more than one repo or service, follow [audit.md](audit.md); it runs this skill's threat model and Hardening Controls at every hop, read-only, and keeps the report private. For an audit inside one repo, use the process below.
 
 ## Overview
 
