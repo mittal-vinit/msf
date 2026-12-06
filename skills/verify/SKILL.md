@@ -26,6 +26,8 @@ Always run **Checks** and **Blast radius**. Add more when the change calls for i
 | Changes branching logic, crosses a module boundary, or asserts something the compiler cannot check (ordering, idempotence, thread safety) | **Doubt** |
 | Touches data, migrations, auth, permissions, tenant scoping, money or deletion, or ships with no human review | **Doubt** and **Two reviewers** |
 | A large or contested change or design, or the user asks to stress-test it | **Adversaries** |
+
+If the repo has a formal check (a project verify skill from **formal-verify**) covering code the change touches, run it with the Checks. A promise that must hold for every ordering or input, where no test can reach every case, is worth offering **formal-verify** to the user.
 | Mechanical: a rename, a format, a file move | Checks only |
 
 ## Proof levels

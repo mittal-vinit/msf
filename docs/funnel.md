@@ -16,7 +16,7 @@ Each stage has an exit gate. A PR that reaches the end has passed all of them. O
 | 7 | Test and debug | `tdd`, `principle-test-behavior-not-implementation`, `browser-testing`, `e2e-testing`, `debug` | A test passes when behavior is broken, or fails when only internals change; UI behavior without runtime evidence |
 | 8 | Performance | `performance-optimization`, `benchmark-checklist`, `principle-explain-the-number`, `observability-and-instrumentation` | A number has no baseline, limiter, or run count |
 | 9 | Simplify | `code-simplification`, `principle-laziness-protocol`, `principle-subtract-before-you-add`, `principle-minimize-reader-load` | Behavior changed, tests not green, or not a separate commit |
-| 10 | Cross-verify | `verify` (checks, blast radius, doubt, two reviewers, adversaries), `principle-prove-it-works` | An unresolved proven finding, or a safety fact marked unproven |
+| 10 | Cross-verify | `verify` (checks, blast radius, doubt, two reviewers, adversaries), `principle-prove-it-works`; on request, `formal-verify` | An unresolved proven finding, or a safety fact marked unproven |
 | 11 | Raise PR | `git-workflow-and-versioning`, `pr`, `technical-writing`, `unslop` | No before/after evidence, no one-way/two-way call, oversized change |
 | 12 | Review | `code-review` | A Blocker or High finding (any axis: correctness, security, scale, tests, spec, standards, lean, reach) |
 | 13 | Ship and learn | `shipping-and-launch`, `ci-cd-and-automation`, `browser-testing` (QA mode), `deprecation-and-migration`, `retro`, `correct`, `triage`; scheduled: `architect` (improve what exists) | No rollback plan; a repeated mistake only documented, not enforced |
