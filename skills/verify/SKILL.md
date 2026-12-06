@@ -26,6 +26,8 @@ Always run **Checks** and **Blast radius**. Add more when the change calls for i
 | Changes branching logic, crosses a module boundary, or asserts something the compiler cannot check (ordering, idempotence, thread safety) | **Doubt** |
 | Touches data, migrations, auth, permissions, tenant scoping, money or deletion, or ships with no human review | **Doubt** and **Two reviewers** |
 | A large or contested change or design, or the user asks to stress-test it | **Adversaries** |
+
+If the repo has a formal check (a project verify skill from **formal-verify**) covering code the change touches, run it with the Checks; a missing tool follows that skill's install go-ahead. When the change touches retries, concurrency, a state machine, a parser or unsafe code and no formal check covers it, add one line to the report offering **formal-verify**; never start it yourself.
 | Mechanical: a rename, a format, a file move | Checks only |
 
 ## Proof levels
