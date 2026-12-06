@@ -47,6 +47,7 @@ When the moment comes up, read and follow the skill.
 | Work that splits into several tasks, one task big enough to hand off, parallel coverage, or competing attempts at one artifact | **delegate** |
 | A number you measured | **benchmark-checklist** |
 | Before you call a change done, or before a PR | **verify** |
+| The user asks to prove a promise for every order of steps or every input (a retry, a race, a workflow), or to bring such a check back in line | **formal-verify** |
 | Writing a PR description | **pr** |
 | Reviewing a diff or PR | **code-review** |
 | Anything that renders in a browser: debugging it, verifying a UI fix, or QA on a deployed build | **browser-testing** |
