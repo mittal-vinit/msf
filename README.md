@@ -34,7 +34,7 @@ Tasks without a playbook yet follow the hub's Moments table and the stage map in
 
 ## Status
 
-v0.22. msf is one line: every skill has one job, states its In, Out and Next, names no host product, and hands off to the next skill by name. The hub picks a playbook (bug fix or feature, or `figure-it-out` to design one) or the skill for the moment; `core.md` holds the always-on rules; host adapters live in `hosts/`. The validator enforces all of it in CI. Skill changes are tested with **eval** (blinded, against a control); `evals/` has a runner and two starter tasks, with no results yet.
+v0.24. msf is one line: every skill has one job, states its In, Out and Next, names no host product, and hands off to the next skill by name. The hub picks a playbook (bug fix or feature, or `figure-it-out` to design one) or the skill for the moment; `core.md` holds the always-on rules; host adapters live in `hosts/`. The validator enforces all of it in CI. Skill changes are tested with **eval** (blinded, against a control); `evals/` has a runner and two starter tasks, with no results yet.
 
 ## Contributing / changing a skill
 

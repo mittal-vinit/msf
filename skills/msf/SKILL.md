@@ -46,6 +46,7 @@ When the moment comes up, read and follow the skill.
 | Decided work ready to code: a ticket, a spec, or a described change | **implement** |
 | Work that splits into several tasks, one task big enough to hand off, parallel coverage, or competing attempts at one artifact | **delegate** |
 | A number you measured | **benchmark-checklist** |
+| Finding vulnerabilities in an existing feature, especially across several repos, services and their infrastructure | **security-and-hardening** (audit) |
 | Before you call a change done, or before a PR | **verify** |
 | Writing a PR description | **pr** |
 | Reviewing a diff or PR | **code-review** |
