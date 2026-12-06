@@ -19,7 +19,7 @@ Edit only the verification: models, harnesses, property files and the verify ski
 
 ## Steps
 
-1. **Find the checks.** A verify skill has no fixed name: find it by what it does, a project skill that runs a model checker, prover or verifier against named code. For each check, collect the property, the covered code, the bounds and the sync commit.
+1. **Find the checks.** A verify skill has no fixed name: find it by what it does, a project skill that runs a model checker, prover or verifier against named code. If there is none, stop and point the user at create mode. For each check, collect the property, the covered code, the bounds and the sync commit. If no sync commit is recorded, use the last commit that changed the verification files, and say so.
 2. **Run it as it is**, once, before changing anything, and record the result. A pass says the old description still holds, not that the code is correct. Do not judge a failure until step 5.
 3. **Read every change to covered code** from the sync commit to now: the diffs and each commit message. Covered code that was renamed, split or moved is still covered; new code that reaches the guarded state is too. Sort each change:
    - **No effect**: formatting, comments, paths the verification does not cover. Judge from the model, not the commit message.
@@ -29,7 +29,7 @@ Edit only the verification: models, harnesses, property files and the verify ski
 4. **Update from the code, not from the result.** Write the update so each changed part again points to code a reviewer can open, before you rerun. Never shape it by what makes the check pass.
 5. **Rerun and judge each result.**
    - **Pass:** break the new code the way the property guards against and confirm the check catches it, then drop the break.
-   - **Fail:** replay the counterexample against the real code, step by step. If a step cannot happen in the code, the verification is wrong: fix it and say what was wrong. If every step can happen, it is a bug: name the commit that introduced it.
+   - **Fail:** replay the counterexample against the real code, step by step. If a step cannot happen in the code, the verification is wrong: fix it and say what was wrong. If every step can happen, it is a bug: name the commit that introduced it. A cheap test against the real code that shows the bug can go in the report as evidence; do not commit it.
 6. **Update the verify skill:** the covered code, commands, bounds, assumptions and the sync commit, set to the commit you checked. Never move the sync commit for a blocked check. Then follow the skill once as the next agent would.
 
 ## Report
