@@ -7,7 +7,7 @@ description: "See what the browser actually does instead of guessing. Inspect wh
 
 - **In:** a page or flow that runs in a browser: local while building, or a deployed staging or preview URL.
 - **Out:** while building, the runtime evidence (console, network, DOM, screenshots) behind a fix; for a deployed build, a QA report with a SHIP / SHIP WITH FIXES / DO NOT SHIP / INCONCLUSIVE verdict.
-- **Next:** **debug** for what it finds, **e2e-testing** to pin a flow as a test, **shipping-and-launch** after a SHIP verdict.
+- **Next:** **debug** for what it finds, **frontend** for design, state and accessibility fixes, **e2e-testing** to pin a flow as a test, **shipping-and-launch** after a SHIP verdict.
 
 Two modes: **inspect while building** (this file) and **QA a deployed build** ([qa.md](qa.md)). Both follow the Security Boundaries below.
 

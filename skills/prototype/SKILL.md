@@ -9,7 +9,7 @@ A prototype is **throwaway code that answers a question**. The question decides 
 
 - **In:** a design question that reading and sketching cannot settle: does this logic feel right, what should this look like.
 - **Out:** a runnable throwaway artifact, the answer it gave, and the validated decision folded into the real work.
-- **Next:** the skill that asked the question, usually **architect**, **grill** or **spec**.
+- **Next:** the skill that asked the question, usually **architect**, **grill** or **spec**; a picked UI variant is built for real with **frontend**.
 
 ## Pick a branch
 

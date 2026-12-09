@@ -51,6 +51,7 @@ When the moment comes up, read and follow the skill.
 | The user asks to prove a promise for every order of steps or every input (a retry, a race, a workflow), or to bring such a check back in line | **formal-verify** |
 | Writing a PR description | **pr** |
 | Reviewing a diff or PR | **code-review** |
+| Building, changing, polishing or reviewing UI, or a UI that looks generic or feels off | **frontend** |
 | Anything that renders in a browser: debugging it, verifying a UI fix, or QA on a deployed build | **browser-testing** |
 | Preparing a deploy or release, planning a rollout or rollback, or checking a live URL after one | **shipping-and-launch** |
 | Working code is harder to read than it should be, or the user asks to simplify or clean it up | **code-simplification** |
