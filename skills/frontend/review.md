@@ -47,3 +47,7 @@ Severity:
 - **Low**: polish that compounds: spacing, alignment, timing, copy tone.
 
 Finish with what you did not check (states you could not trigger, widths, screen readers) so the reader knows the review's limits.
+
+---
+
+Parts of this file are adapted from a third-party project licensed under Apache-2.0 and were modified for msf. See THIRD_PARTY_NOTICES.md.

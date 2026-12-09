@@ -1,6 +1,6 @@
 # Third-party notices
 
-Some msf skills are adapted from the MIT-licensed projects below. The MIT license requires their copyright and permission notices to stay with any copy, so they are reproduced here.
+Some msf skills are adapted from the projects below, licensed under MIT or Apache-2.0. Both licenses require their copyright and license notices to stay with any copy, so they are reproduced here.
 
 ## Matt Pocock — mattpocock/skills
 Source: https://github.com/mattpocock/skills
@@ -194,7 +194,7 @@ SOFTWARE.
 ## Paul Bakaus — impeccable
 Source: https://github.com/pbakaus/impeccable
 
-Licensed under the Apache License, Version 2.0. Parts of the `frontend` skill (`skills/frontend/`) are derived from Impeccable's skill and reference files and were modified: condensed, reorganized and rewritten. No Impeccable files are included unmodified.
+Licensed under the Apache License, Version 2.0. Parts of the `frontend` skill (`skills/frontend/`) are derived from Impeccable's skill and reference files and were modified: condensed, reorganized and rewritten. No Impeccable files are included unmodified. Each file in `skills/frontend/` carries a notice that it was modified. Impeccable's NOTICE file lists attributions only for parts msf does not use (its iOS and Android references, browser-extension fonts and consent rules), so none are reproduced.
 
 ```
 Apache License

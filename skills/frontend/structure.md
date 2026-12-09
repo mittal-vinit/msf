@@ -73,3 +73,7 @@ Reach for a maintained library when the problem is solved and the hand-rolled ve
 | Animated numbers | a number-transition library | digit layout shift, locale formatting |
 | Charts | a charting library | axes, responsiveness, accessible data |
 | Class names by variant | a class-composition helper | nested conditionals that no one can read |
+
+---
+
+Parts of this file are adapted from a third-party project licensed under Apache-2.0 and were modified for msf. See THIRD_PARTY_NOTICES.md.

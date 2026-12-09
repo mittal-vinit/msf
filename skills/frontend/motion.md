@@ -11,7 +11,7 @@ Part of **frontend**. Decide in this order, because each answer can end the ques
 | Occasionally (modals, drawers, toasts, menus) | A standard, quick animation |
 | Rarely or once (onboarding, a success celebration, a launch page's hero) | Room for an authored moment |
 
-**Never animate a keyboard-initiated action.** It makes a fast tool feel slow.
+**Never animate keyboard shortcuts or repeated key-driven navigation** (arrowing through a list, toggling a panel by shortcut). It makes a fast tool feel slow. A dialog opened by pressing Enter on its button animates like one opened by a click.
 
 ## 2. What is it for?
 
@@ -46,7 +46,7 @@ Never use ease-in for interface motion: it delays the very moment the user is wa
 | Modals, drawers, sheets | 200 to 500 ms |
 | An authored entrance on a marketing page | 500 to 800 ms |
 
-Interface motion stays under 300 ms except modals, drawers, sheets and toasts. Exits run faster than entrances (enter 250 ms, exit 200 ms). Faster feels more responsive: a 180 ms dropdown beats a 400 ms one, and a fast spinner makes the same wait feel shorter.
+Interface motion stays under 300 ms except modals, drawers, sheets, toasts and an authored marketing entrance. Exits run faster than entrances (enter 250 ms, exit 200 ms). Faster feels more responsive: a 180 ms dropdown beats a 400 ms one, and a fast spinner makes the same wait feel shorter.
 
 ## 5. Physical rules
 
@@ -91,3 +91,7 @@ Interface motion stays under 300 ms except modals, drawers, sheets and toasts. E
 ## Debugging feel
 
 When it feels off and the numbers look right: slow it down two to five times (or use the browser's animation inspector) and check that colors crossfade cleanly, the easing does not stop abruptly, the origin is right, and coordinated properties stay in sync. Then look again with fresh eyes later.
+
+---
+
+Parts of this file are adapted from a third-party project licensed under Apache-2.0 and were modified for msf. See THIRD_PARTY_NOTICES.md.

@@ -4,7 +4,7 @@ Part of **frontend**. Apply before and during every UI edit, and check it in eve
 
 ## Check every time
 
-- **Contrast.** Body text and placeholders at least 4.5:1, large text (24 px, or 19 px bold) at least 3:1, icons, control borders and focus rings at least 3:1 against what is next to them. On a colored surface, tint secondary text from that hue rather than using gray.
+- **Contrast.** Body text and placeholders at least 4.5:1, large text (24 px, or about 18.7 px bold) at least 3:1, icons, control borders and focus rings at least 3:1 against what is next to them. On a colored surface, tint secondary text from that hue rather than using gray.
 - **Spacing.** Tight inside a group, generous between groups; more space above a heading than below it. All values from the spacing scale. Check computed values, not intentions.
 - **Type.** Body measure 60 to 75 characters (`max-width: 65ch`). Headings balanced (`text-wrap: balance`), body text without orphans where supported (`text-wrap: pretty`). Large headings tighter (`letter-spacing` about -0.02em; never below -0.04em). Clear steps in size and weight; no more than two families, usually one for product UI. Numbers that update or align in columns use `font-variant-numeric: tabular-nums`. Test real copy at every width and fix overflow.
 - **Hierarchy.** One primary action per view or section; secondary actions visibly quieter. The most important thing is the most visible thing.
@@ -56,3 +56,7 @@ Surface habits:
 - **Read.** Measure and rhythm first; generous line height (1.5 to 1.7 for body); visible heading structure; links obviously links; code and tables readable on a phone.
 - **Persuade.** First screen says what it is, for whom, with one hard fact and one main action. One section per idea; real photographs or real product UI on every screen; one authored motion moment, not a scatter of effects. Copy in plain, specific words (run **unslop**).
 - **Experience.** The work leads at full size; chrome recedes; composition and motion may break the grid when the work earns it, but text stays legible and controls stay findable.
+
+---
+
+Parts of this file are adapted from a third-party project licensed under Apache-2.0 and were modified for msf. See THIRD_PARTY_NOTICES.md.

@@ -13,11 +13,11 @@ Build interfaces a good product team would ship: clear about what they are for, 
 
 ## Rules
 
-- **The brief and the existing system win.** Honor the product's design system, tokens, components, brand and any pinned aesthetic, even over the guidance here. Redirecting a clear brief toward your own taste is a failure.
+- **The brief and the existing system win.** Honor the product's design system, tokens, components, brand and any pinned aesthetic, even over the guidance here, except items marked **never**, which hold regardless. Redirecting a clear brief toward your own taste is a failure.
 - **Refine preserves; redesign replaces.** A refinement keeps the identity, behavior, copy and everything outside its scope. A redesign keeps the product's truth, content and function, and treats the old look as something to replace, not polish. Never split the difference. Ask before changing factual copy or adding claims.
 - **Fit the surface's job** (step 2). A dashboard earns precision and restraint; a launch page earns a point of view.
 - **Real content, never filler.** Real copy, data shaped like production data, real product UI and photographs. No lorem ipsum, invented metrics or testimonials, or a generic dashboard standing in for the product. Label anything illustrative.
-- **Look before you call it done.** Render it and look at the widths it ships at. Code that compiles is not a UI that works. Fix everything one look shows before looking again.
+- **Look before you call it done.** Render it and look at the widths it ships at. Code that compiles is not a UI that works. Fix everything one look shows, then look again, until one full pass at every width finds nothing new; list what remains.
 - **Finish the job.** Every state, every breakpoint, every interactive element. The only gaps allowed are assets the user must supply, listed in the reply.
 
 ## Steps
@@ -55,7 +55,7 @@ Follow [motion.md](motion.md) for any animation: whether it should exist at all 
 
 ### 7. Look at it
 
-Render it and look, with the browser tool your host provides (**browser-testing**, Inspect while building), at 1440, 1024, 768 and 390 px wide plus any width the product targets. In each look check together: the craft floor, every state you can trigger, keyboard-only use, worst-case data, the console clean, and nothing overflowing or shifting. When the app cannot run, say so and check what you can (component stories, screenshots, the rendered HTML), marking the rest not checked.
+Render it and look, with the browser tool your host provides (**browser-testing**, The DevTools Debugging Workflow and Screenshot-Based Verification), at 1440, 1024, 768 and 390 px wide plus any width the product targets. In each look check together: the craft floor, every state you can trigger, keyboard-only use, worst-case data, the console clean, and nothing overflowing or shifting. When the app cannot run, say so and check what you can (component stories, screenshots, the rendered HTML), marking the rest not checked. Stop when one full pass finds nothing new.
 
 ## Review a UI
 
@@ -64,3 +64,7 @@ When asked to review or critique a screen, a component or a UI diff, follow [rev
 ## Reply
 
 What you built or changed and where; the surface's job you chose; each check from step 7 with what you saw (or "not checked" and why); assets the user must supply; and any system gap you filled (a new token or component) with its reason.
+
+---
+
+Parts of this file are adapted from a third-party project licensed under Apache-2.0 and were modified for msf. See THIRD_PARTY_NOTICES.md.

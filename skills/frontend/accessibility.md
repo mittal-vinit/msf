@@ -49,7 +49,7 @@ Part of **frontend**. Target WCAG 2.2 AA. Build it in while writing the UI; then
 
 ## Audit
 
-1. **Automated pass.** Run axe-core against each changed page or component: through the browser tool (**browser-testing**, QA mode, Phase 4 of its `qa.md`), the project's own test integration (an axe plugin for the unit or end-to-end runner), or a pinned CLI version, never an unpinned download. Inspect each violation in the browser to rule out false positives. A clean run is necessary, never sufficient: never report "accessible" from it alone.
+1. **Automated pass.** Run axe-core against each changed page or component: through the browser tool (**browser-testing**, Accessibility Verification with DevTools), the project's own test integration (an axe plugin for the unit or end-to-end runner), or a pinned CLI version, never an unpinned download. Inspect each violation in the browser to rule out false positives. A clean run is necessary, never sufficient: never report "accessible" from it alone.
 2. **Keyboard pass.** Unplug the mouse in your head: Tab through every interactive element (can you always see where you are?), activate each with Enter or Space, open and close every dialog and menu with Escape, use arrow keys in composite widgets, and confirm no traps and that focus returns where it should.
 3. **Screen-reader pass** on at least one flow (VoiceOver on macOS or iOS, NVDA on Windows, TalkBack on Android): move by headings, by landmarks and by links; fill in a form including an error; trigger a dynamic update and confirm it is announced.
 4. **Visual pass.** Zoom to 200%, set a large system text size, switch on forced colors or high contrast, switch on reduced motion, and check focus visibility on every background.
@@ -61,3 +61,7 @@ Part of **frontend**. Target WCAG 2.2 AA. Build it in while writing the UI; then
 3. Re-run the automated check and repeat the manual pass that found it.
 
 Report what each pass covered and what it did not (for example, "screen-reader pass on the signup flow only").
+
+---
+
+Parts of this file are adapted from a third-party project licensed under Apache-2.0 and were modified for msf. See THIRD_PARTY_NOTICES.md.

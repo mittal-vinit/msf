@@ -66,7 +66,11 @@ Test on a real phone before calling a phone-facing surface done (open the dev se
 | Content under the notch or home indicator | `viewport-fit=cover` plus `env(safe-area-inset-*)` padding |
 | Scroll chains into the page or triggers pull-to-refresh inside a panel | `overscroll-behavior: contain` on the scrolling panel |
 | Long-press selects button text | `user-select: none` on controls only, never on readable text |
-| Horizontal carousel scrolls the page vertically | `touch-action: pan-x` on the carousel |
-| Tap targets too small | at least 44 by 44 px for primary controls; never below 24 by 24 px with spacing |
+| Swiping a horizontal carousel scrolls or navigates the page | native scrolling with `overflow-x: auto`, `scroll-snap-type: x mandatory` and `overscroll-behavior-x: contain`; only a custom drag handler sets `touch-action: pan-y`, so vertical page scrolling still works |
+| Tap targets too small | at least 44 by 44 px for primary controls; at least 24 by 24 px for all others, or smaller only with enough space that a 24 px circle around each target touches no other (WCAG 2.5.8) |
 
 Gate by capability with media queries, never by user-agent sniffing or screen width alone: tablets have trackpads and laptops have touchscreens.
+
+---
+
+Parts of this file are adapted from a third-party project licensed under Apache-2.0 and were modified for msf. See THIRD_PARTY_NOTICES.md.
