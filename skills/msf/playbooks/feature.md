@@ -17,7 +17,7 @@ For new behaviour, or a change to existing behaviour, that is not a defect. You 
 
 4. **Design.** If the change adds or reshapes a module, interface or data model, run **architect**. If it touches who can reach what, user input that something acts on, credentials or personal data, threat-model it with **security-and-hardening** (spec does this when it ran).
 
-5. **Build.** Follow **implement**: one ticket or change in increments, or the whole spec on an integration branch through **delegate**.
+5. **Build.** Follow **implement**: one ticket or change in increments, or the whole spec on an integration branch through **delegate**. UI work also follows **frontend**.
    *Out:* commits on a task branch, each a working, tested increment.
 
 6. **Verify.** Run **verify** and pick its depth from its own table. Checks and blast radius always run. Drive the feature on its real surface (UI, CLI, API) at least once.

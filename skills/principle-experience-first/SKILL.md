@@ -10,7 +10,7 @@ When implementation convenience conflicts with the experience of the person usin
 
 - Justify every feature, control and option. Each one costs every user attention.
 - Ship less, better. Three polished features beat ten rough ones.
-- Settle the experience before the production code with **prototype**: a throwaway is cheaper to change.
+- Settle the experience before the production code with **prototype**: a throwaway is cheaper to change. Build and polish the chosen UI with **frontend**.
 - Get the details right on the surface you were asked to build: feedback, error states, empty states, transitions, alignment. Polish is not a reason to grow the scope.
 - Tighten the core loop. Every feature serves the central workflow or gets out of its way.
 
