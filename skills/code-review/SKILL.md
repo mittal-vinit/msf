@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "The one review skill: reviews a PR, branch, diff or the changes since a fixed point for correctness, security, scale, tests, spec conformance (the linked ticket), repo standards and leanness, and checks what the change breaks outside the diff. Every finding is verified against the code, and run where cheap, then reported as severity, comment to post, file:line and fix. Use for any review request: 'review this', 'review PR 123', 'review since main', 'what could this break', 'is this over-engineered'. Output only; never posts, approves or edits."
+description: "The one review skill: reviews a PR, branch, diff for correctness, security, scalability, performance, tests, spec conformance (the linked ticket), repo standards and leanness, and checks what the change breaks outside the diff. Every finding is verified against the code, and run where cheap, then reported as severity, comment to post, file:line and fix. Use for any review request: 'review this', 'review PR 123', 'what could this break', 'is this over-engineered'. Output only; never posts, approves or edits."
 argument-hint: "<PR number/URL, branch, or fixed point> [--quick|--deep] [--rereview]"
 ---
 
@@ -9,7 +9,7 @@ argument-hint: "<PR number/URL, branch, or fixed point> [--quick|--deep] [--rere
 Review the change named in the arguments. Report findings; never post comments, approve, push or
 edit code. `--quick` / `--deep` override the tier in §2; `--rereview` switches to §7.
 
-- **In:** a PR, a branch, a diff, or a fixed point to review from.
+- **In:** a PR, a branch, a diff.
 - **Out:** the findings in the §9 format (severity, comment to post, `file:line`, fix), each verified against the code, plus what was dropped and what was not checked.
 - **Next:** the author fixes Blocker and High findings in their own commits, runs **verify** again, then **pr**; for a re-review, `--rereview`.
 
@@ -64,8 +64,6 @@ State the tier and why in one line at the top of the output.
   files whose globs or topic match the touched paths. Module notes (`.agents/modules/<app>/`,
   `GLOSSARY.md`, `docs/adr/`) for the touched area.
 - If the environment provides an org security-guidance skill, invoke it before the security pass.
-  If it provides a query/N+1 guardrail skill and the diff touches list, bulk, serializer, task or
-  indexing paths, invoke that too.
 - Cite the rule (file + rule) in any finding based on it, so the author knows it is a team
   convention, not taste. A documented repo rule overrides everything in §4's smell list.
 
@@ -222,10 +220,3 @@ The **Fix** stays precise and technical.
   you can't name the latter, say the PR needs a human read, not a quick approval.
 - If the same class of finding keeps recurring in this repo, one line on where it belongs
   permanently (a rule file, the agent instructions file, a lint, a hook).
-
-## 10. Record the review (optional gate)
-
-If `~/.cache/my-code-review/` exists, the user runs a pre-push gate keyed on the tree hash. After
-the review is printed, and only for content you actually reviewed, record it:
-- branch: `touch ~/.cache/my-code-review/$(git rev-parse 'HEAD^{tree}')`
-- PR: `git fetch -q origin pull/<n>/head && touch ~/.cache/my-code-review/$(git rev-parse 'FETCH_HEAD^{tree}')`
