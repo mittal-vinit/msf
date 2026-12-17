@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
 
+- **Make illegal states unrepresentable.** Model a value that is one of several cases as a discriminated union, not optional fields or booleans that must agree.
+- **Exhaust variants.** Handle every case of a union, and make the compiler fail when a new case goes unhandled (a `never` check, a `match` with no wildcard).
 - **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
 - **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the boundary that returns the typed model.
 - **Derive types from authoritative schemas.** When a schema file owns a shape, derive the type from it instead of hand-rolling a parallel one.

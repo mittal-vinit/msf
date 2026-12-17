@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Encode Lessons in Structure
 
+When you catch yourself writing the same instruction a second time, or a correction keeps coming back, encode it in structure instead of more text: a lint whose error names the fix, a type, a metadata flag, a runtime check or a script. Prove the check fails on a real past mistake. **correct** does this end to end.
+
 If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode.
 
 **Corollary:** If the fix is structural, only use the structural fix. The instruction is the symptom.
