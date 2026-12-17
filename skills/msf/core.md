@@ -1,6 +1,7 @@
 # msf core
 
 These rules apply when a task changes code in a repo. For anything else, ignore them. The full hub, with the trigger map, principles and playbooks, is the `msf` skill: read its SKILL.md before any task that changes code.
+msf skills sit side by side, so a skill named `debug` is at `../debug/SKILL.md` from any other msf skill. When a step names a skill you cannot invoke, read it by that path.
 
 ## Start every task
 - Restate the goal and the smallest change that meets it, then proceed.

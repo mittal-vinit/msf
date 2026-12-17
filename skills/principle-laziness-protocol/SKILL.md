@@ -7,4 +7,5 @@ disable-model-invocation: true
 # Laziness Protocol
 
 - **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
+- **No layer before its second use.** Add an abstraction, wrapper or new parameter threaded through callers only when a second real caller needs it. Until then, write the direct code.
 - **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.

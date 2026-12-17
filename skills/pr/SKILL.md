@@ -21,6 +21,10 @@ Use this template for writing the PR body:
 - **Before:** <screenshot/output/failing test run>
   **After:** <screenshot/output/passing test run>
 
+## Assumptions
+
+<each decision taken without the user, marked "assumed"; omit the section when there are none>
+
 ## Merge Danger
 
 **Door:** <one-way or two-way>
@@ -162,6 +166,10 @@ Concrete evidence that the change works. Show a before and after.
 Screenshots are S-tier - when the environment is set up for it and the change is visual.
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+
+### Assumptions
+
+Every answer marked "assumed" in the run: the playbook's own, a grill or spec's open questions, and those each worker reported. One line each: the decision and the answer taken, so the reviewer can overturn it.
 
 ### Merge Danger
 
