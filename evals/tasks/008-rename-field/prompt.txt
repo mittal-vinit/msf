@@ -1,1 +1,0 @@
-We're renaming Customer.fullname to display_name across the codebase. Files saved by older versions still have "fullname" in them and must keep loading.

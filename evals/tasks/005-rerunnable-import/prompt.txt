@@ -1,1 +1,0 @@
-Our nightly import sometimes gets re-run after it crashes halfway, and then customers show up twice. Make it safe to run again.

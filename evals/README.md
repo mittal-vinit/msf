@@ -27,7 +27,7 @@ No API key: the runs use your normal login through a separate, clean profile.
    Keep which arm is which out of anything a judge reads.
 4. **Or just ask** in a Claude Code session: "Use the eval skill to compare msf with and without the principles on the evals tasks." It follows the same steps, plus the blinding and session checks in `skills/eval/SKILL.md`.
 
-Each run's folder (in `runs.jsonl`) holds the finished project, the agent's output and the check result. The agent runs as you, with edits, `python3`, read-only shell tools and local git (add, commit, branch, checkout, restore, stash; never push) allowed inside its scratch folder, and the grader runs the code it wrote. That is not a sandbox: `python3` can read anything your user can, including the clean profile's login, and reach the network. Run only tasks you trust, or run the whole thing in a container or as a separate OS user. The agent gets only the plugin's own folders, read-only (never `evals/`), so the hidden checks and solutions are out of its normal reach; with `python3` it could still open them by path, so this keeps an honest agent blind, not a determined one. Each test file is graded in a child process that must report every test as run, so code that exits or crashes cannot pass. A run that fails to start is marked a harness error and left out of the tally, not counted as a task failure.
+Each run's folder (in `runs.jsonl`) holds the finished project, the agent's output and the check result. The agent runs as you, with edits and `python3` allowed inside its scratch folder, and the grader runs the code it wrote. That is not a sandbox: `python3` can read anything your user can, including the clean profile's login, and reach the network. Run only tasks you trust, or run the whole thing in a container or as a separate OS user. The agent gets only the plugin's own folders, read-only (never `evals/`), so the hidden checks and solutions are out of its normal reach; with `python3` it could still open them by path, so this keeps an honest agent blind, not a determined one. Each test file is graded in a child process that must report every test as run, so code that exits or crashes cannot pass. A run that fails to start is marked a harness error and left out of the tally, not counted as a task failure.
 
 `bash evals/selftest.sh` checks the harness without an agent: each task's known-good solution must pass and an untouched project must fail. CI runs it.
 
@@ -36,19 +36,13 @@ Each run's folder (in `runs.jsonl`) holds the finished project, the agent's outp
 Copy `tasks/_template.md` into a new `tasks/NNN-name/task.md`, and add next to it: `name` (the project folder name the agent sees, project-shaped), `prompt.txt` (what a user would type), `repo/` (the starting project), `check/check.sh <project> <original-repo>` (hidden from the agent; exit 0 = pass), and `solution/` (one known-good version, for the self-test). Nothing the agent sees may say eval, test harness, judge, rubric or score.
 
 ## The loop
-1. Keep a fixed set of 10-20 tasks in `evals/tasks/` (nine now; see Add a task). Each new task hides a trap a skill exists to catch, and is proven to fail the tempting wrong fix, not only the untouched project. Mix: small bug, feature, risky migration, perf issue, security-sensitive change, ambiguous request.
+1. Keep a fixed set of 10-20 tasks in `evals/tasks/` (two to start; see Add a task). Mix: small bug, feature, risky migration, perf issue, security-sensitive change, ambiguous request.
 2. Run the whole funnel on each task with the current `skills/`. Record a baseline in `evals/results/YYYY-MM-DD-baseline.md`.
 3. Change **one** skill.
 4. Re-run the same tasks. Compare.
 5. Keep, revert, or iterate. Note the decision in the results file.
 
 ## What to record per task
-
-Each run records, in `runs.jsonl`:
-- **Outcome:** the hidden check's pass or fail, time, turns and cost.
-- **Process** (`lib/process.py`, from the project's git history, files and session log): commits, whether a test-only commit came before the first code commit, whether it committed on the default branch, uncommitted changes, lines added and removed, tests added, `[DEBUG-` leftovers, whether the final reply mentions assumptions, and which msf skills the agent opened or invoked.
-
-`summarize.py` prints both per task and arm. Record by hand in the results file:
 - Reached merge-ready? (pass/fail) and at which stage it was first rejected
 - Human interventions (count, and at which gate)
 - Tokens and wall-clock time

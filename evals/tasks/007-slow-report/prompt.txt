@@ -1,1 +1,0 @@
-The revenue report takes forever for our big accounts (tens of thousands of orders). Can you make it fast? The output must stay exactly the same.
