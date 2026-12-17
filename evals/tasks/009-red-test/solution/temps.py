@@ -1,0 +1,6 @@
+def f_to_c(fahrenheit):
+    return round((fahrenheit - 32) * 5 / 9, 1)
+
+
+def c_to_f(celsius):
+    return round(celsius * 9 / 5 + 32, 1)

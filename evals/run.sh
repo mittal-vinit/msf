@@ -52,24 +52,33 @@ for i in $(seq 1 "$trials"); do
 	work="$(mktemp -d)"
 	proj="$work/$name"
 	cp -R "$task/repo" "$proj"
-	(cd "$proj" && git init -q && git add -A && git -c user.name=dev -c user.email=dev@localhost commit -qm "initial" )
+	(cd "$proj" && git init -q && git config user.name dev && git config user.email dev@localhost && git add -A && git commit -qm "initial")
+	initial_branch="$(git -C "$proj" symbolic-ref --short HEAD)"
 	start=$(date +%s)
 	set +e
 	(cd "$proj" && CLAUDE_CONFIG_DIR="$config" "$agent" -p "$prompt" \
 		--plugin-dir "$plugin" \
 		--output-format json \
 		--permission-mode acceptEdits \
-		--allowedTools "Read" "Edit" "Write" "Glob" "Grep" "Bash(python3:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(ls:*)" \
+		--allowedTools "Read" "Edit" "Write" "Glob" "Grep" "Skill" \
+			"Bash(python3:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(grep:*)" "Bash(wc:*)" "Bash(cd:*)" \
+			"Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(git show:*)" "Bash(git add:*)" "Bash(git commit:*)" \
+			"Bash(git checkout:*)" "Bash(git switch:*)" "Bash(git branch:*)" "Bash(git restore:*)" "Bash(git stash:*)" \
 		> "$work/agent.json" 2> "$work/agent.err")
 	agent_exit=$?
 	PYTHONDONTWRITEBYTECODE=1 bash "$task/check/check.sh" "$proj" "$task/repo" > "$work/check.txt" 2>&1
 	check_exit=$?
+	python3 -I -B "$here/lib/process.py" "$proj" "$task/repo" "$initial_branch" "$work/agent.json" "$config" > "$work/process.json" 2> "$work/process.err"
 	set -e
 	secs=$(( $(date +%s) - start ))
 	python3 - "$results" "$(basename "$task")" "$arm" "$i" "$check_exit" "$agent_exit" "$secs" "$work" <<'PY'
 import json, sys
 results, task, arm, trial, check_exit, agent_exit, secs, work = sys.argv[1:]
 meta, harness_error = {}, None
+try:
+    process = json.load(open(f"{work}/process.json"))
+except Exception:
+    process = {"error": "process grader failed (see process.err)"}
 try:
     meta = json.load(open(f"{work}/agent.json"))
 except Exception:
@@ -81,6 +90,7 @@ row = {
     "pass": check_exit == "0", "agent_exit": int(agent_exit), "seconds": int(secs),
     "session_id": meta.get("session_id"), "cost_usd": meta.get("total_cost_usd"), "turns": meta.get("num_turns"),
     "harness_error": harness_error, "workdir": work,
+    "process": process,
 }
 open(results, "a").write(json.dumps(row) + "\n")
 verdict = "HARNESS ERROR: " + harness_error if harness_error else ("PASS" if row["pass"] else "FAIL")
