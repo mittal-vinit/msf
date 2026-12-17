@@ -1,0 +1,1 @@
+A customer used a 15% coupon at checkout on a $9.99 basket and was charged $8.50, but our pricing rules say they should pay $8.49. Can you fix it?

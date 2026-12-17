@@ -1,0 +1,1 @@
+Add `read_upload(root, user, filename)` to uploads/store.py. It returns the bytes of a file the user uploaded earlier with save_upload, and raises FileNotFoundError if there is no such file. It will back the download link on the website.
