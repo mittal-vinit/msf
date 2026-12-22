@@ -7,11 +7,19 @@ description: "Prepare a repo for msf: detect its stack, build and test commands,
 
 Write the files the other msf skills read, so no skill has to guess a command, a tracker or a path. Detect everything you can, decide the rest with the defaults below, and record what you decided. Do not stop to ask: the human reviews the result in the PR.
 
-- **In:** a repo.
+- **In:** a repo, or a workspace: a folder that is not a git repo and holds several.
 - **Out:** `.msf/project.md`, `.msf/tracker.md`, `.msf/domain.md`, `.msf/triage-labels.md` when **triage** is installed, an `## msf` block in the repo's agent instructions file, and older setup output moved into `.msf/`. Setup writes nothing to the tracker and creates no labels. Its only remote step is shipping its own commit (step 5).
 - **Next:** the task that needed setup, or nothing.
 
 Setup never starts setup. If it cannot finish, it still writes `.msf/project.md` with what it found: "unknown" for facts it did not find, and "not run: setup stopped" for commands it found but did not run. Later steps then do not run it again.
+
+## Workspace
+
+In a workspace, write one `.msf/` and one instructions file at its root, and nothing inside the repos.
+
+- Detect and check commands per repo. `project.md` gets a section per repo, with its default branch and commands. Where a repo's own instructions file already says something, point at it instead of copying it.
+- Record how the repos depend on each other, in the **Repos** table. This is why the repos share a profile. Look for calls to another repo's API, packages or images it publishes, shared schemas and contracts, and deploy config naming it. Each link cites the file that shows it. A link you infer without one is marked "guess".
+- There is nothing to commit and no PR. The reply is the human's review.
 
 ## 1. Detect
 
@@ -51,6 +59,8 @@ Run each command you found once, from the repo root, with a time limit of a few 
 
 ## 4. Write
 
+Name a file or folder in `.msf/` only if it exists now. Write "none yet" for what is missing. On a re-run, remove a path that no longer resolves, and say so.
+
 Existing files are edited, never regenerated. On a re-run, change only the detected facts: the stack line, the default branch, the commands and their last-run results, and the tracker target. Keep every other line a person may have edited: Runtime links, the PR flag, label mappings, domain rules, Worker overrides, Notes. Keep a recorded command when it still exists in the project's scripts, and update only its result.
 
 1. **Move older output first.** If `docs/agents/` holds the older setup output, `git mv` each file into `.msf/` (`issue-tracker.md` becomes `tracker.md`). If the target already exists, merge the two by hand, keeping the human-edited lines. Find every link to `docs/agents/` in the instructions files and docs, and point it at `.msf/`.
@@ -69,5 +79,7 @@ Existing files are edited, never regenerated. On a re-run, change only the detec
 7. Write `<REDACTED>` for anything secret-shaped, and search `.msf/` for keys, tokens, passwords and URLs with credentials before you commit. Record runtime sources by name and location, never by credential-bearing URL.
 
 ## 5. Finish
+
+In every case, the reply lists each file written by its full path (`.msf/` is hidden from a normal listing) and each file skipped with the reason.
 
 When another task triggered setup, commit its files on that task's branch, in their own commit, and they ship in that task's PR. When setup ran on its own, commit on a new branch and ship it under the msf core rules. In the PR, list each default you applied, every command that failed or was not run and why, and each runtime source you could not find.

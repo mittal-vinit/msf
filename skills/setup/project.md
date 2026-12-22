@@ -7,6 +7,13 @@ Written by msf **setup**. A re-run changes only detected facts: the stack line, 
 
 Default branch: `<main>`
 
+## Repos
+Workspace only; remove this section in a single repo. One row per repo.
+
+| Repo | What it is | Depends on | Evidence |
+|---|---|---|---|
+| `<repo>` | <one line> | <repos, or none found> | <file that shows each link, or "guess"> |
+
 ## Commands
 Each with the date setup last ran it and the result. "unknown" means no command was found: anything that depends on it is unverified.
 
@@ -24,7 +31,7 @@ Each with the date setup last ran it and the result. "unknown" means no command 
 <one line>. Operations: `.msf/tracker.md`.
 
 ## Domain docs
-<single-context or multi-context>. Rules: [domain.md](domain.md).
+<single-context or multi-context>, <the glossary and ADR paths that exist, or "none yet">. Rules: [domain.md](domain.md).
 
 ## Quality bar
 <`CONSTRAINTS.md` exists | none yet: the **constraint-driven-development** skill writes one>
